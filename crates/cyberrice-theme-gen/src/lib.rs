@@ -281,9 +281,19 @@ impl ThemeGenerator {
             let colors = inputs.palette.colors(mode);
             let derived = DerivedColors::from_palette(colors, mode);
             let scheme = format!("CyberRice{}", mode.title());
+            let scheme_text = self.renderer.render("color-scheme.colors", &context)?;
+            if mode == Mode::Dark {
+                files.push(GeneratedFile::data(
+                    Path::new("plasma")
+                        .join("desktoptheme")
+                        .join("cyberrice")
+                        .join("colors"),
+                    scheme_text.clone(),
+                ));
+            }
             files.push(GeneratedFile::data(
                 Path::new("color-schemes").join(format!("{scheme}.colors")),
-                self.renderer.render("color-scheme.colors", &context)?,
+                scheme_text,
             ));
             files.push(GeneratedFile::data(
                 Path::new("konsole").join(format!("{scheme}.colorscheme")),

@@ -78,30 +78,54 @@ PlasmoidItem {
     }
 
     compactRepresentation: Item {
-        Layout.minimumWidth: pill.width + 8
-        Layout.preferredWidth: pill.width + 8
+        Layout.minimumWidth: orb.width + 12
+        Layout.preferredWidth: orb.width + 12
 
         Rectangle {
-            id: pill
+            id: orb
+            readonly property bool isLit: root.expanded || pointer.containsMouse
             anchors.centerIn: parent
-            width: label.implicitWidth + 22
-            height: Math.min(parent.height - 6, 22)
-            radius: height / 2
+            width: Math.min(parent.height - 2, 38)
+            height: width
+            radius: width / 2
             border.width: 1
-            border.color: theme.glassHighlight
+            border.color: Qt.darker(theme.accentBlue, 1.6)
             gradient: Gradient {
-                GradientStop { position: 0.0; color: root.expanded || pointer.containsMouse ? theme.accentCyan : theme.glassHighlight }
-                GradientStop { position: 1.0; color: root.expanded || pointer.containsMouse ? theme.accentBlue : theme.glassSurface }
+                GradientStop { position: 0.0; color: orb.isLit ? Qt.lighter(theme.accentCyan, 1.3) : theme.accentCyan }
+                GradientStop { position: 0.55; color: theme.accentBlue }
+                GradientStop { position: 1.0; color: Qt.darker(theme.accentBlue, 1.5) }
             }
 
-            Text {
-                id: label
+            Grid {
                 anchors.centerIn: parent
-                text: "两千"
-                color: root.expanded || pointer.containsMouse ? theme.onAccent : theme.text
-                font.family: theme.fontCjk
-                font.bold: true
-                font.pixelSize: Math.max(10, pill.height * 0.6)
+                columns: 2
+                spacing: Math.max(1, orb.width * 0.04)
+
+                Repeater {
+                    model: [theme.signalNegative, theme.signalPositive, theme.accentCyan, theme.signalWarning]
+
+                    Rectangle {
+                        width: orb.width * 0.2
+                        height: width
+                        radius: width * 0.25
+                        color: modelData
+                        border.width: 1
+                        border.color: Qt.lighter(modelData, 1.4)
+                    }
+                }
+            }
+
+            Rectangle {
+                x: orb.width * 0.14
+                y: orb.height * 0.05
+                width: orb.width * 0.72
+                height: orb.height * 0.45
+                radius: height / 2
+                opacity: orb.isLit ? 0.6 : 0.45
+                gradient: Gradient {
+                    GradientStop { position: 0.0; color: theme.onAccent }
+                    GradientStop { position: 1.0; color: "transparent" }
+                }
             }
         }
 
