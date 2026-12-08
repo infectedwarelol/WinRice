@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "envywarelol" }],
+        "Category": "Multimedia",
+        "Description": "MPRIS media player shaped like an MP3 player",
+        "Icon": "media-playback-start",
+        "Id": "org.cyberrice.mp3",
+        "License": "MIT",
+        "Name": "CyberRice MP3 Player",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

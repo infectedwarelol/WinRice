@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "envywarelol" }],
+        "Category": "System Information",
+        "Description": "Round power button that opens the logout prompt",
+        "Icon": "system-shutdown",
+        "Id": "org.cyberrice.power",
+        "License": "MIT",
+        "Name": "CyberRice Power Button",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

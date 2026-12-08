@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "envywarelol" }],
+        "Category": "Application Launchers",
+        "Description": "Aqua-style application launcher",
+        "Icon": "start-here-kde",
+        "Id": "org.cyberrice.launcher",
+        "License": "MIT",
+        "Name": "CyberRice Launcher",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
