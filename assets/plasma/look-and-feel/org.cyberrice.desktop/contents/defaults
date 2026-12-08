@@ -5,10 +5,10 @@ widgetStyle=kvantum
 ColorScheme=CyberRiceLight
 
 [kdeglobals][Icons]
-Theme=Chicago95
+Theme=Windows 7 Aero
 
 [plasmarc][Theme]
-name=default
+name=cyberrice
 
 [kcminputrc][Mouse]
 cursorTheme=CyberRice-Cursor

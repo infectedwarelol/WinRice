@@ -261,8 +261,13 @@ fn run_post_actions(actions: &[PostAction]) {
 }
 
 fn sync_wallpaper(session: &Session, mode: Mode, is_forced: bool) -> Result<()> {
-    let index = rotation_index(u64::try_from(unix_now()).unwrap_or_default());
-    let target = session.paths.wallpapers().join(file_name(mode, index));
+    let target = match session.palette.wallpaper.for_mode(mode) {
+        Some(fixed) => session.paths.wallpapers().join(fixed),
+        None => {
+            let index = rotation_index(u64::try_from(unix_now()).unwrap_or_default());
+            session.paths.wallpapers().join(file_name(mode, index))
+        }
+    };
     let target_text = target.display().to_string();
     let state = session.paths.wallpaper_state();
     let applied = std::fs::read_to_string(&state).unwrap_or_default();

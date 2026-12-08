@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{{ p.glass_highlight.hex }}" stop-opacity="{{ p.glass_highlight.alpha }}"/>
+      <stop offset="1" stop-color="{{ p.glass_surface.hex }}" stop-opacity="{{ p.glass_surface.alpha }}"/>
+    </linearGradient>
+  </defs>
+{% for prefix in ["", "mask-"] %}  <g>
+    <rect id="{{ prefix }}topleft" x="0" y="0" width="4" height="4" fill="{{ p.glass_highlight.hex if prefix == "" else "#000" }}" fill-opacity="{{ p.glass_highlight.alpha if prefix == "" else 1 }}"/>
+    <rect id="{{ prefix }}top" x="4" y="0" width="88" height="4" fill="{{ p.glass_highlight.hex if prefix == "" else "#000" }}" fill-opacity="{{ p.glass_highlight.alpha if prefix == "" else 1 }}"/>
+    <rect id="{{ prefix }}topright" x="92" y="0" width="4" height="4" fill="{{ p.glass_highlight.hex if prefix == "" else "#000" }}" fill-opacity="{{ p.glass_highlight.alpha if prefix == "" else 1 }}"/>
+    <rect id="{{ prefix }}left" x="0" y="4" width="4" height="88" fill="{{ "url(#glass)" if prefix == "" else "#000" }}"/>
+    <rect id="{{ prefix }}center" x="4" y="4" width="88" height="88" fill="{{ "url(#glass)" if prefix == "" else "#000" }}"/>
+    <rect id="{{ prefix }}right" x="92" y="4" width="4" height="88" fill="{{ "url(#glass)" if prefix == "" else "#000" }}"/>
+    <rect id="{{ prefix }}bottomleft" x="0" y="92" width="4" height="4" fill="{{ p.glass_surface.hex if prefix == "" else "#000" }}" fill-opacity="{{ p.glass_surface.alpha if prefix == "" else 1 }}"/>
+    <rect id="{{ prefix }}bottom" x="4" y="92" width="88" height="4" fill="{{ p.glass_surface.hex if prefix == "" else "#000" }}" fill-opacity="{{ p.glass_surface.alpha if prefix == "" else 1 }}"/>
+    <rect id="{{ prefix }}bottomright" x="92" y="92" width="4" height="4" fill="{{ p.glass_surface.hex if prefix == "" else "#000" }}" fill-opacity="{{ p.glass_surface.alpha if prefix == "" else 1 }}"/>
+  </g>
+{% endfor %}  <rect id="hint-top-margin" x="0" y="0" width="1" height="2" fill="none"/>
+  <rect id="hint-bottom-margin" x="0" y="0" width="1" height="2" fill="none"/>
+  <rect id="hint-left-margin" x="0" y="0" width="2" height="1" fill="none"/>
+  <rect id="hint-right-margin" x="0" y="0" width="2" height="1" fill="none"/>
+</svg>

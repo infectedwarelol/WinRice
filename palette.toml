@@ -5,6 +5,9 @@ mono = "JetBrains Mono"
 
 [location]
 
+[wallpaper]
+light = "aquarium.jpg"
+
 [dark]
 background = "#05080F"
 glass_surface = "rgba(16, 30, 52, 0.62)"

@@ -1,0 +1,11 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Name": "envywarelol" }],
+        "Description": "Frosted glass panels for CyberRice",
+        "Id": "cyberrice",
+        "License": "MIT",
+        "Name": "CyberRice",
+        "Version": "1.0"
+    },
+    "X-Plasma-API": "5.0"
+}

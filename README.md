@@ -59,7 +59,8 @@ Every command that writes takes `--dry-run`, and `--verbose` prints full diffs.
 - **Apps.** One look everywhere. Qt apps use Kvantum and GTK 3 and 4 apps use matching colors. Icons, the dark preference and the cursor follow the mode.
 - **Terminal.** Ghostty in the palette's colors, opening fish with fastfetch and the CyberRice logo, plus a pill prompt with the time in Chinese.
 - **Cursor.** `CyberRice-Cursor`, a glossy aqua arrow drawn by the Rust tool at 20, 24, 32 and 48 px.
-- **Wallpapers.** Underwater bubbles in light mode and neon streaks in dark mode, 4 each, rotating every 30 minutes.
+- **Wallpapers.** The aquarium wallpaper from diinki-aero in light mode, set by `[wallpaper] light` in `palette.toml`. Remove that line to get the drawn underwater bubbles back, rotating every 30 minutes. Dark mode rotates 4 neon streak wallpapers.
+- **Glass bars.** Both bars use the CyberRice Plasma theme: frosted glass drawn from the palette, with blur behind.
 - **Widgets.** Clock, weather porthole, notepad, MP3 player and console widgets. They're installed but not on the desktop; add them from "Add Widgets".
 - **Splash and login.** A matching splash screen and SDDM theme.
 
@@ -118,4 +119,4 @@ printf '[Theme]\nCurrent=cyberrice\n' | sudo tee /etc/sddm.conf.d/cyberrice.conf
 
 ## Credits
 
-Built on [KDE Plasma](https://kde.org/plasma-desktop), [Kvantum](https://github.com/tsujan/Kvantum), [Ghostty](https://ghostty.org), [fastfetch](https://github.com/fastfetch-cli/fastfetch), [fish](https://fishshell.com), [minijinja](https://github.com/mitsuhiko/minijinja), the [Windows 7 Aero icons](https://gitgud.io/aeroshell/atp/aerothemeplasma-icons) from AeroThemePlasma and the [Breeze icons](https://invent.kde.org/frameworks/breeze-icons).
+Built on [KDE Plasma](https://kde.org/plasma-desktop), [Kvantum](https://github.com/tsujan/Kvantum), [Ghostty](https://ghostty.org), [fastfetch](https://github.com/fastfetch-cli/fastfetch), [fish](https://fishshell.com), [minijinja](https://github.com/mitsuhiko/minijinja), the aquarium wallpaper from [diinki-aero](https://github.com/diinki/diinki-aero) by diinki (MIT), the [Windows 7 Aero icons](https://gitgud.io/aeroshell/atp/aerothemeplasma-icons) from AeroThemePlasma and the [Breeze icons](https://invent.kde.org/frameworks/breeze-icons).
