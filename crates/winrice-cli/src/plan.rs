@@ -282,6 +282,8 @@ fn font_spec(family: &str, size: u32, weight: u32) -> String {
     format!("{family},{size},-1,5,{weight},0,0,0,0,0,0,0,0,0,0,1")
 }
 
+const AZERTY_NUMBER_ROW: [&str; 9] = ["&", "É", "\"", "'", "(", "-", "È", "_", "Ç"];
+
 fn config_changes(
     paths: &UserPaths,
     palette: &Palette,
@@ -466,6 +468,18 @@ fn config_changes(
         ),
     ];
     changes.extend(keys.into_iter().map(Change::SetConfigKey));
+    let kglobalshortcutsrc = paths.config_file("kglobalshortcutsrc");
+    for (slot, azerty_key) in AZERTY_NUMBER_ROW.iter().enumerate() {
+        let entry = slot + 1;
+        changes.push(Change::SetConfigKey(ConfigKey::new(
+            kglobalshortcutsrc.clone(),
+            &["plasmashell"],
+            &format!("activate task manager entry {entry}"),
+            &format!(
+                "Meta+{entry}\tMeta+{azerty_key},Meta+{entry},Activate Task Manager Entry {entry}"
+            ),
+        )));
+    }
 
     if current_key(&kdeglobals, &["General"], "ColorScheme")?.as_deref()
         != Some(color_scheme_name(mode).as_str())
