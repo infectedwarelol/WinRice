@@ -1,0 +1,18 @@
+@-moz-document url("about:newtab"), url("about:home"), url("about:blank"), url("about:privatebrowsing") {
+  @media (prefers-color-scheme: dark) {
+    body {
+      background: radial-gradient(ellipse at 50% 35%, {{ dark_derived.header.hex }}, {{ dark.background.hex }} 70%) !important;
+      color: {{ dark.text.hex }} !important;
+    }
+  }
+  @media (prefers-color-scheme: light) {
+    body {
+      background: linear-gradient(to bottom, {{ light.glass_highlight.css }}, {{ light.background.hex }} 55%, {{ light.accent_blue.hex }}) !important;
+      color: {{ light.text.hex }} !important;
+    }
+  }
+  .search-handoff-button,
+  .search-wrapper input {
+    border-radius: 999px !important;
+  }
+}

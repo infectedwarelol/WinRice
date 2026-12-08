@@ -1,0 +1,51 @@
+@import 'colors.css';
+
+@define-color accent_color {{ d.link.hex }};
+@define-color accent_bg_color {{ p.accent_blue.hex }};
+@define-color accent_fg_color {{ p.on_accent.hex }};
+@define-color window_bg_color {{ d.window.hex }};
+@define-color window_fg_color {{ p.text.hex }};
+@define-color view_bg_color {{ d.view.hex }};
+@define-color view_fg_color {{ p.text.hex }};
+@define-color headerbar_bg_color {{ d.header.hex }};
+@define-color headerbar_fg_color {{ p.text.hex }};
+@define-color headerbar_backdrop_color {{ d.window.hex }};
+@define-color card_bg_color {{ d.button.hex }};
+@define-color card_fg_color {{ p.text.hex }};
+@define-color popover_bg_color {{ d.view.hex }};
+@define-color popover_fg_color {{ p.text.hex }};
+@define-color dialog_bg_color {{ d.window.hex }};
+@define-color dialog_fg_color {{ p.text.hex }};
+@define-color sidebar_bg_color {{ d.view_alt.hex }};
+@define-color sidebar_fg_color {{ p.text.hex }};
+@define-color theme_bg_color {{ d.window.hex }};
+@define-color theme_fg_color {{ p.text.hex }};
+@define-color theme_base_color {{ d.view.hex }};
+@define-color theme_text_color {{ p.text.hex }};
+@define-color theme_selected_bg_color {{ d.selection.hex }};
+@define-color theme_selected_fg_color {{ d.selection_text.hex }};
+@define-color borders {{ d.border.hex }};
+
+window.background,
+.background {
+  border-radius: 12px;
+}
+
+headerbar {
+  background-image: linear-gradient(to bottom, {{ p.glass_highlight.css }}, transparent 60%);
+  box-shadow: inset 0 1px {{ p.glass_highlight.css }};
+}
+
+button {
+  border-radius: 10px;
+  background-image: linear-gradient(to bottom, {{ p.glass_highlight.css }}, transparent);
+}
+
+button.suggested-action {
+  background-color: {{ p.accent_blue.hex }};
+  color: {{ p.on_accent.hex }};
+}
+
+entry {
+  border-radius: 999px;
+}

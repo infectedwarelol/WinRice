@@ -1,0 +1,75 @@
+[ColorEffects:Disabled]
+Color={{ d.window.rgb }}
+ColorAmount=0.35
+ColorEffect=0
+ContrastAmount=0.55
+ContrastEffect=1
+IntensityAmount=0.1
+IntensityEffect=2
+
+[ColorEffects:Inactive]
+ChangeSelectionColor=true
+Color={{ d.window.rgb }}
+ColorAmount=0.025
+ColorEffect=2
+ContrastAmount=0.1
+ContrastEffect=2
+Enable=false
+IntensityAmount=0
+IntensityEffect=0
+{% for section in ["Button", "View", "Window", "Tooltip", "Header", "Header][Inactive", "Selection", "Complementary"] %}
+[Colors:{{ section }}]
+{%- if section == "Button" %}
+BackgroundAlternate={{ d.view_alt.rgb }}
+BackgroundNormal={{ d.button.rgb }}
+{%- elif section == "View" %}
+BackgroundAlternate={{ d.view_alt.rgb }}
+BackgroundNormal={{ d.view.rgb }}
+{%- elif section == "Tooltip" %}
+BackgroundAlternate={{ d.view_alt.rgb }}
+BackgroundNormal={{ d.tooltip.rgb }}
+{%- elif section is startingwith("Header") %}
+BackgroundAlternate={{ d.window.rgb }}
+BackgroundNormal={{ d.header.rgb }}
+{%- elif section == "Selection" %}
+BackgroundAlternate={{ p.accent_cyan.rgb }}
+BackgroundNormal={{ d.selection.rgb }}
+{%- elif section == "Complementary" %}
+BackgroundAlternate={{ d.complementary.rgb }}
+BackgroundNormal={{ d.complementary.rgb }}
+{%- else %}
+BackgroundAlternate={{ d.view_alt.rgb }}
+BackgroundNormal={{ d.window.rgb }}
+{%- endif %}
+DecorationFocus={{ d.focus.rgb }}
+DecorationHover={{ d.hover.rgb }}
+ForegroundActive={{ p.accent_cyan.rgb }}
+ForegroundInactive={{ d.inactive_text.rgb }}
+ForegroundLink={{ d.link.rgb }}
+{%- if section == "Selection" %}
+ForegroundNormal={{ d.selection_text.rgb }}
+{%- elif section == "Complementary" %}
+ForegroundNormal={{ d.complementary_text.rgb }}
+{%- else %}
+ForegroundNormal={{ p.text.rgb }}
+{%- endif %}
+ForegroundNegative={{ p.signal_negative.rgb }}
+ForegroundNeutral={{ p.signal_warning.rgb }}
+ForegroundPositive={{ p.signal_positive.rgb }}
+ForegroundVisited={{ p.accent_lavender.rgb }}
+{% endfor %}
+[General]
+ColorScheme=CyberRice{{ mode_title }}
+Name=CyberRice {{ mode_title }}
+shadeSortColumn=true
+
+[KDE]
+contrast=4
+
+[WM]
+activeBackground={{ d.header.rgb }}
+activeBlend={{ p.accent_cyan.rgb }}
+activeForeground={{ p.text.rgb }}
+inactiveBackground={{ d.window.rgb }}
+inactiveBlend={{ d.window.rgb }}
+inactiveForeground={{ d.inactive_text.rgb }}

@@ -1,0 +1,14 @@
+import QtQuick
+import org.kde.kirigami as Kirigami
+
+Item {
+    visible: false
+    readonly property bool isDarkMode: Kirigami.Theme.backgroundColor.hslLightness < 0.5
+{%- for color in qml_colors %}
+    readonly property color {{ color.name }}: isDarkMode ? "{{ color.dark }}" : "{{ color.light }}"
+{%- endfor %}
+    readonly property string fontUi: "{{ fonts.ui }}"
+    readonly property string fontCjk: "{{ fonts.cjk }}"
+    readonly property string fontMono: "{{ fonts.mono }}"
+    readonly property string helperCommand: "'{{ helper_path }}'"
+}

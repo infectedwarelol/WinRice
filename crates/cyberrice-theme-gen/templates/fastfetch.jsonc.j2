@@ -1,0 +1,57 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file",
+    "source": "~/.config/fastfetch/cyberrice-logo.txt",
+    "color": {
+      "1": "{{ p.accent_cyan.ansi }}",
+      "2": "{{ p.accent_blue.ansi }}",
+      "3": "{{ p.text.ansi }}"
+    },
+    "padding": {
+      "top": 1,
+      "left": 2,
+      "right": 4
+    }
+  },
+  "display": {
+    "separator": "  ",
+    "color": {
+      "keys": "{{ p.accent_lavender.ansi }}",
+      "title": "{{ p.accent_cyan.ansi }}",
+      "output": "{{ p.text.ansi }}",
+      "separator": "{{ p.muted_text.ansi }}"
+    },
+    "key": {
+      "width": 10
+    },
+    "bar": {
+      "charElapsed": "■",
+      "charTotal": "□"
+    }
+  },
+  "modules": [
+    {
+      "type": "title",
+      "format": "掌机 2000 · {user-name}@{host-name}"
+    },
+    {
+      "type": "separator",
+      "string": "─"
+    },
+    { "type": "os", "key": "os" },
+    { "type": "kernel", "key": "kernel" },
+    { "type": "uptime", "key": "uptime" },
+    { "type": "memory", "key": "memory" },
+    { "type": "disk", "key": "disk", "folders": "/" },
+    { "type": "battery", "key": "battery" },
+    { "type": "de", "key": "desktop" },
+    { "type": "terminal", "key": "terminal" },
+    "break",
+    {
+      "type": "colors",
+      "symbol": "circle",
+      "paddingLeft": 0
+    }
+  ]
+}
