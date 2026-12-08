@@ -169,6 +169,13 @@ fn camel_case(snake: &str) -> String {
     result
 }
 
+fn qml_property_name(snake: &str) -> String {
+    match snake {
+        "focus" => "focusColor".to_owned(),
+        other => camel_case(other),
+    }
+}
+
 fn validate_helper_path(path: &Path) -> Result<String, CoreError> {
     let text = path.to_str().ok_or_else(|| {
         CoreError::InvalidPalette(format!("helper path {} is not UTF-8", path.display()))
@@ -208,7 +215,7 @@ impl ThemeGenerator {
             .into_iter()
             .zip(palette.light.named())
             .map(|((name, dark), (_, light))| QmlColor {
-                name: camel_case(name),
+                name: qml_property_name(name),
                 dark: dark.qml(),
                 light: light.qml(),
             })
@@ -218,7 +225,7 @@ impl ThemeGenerator {
                     .into_iter()
                     .zip(light_derived.named())
                     .map(|((name, dark), (_, light))| QmlColor {
-                        name: camel_case(name),
+                        name: qml_property_name(name),
                         dark: dark.qml(),
                         light: light.qml(),
                     }),
@@ -436,5 +443,6 @@ mod tests {
     fn converts_snake_to_camel_case() {
         assert_eq!(camel_case("glass_surface"), "glassSurface");
         assert_eq!(camel_case("text"), "text");
+        assert_eq!(qml_property_name("focus"), "focusColor");
     }
 }
