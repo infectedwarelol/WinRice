@@ -25,13 +25,45 @@ positive = "#23752F"
 neutral = "#9A5B00"
 negative = "#B3261E"
 shadow = "#0A3D6233"
+ink = "#1D3F7A"
+ice = "#9FE8FF"
+pink = "#FF7AC0"
+browser_accent = "#2F6FD0"
+browser_surface = "#FFFFFFE6"
+browser_sidebar = "#E1EEFFD1"
+browser_tab_active = "#2F6FD0"
+browser_text = "#1D3F7A"
+terminal_background = "#0A142DE0"
+terminal_background_alt = "#1D3F7AD9"
+terminal_text = "#E8F4FF"
+terminal_muted = "#9FB8D9"
+terminal_cursor = "#9FE8FF"
+terminal_cyan = "#5FDDFF"
+terminal_magenta = "#FF7AC0"
+terminal_green = "#7FE07A"
+terminal_yellow = "#FFD866"
+terminal_red = "#FF6B7F"
+bar_background = "#2F6FD0B3"
+bar_pill = "#FFFFFF38"
+bar_pill_edge = "#FFFFFF73"
+bar_text = "#FFFFFF"
+titlebar_active = "#2F6FD0C7"
+titlebar_inactive = "#7FA9DEA6"
+titlebar_text = "#FFFFFF"
+window_border = "#9FE8FF"
 
 [fonts]
-ui = "Inter"
-mono = "JetBrains Mono"
+ui = "M+1 Nerd Font"
+mono = "ShureTechMono Nerd Font"
 size = 10
 
 [theme]
 icon_theme = "Papirus"
-cursor_theme = "Bibata-Modern-Ice"
+cursor_theme = "CyberRice-Cursor"
 cursor_size = 24
+
+[shape]
+radius = 22
+pill_radius = 99
+window_radius = 12
+bar_height = 30

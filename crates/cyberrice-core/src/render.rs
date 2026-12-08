@@ -59,6 +59,7 @@ impl TemplateRenderer {
             meta => &palette.meta,
             fonts => &palette.fonts,
             theme => &palette.theme,
+            shape => &palette.shape,
             colors => colors,
             raw_colors => &palette.colors,
         };
@@ -117,7 +118,7 @@ mod tests {
             .unwrap();
         assert_eq!(
             output,
-            "#0F74B5 15,116,181 rgba(255, 255, 255, 0.549) Inter"
+            "#0F74B5 15,116,181 rgba(255, 255, 255, 0.549) M+1 Nerd Font"
         );
     }
 

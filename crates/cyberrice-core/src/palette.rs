@@ -9,7 +9,7 @@ use crate::error::CoreError;
 
 pub const WCAG_AA_NORMAL_TEXT: f64 = 4.5;
 
-const REQUIRED_COLORS: [&str; 21] = [
+const REQUIRED_COLORS: &[&str] = &[
     "background",
     "surface",
     "surface_alt",
@@ -31,9 +31,35 @@ const REQUIRED_COLORS: [&str; 21] = [
     "neutral",
     "negative",
     "shadow",
+    "ink",
+    "ice",
+    "pink",
+    "browser_accent",
+    "browser_surface",
+    "browser_sidebar",
+    "browser_tab_active",
+    "browser_text",
+    "terminal_background",
+    "terminal_background_alt",
+    "terminal_text",
+    "terminal_muted",
+    "terminal_cursor",
+    "terminal_cyan",
+    "terminal_magenta",
+    "terminal_green",
+    "terminal_yellow",
+    "terminal_red",
+    "bar_background",
+    "bar_pill",
+    "bar_pill_edge",
+    "bar_text",
+    "titlebar_active",
+    "titlebar_inactive",
+    "titlebar_text",
+    "window_border",
 ];
 
-const READABLE_PAIRS: [(&str, &str); 9] = [
+const READABLE_PAIRS: &[(&str, &str)] = &[
     ("text", "background"),
     ("text", "surface"),
     ("text", "surface_alt"),
@@ -43,6 +69,12 @@ const READABLE_PAIRS: [(&str, &str); 9] = [
     ("neutral", "surface"),
     ("negative", "surface"),
     ("visited", "surface"),
+    ("terminal_text", "terminal_background"),
+    ("terminal_muted", "terminal_background"),
+    ("titlebar_text", "titlebar_active"),
+    ("text_on_accent", "browser_tab_active"),
+    ("browser_text", "browser_sidebar"),
+    ("browser_text", "browser_surface"),
 ];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -206,11 +238,20 @@ pub struct ThemeSettings {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct ShapeSettings {
+    pub radius: u16,
+    pub pill_radius: u16,
+    pub window_radius: u16,
+    pub bar_height: u16,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct Palette {
     pub meta: PaletteMeta,
     pub colors: BTreeMap<String, Color>,
     pub fonts: FontSettings,
     pub theme: ThemeSettings,
+    pub shape: ShapeSettings,
 }
 
 impl Palette {
@@ -253,10 +294,10 @@ impl Palette {
                 "fonts.size must be positive".to_owned(),
             ));
         }
-        for name in REQUIRED_COLORS {
+        for name in REQUIRED_COLORS.iter().copied() {
             self.color(name)?;
         }
-        for (foreground, background) in READABLE_PAIRS {
+        for (foreground, background) in READABLE_PAIRS.iter().copied() {
             let ratio = self
                 .color(foreground)?
                 .contrast_ratio(self.color(background)?);
