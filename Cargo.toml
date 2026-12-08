@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/cyberrice-core", "crates/cyberrice-theme-gen", "crates/cyberrice-cli"]
+members = ["crates/cyberrice-core"]
 
 [workspace.package]
 version = "0.1.0"
