@@ -54,23 +54,74 @@ struct ElementSpec {
 }
 
 const ELEMENTS: [ElementSpec; 17] = [
-    ElementSpec { element: "button", frame: 6 },
-    ElementSpec { element: "lineedit", frame: 6 },
-    ElementSpec { element: "tab", frame: 6 },
-    ElementSpec { element: "tabframe", frame: 6 },
-    ElementSpec { element: "menu", frame: 8 },
-    ElementSpec { element: "menubar", frame: 2 },
-    ElementSpec { element: "menuitem", frame: 4 },
-    ElementSpec { element: "tooltip", frame: 6 },
-    ElementSpec { element: "scrollbarslider", frame: 4 },
-    ElementSpec { element: "scrollbargroove", frame: 4 },
-    ElementSpec { element: "slider", frame: 3 },
-    ElementSpec { element: "slidercursor", frame: 0 },
-    ElementSpec { element: "progress", frame: 4 },
-    ElementSpec { element: "progress-pattern", frame: 4 },
-    ElementSpec { element: "itemview", frame: 4 },
-    ElementSpec { element: "header", frame: 4 },
-    ElementSpec { element: "focus", frame: 2 },
+    ElementSpec {
+        element: "button",
+        frame: 6,
+    },
+    ElementSpec {
+        element: "lineedit",
+        frame: 6,
+    },
+    ElementSpec {
+        element: "tab",
+        frame: 6,
+    },
+    ElementSpec {
+        element: "tabframe",
+        frame: 6,
+    },
+    ElementSpec {
+        element: "menu",
+        frame: 8,
+    },
+    ElementSpec {
+        element: "menubar",
+        frame: 2,
+    },
+    ElementSpec {
+        element: "menuitem",
+        frame: 4,
+    },
+    ElementSpec {
+        element: "tooltip",
+        frame: 6,
+    },
+    ElementSpec {
+        element: "scrollbarslider",
+        frame: 4,
+    },
+    ElementSpec {
+        element: "scrollbargroove",
+        frame: 4,
+    },
+    ElementSpec {
+        element: "slider",
+        frame: 3,
+    },
+    ElementSpec {
+        element: "slidercursor",
+        frame: 0,
+    },
+    ElementSpec {
+        element: "progress",
+        frame: 4,
+    },
+    ElementSpec {
+        element: "progress-pattern",
+        frame: 4,
+    },
+    ElementSpec {
+        element: "itemview",
+        frame: 4,
+    },
+    ElementSpec {
+        element: "header",
+        frame: 4,
+    },
+    ElementSpec {
+        element: "focus",
+        frame: 2,
+    },
 ];
 
 fn frame_of(element: &str) -> u32 {
@@ -106,9 +157,19 @@ pub fn kvantum_sections(colors: &ModeColors) -> Vec<KvantumSection> {
     };
     vec![
         section("PanelButtonCommand", None, "button", false),
-        section("PanelButtonTool", Some("PanelButtonCommand"), "button", false),
+        section(
+            "PanelButtonTool",
+            Some("PanelButtonCommand"),
+            "button",
+            false,
+        ),
         section("ToolbarButton", Some("PanelButtonCommand"), "button", false),
-        section("DropDownButton", Some("PanelButtonCommand"), "button", false),
+        section(
+            "DropDownButton",
+            Some("PanelButtonCommand"),
+            "button",
+            false,
+        ),
         section("ToolboxTab", Some("PanelButtonCommand"), "button", false),
         section("ComboBox", Some("PanelButtonCommand"), "button", false),
         section("LineEdit", None, "lineedit", false),
@@ -139,8 +200,14 @@ fn fill_for(element: &str, state: &str, colors: &ModeColors, derived: &DerivedCo
         bottom: base,
         border: edge,
     };
-    let accent = glossy(colors.accent_cyan.mix(colors.accent_blue, 0.35), colors.accent_cyan);
-    let transparent = Fill::flat(derived.window.with_alpha(0.0), derived.window.with_alpha(0.0));
+    let accent = glossy(
+        colors.accent_cyan.mix(colors.accent_blue, 0.35),
+        colors.accent_cyan,
+    );
+    let transparent = Fill::flat(
+        derived.window.with_alpha(0.0),
+        derived.window.with_alpha(0.0),
+    );
     let normal = match element {
         "button" | "header" => glossy(derived.button, border),
         "lineedit" | "tabframe" | "slider" | "progress" => Fill::flat(derived.view, border),
@@ -149,7 +216,10 @@ fn fill_for(element: &str, state: &str, colors: &ModeColors, derived: &DerivedCo
         "menubar" => Fill::flat(derived.window, derived.window),
         "tooltip" => Fill::flat(derived.view, colors.accent_cyan),
         "scrollbarslider" => Fill::flat(colors.accent_cyan.mix(derived.window, 0.45), border),
-        "scrollbargroove" => Fill::flat(derived.window.with_alpha(0.3), derived.window.with_alpha(0.0)),
+        "scrollbargroove" => Fill::flat(
+            derived.window.with_alpha(0.3),
+            derived.window.with_alpha(0.0),
+        ),
         "slidercursor" | "progress-pattern" => accent,
         "menuitem" | "itemview" | "focus" => transparent,
         _ => glossy(derived.button, border),
@@ -158,17 +228,25 @@ fn fill_for(element: &str, state: &str, colors: &ModeColors, derived: &DerivedCo
         ("focus", _) => Fill::flat(derived.window.with_alpha(0.0), colors.accent_cyan),
         (_, "disabled") => normal.faded(0.5),
         ("lineedit", "focused") => Fill::flat(derived.view, colors.accent_cyan),
-        ("itemview", "focused") => Fill::flat(colors.accent_cyan.with_alpha(0.22), colors.accent_cyan.with_alpha(0.4)),
-        ("itemview", "pressed" | "toggled") => Fill::flat(colors.accent_blue.with_alpha(0.5), colors.accent_cyan),
+        ("itemview", "focused") => Fill::flat(
+            colors.accent_cyan.with_alpha(0.22),
+            colors.accent_cyan.with_alpha(0.4),
+        ),
+        ("itemview", "pressed" | "toggled") => {
+            Fill::flat(colors.accent_blue.with_alpha(0.5), colors.accent_cyan)
+        }
         ("menuitem", "focused" | "pressed" | "toggled") => accent,
         ("tab", "toggled") => accent,
         ("tab", "focused") => glossy(derived.button, border),
         ("scrollbarslider", "focused") => Fill::flat(colors.accent_cyan, colors.accent_cyan),
         ("scrollbarslider", "pressed") => Fill::flat(colors.accent_blue, colors.accent_cyan),
-        ("button" | "header" | "slidercursor", "focused") => {
-            glossy(colors.accent_cyan.mix(derived.button, 0.55), colors.accent_cyan)
+        ("button" | "header" | "slidercursor", "focused") => glossy(
+            colors.accent_cyan.mix(derived.button, 0.55),
+            colors.accent_cyan,
+        ),
+        ("button" | "header" | "slidercursor", "pressed") => {
+            glossy(colors.accent_blue, colors.accent_cyan)
         }
-        ("button" | "header" | "slidercursor", "pressed") => glossy(colors.accent_blue, colors.accent_cyan),
         ("button" | "header", "toggled") => accent,
         _ => normal,
     }
@@ -200,7 +278,15 @@ fn write_gradient(svg: &mut String, id: &str, fill: Fill) {
     );
 }
 
-fn write_nine_slice(svg: &mut String, id: &str, x: f32, y: f32, frame: f32, fill: Fill, gradient: &str) {
+fn write_nine_slice(
+    svg: &mut String,
+    id: &str,
+    x: f32,
+    y: f32,
+    frame: f32,
+    fill: Fill,
+    gradient: &str,
+) {
     let inner = INTERIOR_SIZE;
     let width = inner + frame * 2.0;
     let height = width;
@@ -215,59 +301,103 @@ fn write_nine_slice(svg: &mut String, id: &str, x: f32, y: f32, frame: f32, fill
     let inner_bottom = y + frame + inner;
     let gradient_fill = format!("fill=\"url(#{gradient})\"");
 
-    let _ = write!(svg, "<rect id=\"{id}\" x=\"{}\" y=\"{}\" width=\"{inner}\" height=\"{inner}\" {gradient_fill}/>", x + frame, y + frame);
+    let _ = write!(
+        svg,
+        "<rect id=\"{id}\" x=\"{}\" y=\"{}\" width=\"{inner}\" height=\"{inner}\" {gradient_fill}/>",
+        x + frame,
+        y + frame
+    );
 
     let _ = write!(
         svg,
         "<g id=\"{id}-topleft\"><path d=\"M{x},{} V{} A{radius},{radius} 0 0 1 {},{y} H{} V{} Z\" {border}/>\
 <path d=\"M{},{} V{} A{inset},{inset} 0 0 1 {},{} H{} V{} Z\" {top}/></g>",
-        y + frame, y + radius, x + radius, x + frame, y + frame,
-        x + 1.0, y + frame, y + radius, x + radius, y + 1.0, x + frame, y + frame
+        y + frame,
+        y + radius,
+        x + radius,
+        x + frame,
+        y + frame,
+        x + 1.0,
+        y + frame,
+        y + radius,
+        x + radius,
+        y + 1.0,
+        x + frame,
+        y + frame
     );
     let _ = write!(
         svg,
         "<g id=\"{id}-top\"><rect x=\"{}\" y=\"{y}\" width=\"{inner}\" height=\"1\" {border}/>\
 <rect x=\"{}\" y=\"{}\" width=\"{inner}\" height=\"{}\" {top}/></g>",
-        x + frame, x + frame, y + 1.0, frame - 1.0
+        x + frame,
+        x + frame,
+        y + 1.0,
+        frame - 1.0
     );
     let _ = write!(
         svg,
         "<g id=\"{id}-topright\"><path d=\"M{inner_right},{y} H{} A{radius},{radius} 0 0 1 {right_edge},{} V{} H{inner_right} Z\" {border}/>\
 <path d=\"M{inner_right},{} H{} A{inset},{inset} 0 0 1 {},{} V{} H{inner_right} Z\" {top}/></g>",
-        right_edge - radius, y + radius, y + frame,
-        y + 1.0, right_edge - radius, right_edge - 1.0, y + radius, y + frame
+        right_edge - radius,
+        y + radius,
+        y + frame,
+        y + 1.0,
+        right_edge - radius,
+        right_edge - 1.0,
+        y + radius,
+        y + frame
     );
     let _ = write!(
         svg,
         "<g id=\"{id}-left\"><rect x=\"{x}\" y=\"{}\" width=\"1\" height=\"{inner}\" {border}/>\
 <rect x=\"{}\" y=\"{}\" width=\"{}\" height=\"{inner}\" {gradient_fill}/></g>",
-        y + frame, x + 1.0, y + frame, frame - 1.0
+        y + frame,
+        x + 1.0,
+        y + frame,
+        frame - 1.0
     );
     let _ = write!(
         svg,
         "<g id=\"{id}-right\"><rect x=\"{}\" y=\"{}\" width=\"1\" height=\"{inner}\" {border}/>\
 <rect x=\"{inner_right}\" y=\"{}\" width=\"{}\" height=\"{inner}\" {gradient_fill}/></g>",
-        right_edge - 1.0, y + frame, y + frame, frame - 1.0
+        right_edge - 1.0,
+        y + frame,
+        y + frame,
+        frame - 1.0
     );
     let _ = write!(
         svg,
         "<g id=\"{id}-bottomleft\"><path d=\"M{x},{inner_bottom} H{} V{bottom_edge} H{} A{radius},{radius} 0 0 1 {x},{} Z\" {border}/>\
 <path d=\"M{},{inner_bottom} H{} V{} H{} A{inset},{inset} 0 0 1 {},{} Z\" {bottom}/></g>",
-        x + frame, x + radius, bottom_edge - radius,
-        x + 1.0, x + frame, bottom_edge - 1.0, x + radius, x + 1.0, bottom_edge - radius
+        x + frame,
+        x + radius,
+        bottom_edge - radius,
+        x + 1.0,
+        x + frame,
+        bottom_edge - 1.0,
+        x + radius,
+        x + 1.0,
+        bottom_edge - radius
     );
     let _ = write!(
         svg,
         "<g id=\"{id}-bottom\"><rect x=\"{}\" y=\"{inner_bottom}\" width=\"{inner}\" height=\"{}\" {bottom}/>\
 <rect x=\"{}\" y=\"{}\" width=\"{inner}\" height=\"1\" {border}/></g>",
-        x + frame, frame - 1.0, x + frame, bottom_edge - 1.0
+        x + frame,
+        frame - 1.0,
+        x + frame,
+        bottom_edge - 1.0
     );
     let _ = write!(
         svg,
         "<g id=\"{id}-bottomright\"><path d=\"M{inner_right},{inner_bottom} H{right_edge} V{} A{radius},{radius} 0 0 1 {},{bottom_edge} H{inner_right} Z\" {border}/>\
 <path d=\"M{inner_right},{inner_bottom} H{} V{} A{inset},{inset} 0 0 1 {},{} H{inner_right} Z\" {bottom}/></g>",
-        bottom_edge - radius, right_edge - radius,
-        right_edge - 1.0, bottom_edge - radius, right_edge - radius, bottom_edge - 1.0
+        bottom_edge - radius,
+        right_edge - radius,
+        right_edge - 1.0,
+        bottom_edge - radius,
+        right_edge - radius,
+        bottom_edge - 1.0
     );
 }
 
@@ -298,8 +428,16 @@ fn write_indicators(svg: &mut String, colors: &ModeColors, derived: &DerivedColo
                     format!("{kind}-{state}")
                 };
                 let alpha = if state == "disabled" { 0.5 } else { 1.0 };
-                let edge = if state == "normal" { derived.border } else { colors.accent_cyan };
-                let body = if is_checked { colors.accent_blue } else { derived.view };
+                let edge = if state == "normal" {
+                    derived.border
+                } else {
+                    colors.accent_cyan
+                };
+                let body = if is_checked {
+                    colors.accent_blue
+                } else {
+                    derived.view
+                };
                 let border = paint(edge.with_alpha(alpha));
                 let fill = paint(body.with_alpha(alpha));
                 let mark = paint(colors.on_accent.with_alpha(alpha));
@@ -316,12 +454,18 @@ fn write_indicators(svg: &mut String, colors: &ModeColors, derived: &DerivedColo
                         let _ = write!(
                             svg,
                             "<path d=\"M{},{} L{},{} L{},{} L{},{} L{},{} L{},{} Z\" {mark}/>",
-                            x + 3.5, origin_y + 8.0,
-                            x + 6.5, origin_y + 11.5,
-                            x + 12.5, origin_y + 4.0,
-                            x + 13.5, origin_y + 5.0,
-                            x + 6.5, origin_y + 13.5,
-                            x + 2.5, origin_y + 9.0
+                            x + 3.5,
+                            origin_y + 8.0,
+                            x + 6.5,
+                            origin_y + 11.5,
+                            x + 12.5,
+                            origin_y + 4.0,
+                            x + 13.5,
+                            origin_y + 5.0,
+                            x + 6.5,
+                            origin_y + 13.5,
+                            x + 2.5,
+                            origin_y + 9.0
                         );
                     }
                 } else {
@@ -333,7 +477,10 @@ fn write_indicators(svg: &mut String, colors: &ModeColors, derived: &DerivedColo
 <circle cx=\"{center_x}\" cy=\"{center_y}\" r=\"7\" {fill}/>"
                     );
                     if is_checked {
-                        let _ = write!(svg, "<circle cx=\"{center_x}\" cy=\"{center_y}\" r=\"3\" {mark}/>");
+                        let _ = write!(
+                            svg,
+                            "<circle cx=\"{center_x}\" cy=\"{center_y}\" r=\"3\" {mark}/>"
+                        );
                     }
                 }
                 svg.push_str("</g>");
@@ -385,8 +532,21 @@ mod tests {
         let palette = Palette::parse(include_str!("../../../palette.toml")).unwrap();
         let derived = DerivedColors::from_palette(&palette.dark, Mode::Dark);
         let svg = kvantum_svg(&palette.dark, &derived);
-        for piece in ["", "-top", "-bottom", "-left", "-right", "-topleft", "-topright", "-bottomleft", "-bottomright"] {
-            assert!(svg.contains(&format!("id=\"button-normal{piece}\"")), "{piece}");
+        for piece in [
+            "",
+            "-top",
+            "-bottom",
+            "-left",
+            "-right",
+            "-topleft",
+            "-topright",
+            "-bottomleft",
+            "-bottomright",
+        ] {
+            assert!(
+                svg.contains(&format!("id=\"button-normal{piece}\"")),
+                "{piece}"
+            );
         }
         assert!(svg.contains("id=\"slidercursor-pressed\""));
         assert!(svg.contains("id=\"checkbox-checked-focused\""));

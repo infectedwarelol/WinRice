@@ -83,7 +83,11 @@ fn dark_wallpaper(colors: &ModeColors, seed: u64) -> String {
     let swirl = random.pick(&[-1.0, 1.0]) * random.range(0.35, 0.9);
     let streak_count = 34 + (seed % 3) as usize * 6;
     let glow = colors.accent_blue.mix(colors.background, 0.82);
-    let streak_colors = [colors.accent_cyan, colors.accent_blue, colors.accent_lavender];
+    let streak_colors = [
+        colors.accent_cyan,
+        colors.accent_blue,
+        colors.accent_lavender,
+    ];
 
     let mut svg = String::new();
     open_svg(&mut svg);
@@ -108,7 +112,10 @@ fn dark_wallpaper(colors: &ModeColors, seed: u64) -> String {
     stop(&mut svg, 1.0, colors.background, 0.0);
     svg.push_str("</radialGradient>");
     for (index, color) in streak_colors.iter().enumerate() {
-        let _ = write!(svg, "<linearGradient id=\"streak{index}\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">");
+        let _ = write!(
+            svg,
+            "<linearGradient id=\"streak{index}\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">"
+        );
         stop(&mut svg, 0.0, *color, 0.0);
         stop(&mut svg, 0.35, *color, 0.9);
         stop(&mut svg, 1.0, *color, 0.0);
@@ -117,15 +124,22 @@ fn dark_wallpaper(colors: &ModeColors, seed: u64) -> String {
     svg.push_str("<filter id=\"blur\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feGaussianBlur stdDeviation=\"7\"/></filter>");
     svg.push_str("<filter id=\"soft\"><feGaussianBlur stdDeviation=\"1.2\"/></filter>");
     svg.push_str("</defs>");
-    let _ = write!(svg, "<rect width=\"{WIDTH}\" height=\"{HEIGHT}\" fill=\"url(#base)\"/>");
+    let _ = write!(
+        svg,
+        "<rect width=\"{WIDTH}\" height=\"{HEIGHT}\" fill=\"url(#base)\"/>"
+    );
 
     let base_angle = random.range(0.0, TAU);
     for index in 0..streak_count {
-        let angle = base_angle + TAU * index as f64 / streak_count as f64 + random.range(-0.08, 0.08);
+        let angle =
+            base_angle + TAU * index as f64 / streak_count as f64 + random.range(-0.08, 0.08);
         let start_radius = random.range(110.0, 260.0);
         let end_radius = random.range(1100.0, 1500.0);
         let bend = swirl * random.range(0.6, 1.2);
-        let start = (center_x + angle.cos() * start_radius, center_y + angle.sin() * start_radius);
+        let start = (
+            center_x + angle.cos() * start_radius,
+            center_y + angle.sin() * start_radius,
+        );
         let control_angle = angle + bend * 0.5;
         let control_radius = (start_radius + end_radius) * 0.45;
         let control = (
@@ -133,11 +147,22 @@ fn dark_wallpaper(colors: &ModeColors, seed: u64) -> String {
             center_y + control_angle.sin() * control_radius,
         );
         let end_angle = angle + bend;
-        let end = (center_x + end_angle.cos() * end_radius, center_y + end_angle.sin() * end_radius);
+        let end = (
+            center_x + end_angle.cos() * end_radius,
+            center_y + end_angle.sin() * end_radius,
+        );
         let gradient = random.pick(&[0usize, 0, 1, 1, 2]);
         let is_glow = index % 5 == 0;
-        let width = if is_glow { random.range(8.0, 18.0) } else { random.range(0.8, 3.2) };
-        let opacity = if is_glow { random.range(0.10, 0.22) } else { random.range(0.12, 0.42) };
+        let width = if is_glow {
+            random.range(8.0, 18.0)
+        } else {
+            random.range(0.8, 3.2)
+        };
+        let opacity = if is_glow {
+            random.range(0.10, 0.22)
+        } else {
+            random.range(0.12, 0.42)
+        };
         let filter = if is_glow { "url(#blur)" } else { "url(#soft)" };
         let _ = write!(
             svg,
@@ -160,7 +185,10 @@ fn dark_wallpaper(colors: &ModeColors, seed: u64) -> String {
             random.range(0.05, 0.3)
         );
     }
-    let _ = write!(svg, "<rect width=\"{WIDTH}\" height=\"{HEIGHT}\" fill=\"url(#dim)\"/>");
+    let _ = write!(
+        svg,
+        "<rect width=\"{WIDTH}\" height=\"{HEIGHT}\" fill=\"url(#dim)\"/>"
+    );
     svg.push_str("</svg>\n");
     svg
 }
@@ -195,7 +223,9 @@ fn light_wallpaper(colors: &ModeColors, seed: u64) -> String {
     stop(&mut svg, 0.28, colors.background, 1.0);
     stop(&mut svg, 0.65, middle, 1.0);
     stop(&mut svg, 1.0, deep, 1.0);
-    svg.push_str("</linearGradient><linearGradient id=\"ray\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">");
+    svg.push_str(
+        "</linearGradient><linearGradient id=\"ray\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">",
+    );
     stop(&mut svg, 0.0, colors.on_accent, 0.55);
     stop(&mut svg, 1.0, colors.on_accent, 0.0);
     svg.push_str("</linearGradient><radialGradient id=\"bubble\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\">");
@@ -209,7 +239,10 @@ fn light_wallpaper(colors: &ModeColors, seed: u64) -> String {
     svg.push_str("<filter id=\"rayblur\" x=\"-30%\" y=\"-10%\" width=\"160%\" height=\"120%\"><feGaussianBlur stdDeviation=\"14\"/></filter>");
     svg.push_str("<filter id=\"shimmer\"><feGaussianBlur stdDeviation=\"1.5\"/></filter>");
     svg.push_str("</defs>");
-    let _ = write!(svg, "<rect width=\"{WIDTH}\" height=\"{HEIGHT}\" fill=\"url(#water)\"/>");
+    let _ = write!(
+        svg,
+        "<rect width=\"{WIDTH}\" height=\"{HEIGHT}\" fill=\"url(#water)\"/>"
+    );
 
     let ray_count = 7 + (seed % 3) as usize * 2;
     let lean = random.range(-0.35, 0.35);
@@ -237,7 +270,12 @@ fn light_wallpaper(colors: &ModeColors, seed: u64) -> String {
         while x < WIDTH + 40.0 {
             let step = random.range(50.0, 110.0);
             let crest = base_y + random.range(-14.0, 14.0);
-            let _ = write!(path, " Q{:.1},{crest:.1} {:.1},{base_y:.1}", x + step / 2.0, x + step);
+            let _ = write!(
+                path,
+                " Q{:.1},{crest:.1} {:.1},{base_y:.1}",
+                x + step / 2.0,
+                x + step
+            );
             x += step;
         }
         let _ = write!(
@@ -282,7 +320,10 @@ fn light_wallpaper(colors: &ModeColors, seed: u64) -> String {
         placed += 1;
     }
 
-    let _ = write!(svg, "<rect width=\"{WIDTH}\" height=\"{HEIGHT}\" fill=\"url(#calm)\"/>");
+    let _ = write!(
+        svg,
+        "<rect width=\"{WIDTH}\" height=\"{HEIGHT}\" fill=\"url(#calm)\"/>"
+    );
     svg.push_str("</svg>\n");
     svg
 }
@@ -316,7 +357,10 @@ mod tests {
         let wallpapers = generate_wallpapers(&palette());
         assert_eq!(wallpapers.len(), WALLPAPERS_PER_MODE * 2);
         for mode in Mode::ALL {
-            let set: Vec<&Wallpaper> = wallpapers.iter().filter(|wallpaper| wallpaper.mode == mode).collect();
+            let set: Vec<&Wallpaper> = wallpapers
+                .iter()
+                .filter(|wallpaper| wallpaper.mode == mode)
+                .collect();
             assert_eq!(set.len(), WALLPAPERS_PER_MODE);
             for (index, wallpaper) in set.iter().enumerate() {
                 assert!(wallpaper.svg.starts_with("<?xml"));
@@ -331,7 +375,10 @@ mod tests {
 
     #[test]
     fn generation_is_deterministic() {
-        assert_eq!(generate_wallpapers(&palette()), generate_wallpapers(&palette()));
+        assert_eq!(
+            generate_wallpapers(&palette()),
+            generate_wallpapers(&palette())
+        );
     }
 
     #[test]

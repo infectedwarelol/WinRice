@@ -16,20 +16,59 @@ pub const KONSOLE_PROFILE: &str = "CyberRice.profile";
 pub const TICK_TIMER: &str = "cyberrice-tick.timer";
 
 const TEMPLATES: &[(&str, &str)] = &[
-    ("color-scheme.colors", include_str!("../templates/color-scheme.colors.j2")),
-    ("konsole.colorscheme", include_str!("../templates/konsole.colorscheme.j2")),
-    ("konsole.profile", include_str!("../templates/konsole.profile.j2")),
-    ("kvantum.kvconfig", include_str!("../templates/kvantum.kvconfig.j2")),
-    ("fastfetch.jsonc", include_str!("../templates/fastfetch.jsonc.j2")),
-    ("fish_prompt.fish", include_str!("../templates/fish_prompt.fish.j2")),
+    (
+        "color-scheme.colors",
+        include_str!("../templates/color-scheme.colors.j2"),
+    ),
+    (
+        "konsole.colorscheme",
+        include_str!("../templates/konsole.colorscheme.j2"),
+    ),
+    (
+        "konsole.profile",
+        include_str!("../templates/konsole.profile.j2"),
+    ),
+    (
+        "kvantum.kvconfig",
+        include_str!("../templates/kvantum.kvconfig.j2"),
+    ),
+    (
+        "fastfetch.jsonc",
+        include_str!("../templates/fastfetch.jsonc.j2"),
+    ),
+    (
+        "fish_prompt.fish",
+        include_str!("../templates/fish_prompt.fish.j2"),
+    ),
     ("gtk.css", include_str!("../templates/gtk.css.j2")),
-    ("userChrome.css", include_str!("../templates/userChrome.css.j2")),
-    ("userContent.css", include_str!("../templates/userContent.css.j2")),
-    ("sddm-theme.conf", include_str!("../templates/sddm-theme.conf.j2")),
-    ("cursor-environment.conf", include_str!("../templates/cursor-environment.conf.j2")),
-    ("CyberTheme.qml", include_str!("../templates/CyberTheme.qml.j2")),
-    ("cyberrice-tick.service", include_str!("../templates/cyberrice-tick.service.j2")),
-    ("cyberrice-tick.timer", include_str!("../templates/cyberrice-tick.timer.j2")),
+    (
+        "userChrome.css",
+        include_str!("../templates/userChrome.css.j2"),
+    ),
+    (
+        "userContent.css",
+        include_str!("../templates/userContent.css.j2"),
+    ),
+    (
+        "sddm-theme.conf",
+        include_str!("../templates/sddm-theme.conf.j2"),
+    ),
+    (
+        "cursor-environment.conf",
+        include_str!("../templates/cursor-environment.conf.j2"),
+    ),
+    (
+        "CyberTheme.qml",
+        include_str!("../templates/CyberTheme.qml.j2"),
+    ),
+    (
+        "cyberrice-tick.service",
+        include_str!("../templates/cyberrice-tick.service.j2"),
+    ),
+    (
+        "cyberrice-tick.timer",
+        include_str!("../templates/cyberrice-tick.timer.j2"),
+    ),
 ];
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -131,9 +170,9 @@ fn camel_case(snake: &str) -> String {
 }
 
 fn validate_helper_path(path: &Path) -> Result<String, CoreError> {
-    let text = path
-        .to_str()
-        .ok_or_else(|| CoreError::InvalidPalette(format!("helper path {} is not UTF-8", path.display())))?;
+    let text = path.to_str().ok_or_else(|| {
+        CoreError::InvalidPalette(format!("helper path {} is not UTF-8", path.display()))
+    })?;
     if text.contains(['\'', '"', '\\', '\n']) {
         return Err(CoreError::InvalidPalette(format!(
             "helper path {text} contains a quote, backslash, or newline"
@@ -153,7 +192,11 @@ impl ThemeGenerator {
         })
     }
 
-    fn context<'a>(&self, inputs: &ThemeInputs<'a>, mode: Mode) -> Result<TemplateContext<'a>, CoreError> {
+    fn context<'a>(
+        &self,
+        inputs: &ThemeInputs<'a>,
+        mode: Mode,
+    ) -> Result<TemplateContext<'a>, CoreError> {
         let palette = inputs.palette;
         let colors = palette.colors(mode);
         let derived = DerivedColors::from_palette(colors, mode);
@@ -270,12 +313,18 @@ impl ThemeGenerator {
             self.renderer.render("cyberrice-tick.timer", &context)?,
         ));
         files.push(GeneratedFile::data(
-            Path::new("cyberrice").join("sddm").join("cyberrice").join("theme.conf"),
+            Path::new("cyberrice")
+                .join("sddm")
+                .join("cyberrice")
+                .join("theme.conf"),
             self.renderer.render("sddm-theme.conf", &context)?,
         ));
 
         let cursor_dir = Path::new("icons").join(cursor::THEME_NAME);
-        files.push(GeneratedFile::data(cursor_dir.join("index.theme"), cursor::index_theme()));
+        files.push(GeneratedFile::data(
+            cursor_dir.join("index.theme"),
+            cursor::index_theme(),
+        ));
         files.push(GeneratedFile::data(
             Path::new("icons").join("default").join("index.theme"),
             format!("[Icon Theme]\nInherits={}\n", cursor::THEME_NAME),
@@ -294,7 +343,10 @@ impl ThemeGenerator {
             .render("CyberTheme.qml", self.context(inputs, inputs.mode)?)
     }
 
-    pub fn render_browser_theme(&self, inputs: &ThemeInputs<'_>) -> Result<BrowserTheme, CoreError> {
+    pub fn render_browser_theme(
+        &self,
+        inputs: &ThemeInputs<'_>,
+    ) -> Result<BrowserTheme, CoreError> {
         let context = self.context(inputs, inputs.mode)?;
         Ok(BrowserTheme {
             user_chrome: self.renderer.render("userChrome.css", &context)?,
@@ -338,19 +390,31 @@ mod tests {
             };
             let files = generator.generate(&inputs).unwrap();
             let dark_scheme = text_of(&files, "CyberRiceDark.colors");
-            assert!(dark_scheme.contains("[Colors:Selection]\nBackgroundAlternate=95,200,255\nBackgroundNormal=47,123,255"));
+            assert!(dark_scheme.contains(
+                "[Colors:Selection]\nBackgroundAlternate=95,200,255\nBackgroundNormal=47,123,255"
+            ));
             assert!(dark_scheme.contains("ColorScheme=CyberRiceDark"));
             let profile = text_of(&files, KONSOLE_PROFILE);
             assert!(profile.contains(&format!("ColorScheme=CyberRice{}", mode.title())));
             assert!(text_of(&files, "config.jsonc").contains("\"symbol\": \"circle\""));
             let qml = generator.render_qml_theme(&inputs).unwrap();
-            assert!(qml.contains("readonly property color accentCyan: isDarkMode ? \"#ff5fc8ff\" : \"#ff2aaee8\""));
+            assert!(qml.contains(
+                "readonly property color accentCyan: isDarkMode ? \"#ff5fc8ff\" : \"#ff2aaee8\""
+            ));
             assert!(qml.contains("readonly property color glassSurface"));
             let browser = generator.render_browser_theme(&inputs).unwrap();
-            assert!(browser.user_chrome.contains("--cyberrice-accent-cyan: #5fc8ff;"));
+            assert!(
+                browser
+                    .user_chrome
+                    .contains("--cyberrice-accent-cyan: #5fc8ff;")
+            );
             for file in &files {
                 if let Contents::Text(text) = &file.contents {
-                    assert!(!text.contains("61,174,233"), "breeze blue leaked into {:?}", file.destination);
+                    assert!(
+                        !text.contains("61,174,233"),
+                        "breeze blue leaked into {:?}",
+                        file.destination
+                    );
                 }
             }
         }

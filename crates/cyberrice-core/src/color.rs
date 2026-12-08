@@ -136,7 +136,9 @@ impl Color {
     }
 
     pub fn over(self, background: Color) -> Self {
-        background.with_alpha(1.0).mix(self.with_alpha(1.0), self.alpha)
+        background
+            .with_alpha(1.0)
+            .mix(self.with_alpha(1.0), self.alpha)
     }
 
     pub fn relative_luminance(&self) -> f64 {
@@ -179,7 +181,10 @@ mod tests {
 
     #[test]
     fn parses_hex_and_rgba() {
-        assert_eq!(Color::parse("#5FC8FF").unwrap(), Color::opaque(95, 200, 255));
+        assert_eq!(
+            Color::parse("#5FC8FF").unwrap(),
+            Color::opaque(95, 200, 255)
+        );
         let glass = Color::parse("rgba(16, 30, 52, 0.62)").unwrap();
         assert_eq!((glass.red, glass.green, glass.blue), (16, 30, 52));
         assert!((glass.alpha - 0.62).abs() < f32::EPSILON);
@@ -188,7 +193,14 @@ mod tests {
 
     #[test]
     fn rejects_malformed_colors() {
-        for input in ["5FC8FF", "#5FC8F", "#GGGGGG", "rgba(1,2,3)", "rgba(1,2,3,1.5)", "#ééé"] {
+        for input in [
+            "5FC8FF",
+            "#5FC8F",
+            "#GGGGGG",
+            "rgba(1,2,3)",
+            "rgba(1,2,3,1.5)",
+            "#ééé",
+        ] {
             assert!(Color::parse(input).is_err(), "{input} should fail");
         }
     }
@@ -200,12 +212,18 @@ mod tests {
         assert_eq!(glass.qml(), "#9e101e34");
         assert_eq!(glass.kde_rgb(), "16,30,52");
         assert_eq!(Color::opaque(95, 200, 255).css(), "#5fc8ff");
-        assert_eq!(Color::opaque(95, 200, 255).ansi_truecolor(), "38;2;95;200;255");
+        assert_eq!(
+            Color::opaque(95, 200, 255).ansi_truecolor(),
+            "38;2;95;200;255"
+        );
     }
 
     #[test]
     fn composites_over_background() {
         let half_white = Color::opaque(255, 255, 255).with_alpha(0.5);
-        assert_eq!(half_white.over(Color::opaque(0, 0, 0)), Color::opaque(128, 128, 128));
+        assert_eq!(
+            half_white.over(Color::opaque(0, 0, 0)),
+            Color::opaque(128, 128, 128)
+        );
     }
 }

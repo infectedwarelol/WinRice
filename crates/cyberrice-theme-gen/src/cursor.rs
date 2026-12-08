@@ -16,9 +16,20 @@ type Point = (f32, f32);
 #[derive(Debug, Clone)]
 enum Shape {
     Polygon(Vec<Point>),
-    Circle { center: Point, radius: f32 },
-    Capsule { from: Point, to: Point, radius: f32 },
-    Ring { center: Point, outer: f32, inner: f32 },
+    Circle {
+        center: Point,
+        radius: f32,
+    },
+    Capsule {
+        from: Point,
+        to: Point,
+        radius: f32,
+    },
+    Ring {
+        center: Point,
+        outer: f32,
+        inner: f32,
+    },
 }
 
 fn distance_to_segment(point: Point, from: Point, to: Point) -> f32 {
@@ -46,8 +57,7 @@ impl Shape {
                 outer,
                 inner,
             } => {
-                let distance =
-                    ((point.0 - center.0).powi(2) + (point.1 - center.1).powi(2)).sqrt();
+                let distance = ((point.0 - center.0).powi(2) + (point.1 - center.1).powi(2)).sqrt();
                 (distance - (outer + inner) / 2.0).abs() - (outer - inner) / 2.0
             }
             Shape::Polygon(vertices) => {
@@ -78,7 +88,9 @@ impl Shape {
             (0.5 + x * cosine - y * sine, 0.5 + x * sine + y * cosine)
         };
         match self {
-            Shape::Polygon(vertices) => Shape::Polygon(vertices.iter().copied().map(rotate).collect()),
+            Shape::Polygon(vertices) => {
+                Shape::Polygon(vertices.iter().copied().map(rotate).collect())
+            }
             Shape::Circle { center, radius } => Shape::Circle {
                 center: rotate(*center),
                 radius: *radius,
@@ -181,19 +193,46 @@ fn arrow_with_badge(badge: Vec<Shape>) -> CursorDesign {
 
 fn plus_badge() -> Vec<Shape> {
     vec![
-        Shape::Capsule { from: (0.68, 0.80), to: (0.90, 0.80), radius: 0.035 },
-        Shape::Capsule { from: (0.79, 0.69), to: (0.79, 0.91), radius: 0.035 },
+        Shape::Capsule {
+            from: (0.68, 0.80),
+            to: (0.90, 0.80),
+            radius: 0.035,
+        },
+        Shape::Capsule {
+            from: (0.79, 0.69),
+            to: (0.79, 0.91),
+            radius: 0.035,
+        },
     ]
 }
 
 fn pointing_hand() -> CursorDesign {
     CursorDesign {
         layers: vec![Layer::gloss(vec![
-            Shape::Capsule { from: (0.40, 0.12), to: (0.40, 0.52), radius: 0.08 },
-            Shape::Capsule { from: (0.56, 0.44), to: (0.56, 0.56), radius: 0.075 },
-            Shape::Capsule { from: (0.70, 0.48), to: (0.70, 0.60), radius: 0.07 },
-            Shape::Capsule { from: (0.22, 0.56), to: (0.32, 0.70), radius: 0.07 },
-            Shape::Circle { center: (0.52, 0.70), radius: 0.22 },
+            Shape::Capsule {
+                from: (0.40, 0.12),
+                to: (0.40, 0.52),
+                radius: 0.08,
+            },
+            Shape::Capsule {
+                from: (0.56, 0.44),
+                to: (0.56, 0.56),
+                radius: 0.075,
+            },
+            Shape::Capsule {
+                from: (0.70, 0.48),
+                to: (0.70, 0.60),
+                radius: 0.07,
+            },
+            Shape::Capsule {
+                from: (0.22, 0.56),
+                to: (0.32, 0.70),
+                radius: 0.07,
+            },
+            Shape::Circle {
+                center: (0.52, 0.70),
+                radius: 0.22,
+            },
         ])],
         hotspot: (0.40, 0.04),
     }
@@ -203,12 +242,35 @@ fn open_hand(is_closed: bool) -> CursorDesign {
     let finger_top = if is_closed { 0.42 } else { 0.18 };
     CursorDesign {
         layers: vec![Layer::gloss(vec![
-            Shape::Capsule { from: (0.30, finger_top + 0.08), to: (0.33, 0.55), radius: 0.065 },
-            Shape::Capsule { from: (0.44, finger_top), to: (0.45, 0.52), radius: 0.07 },
-            Shape::Capsule { from: (0.58, finger_top + 0.02), to: (0.58, 0.52), radius: 0.07 },
-            Shape::Capsule { from: (0.71, finger_top + 0.10), to: (0.70, 0.56), radius: 0.06 },
-            Shape::Capsule { from: (0.16, 0.52), to: (0.27, 0.66), radius: 0.065 },
-            Shape::Circle { center: (0.50, 0.68), radius: 0.22 },
+            Shape::Capsule {
+                from: (0.30, finger_top + 0.08),
+                to: (0.33, 0.55),
+                radius: 0.065,
+            },
+            Shape::Capsule {
+                from: (0.44, finger_top),
+                to: (0.45, 0.52),
+                radius: 0.07,
+            },
+            Shape::Capsule {
+                from: (0.58, finger_top + 0.02),
+                to: (0.58, 0.52),
+                radius: 0.07,
+            },
+            Shape::Capsule {
+                from: (0.71, finger_top + 0.10),
+                to: (0.70, 0.56),
+                radius: 0.06,
+            },
+            Shape::Capsule {
+                from: (0.16, 0.52),
+                to: (0.27, 0.66),
+                radius: 0.065,
+            },
+            Shape::Circle {
+                center: (0.50, 0.68),
+                radius: 0.22,
+            },
         ])],
         hotspot: (0.5, 0.5),
     }
@@ -216,12 +278,27 @@ fn open_hand(is_closed: bool) -> CursorDesign {
 
 fn text_beam(is_vertical: bool) -> CursorDesign {
     let shapes = vec![
-        Shape::Capsule { from: (0.5, 0.18), to: (0.5, 0.82), radius: 0.045 },
-        Shape::Capsule { from: (0.36, 0.15), to: (0.64, 0.15), radius: 0.04 },
-        Shape::Capsule { from: (0.36, 0.85), to: (0.64, 0.85), radius: 0.04 },
+        Shape::Capsule {
+            from: (0.5, 0.18),
+            to: (0.5, 0.82),
+            radius: 0.045,
+        },
+        Shape::Capsule {
+            from: (0.36, 0.15),
+            to: (0.64, 0.15),
+            radius: 0.04,
+        },
+        Shape::Capsule {
+            from: (0.36, 0.85),
+            to: (0.64, 0.85),
+            radius: 0.04,
+        },
     ];
     let shapes = if is_vertical {
-        shapes.iter().map(|shape| shape.rotated(FRAC_PI_2)).collect()
+        shapes
+            .iter()
+            .map(|shape| shape.rotated(FRAC_PI_2))
+            .collect()
     } else {
         shapes
     };
@@ -235,10 +312,16 @@ fn double_arrow(angle: f32) -> CursorDesign {
     let shapes = [
         Shape::Polygon(vec![(0.06, 0.5), (0.30, 0.28), (0.30, 0.72)]),
         Shape::Polygon(vec![(0.94, 0.5), (0.70, 0.28), (0.70, 0.72)]),
-        Shape::Capsule { from: (0.26, 0.5), to: (0.74, 0.5), radius: 0.07 },
+        Shape::Capsule {
+            from: (0.26, 0.5),
+            to: (0.74, 0.5),
+            radius: 0.07,
+        },
     ];
     CursorDesign {
-        layers: vec![Layer::gloss(shapes.iter().map(|shape| shape.rotated(angle)).collect())],
+        layers: vec![Layer::gloss(
+            shapes.iter().map(|shape| shape.rotated(angle)).collect(),
+        )],
         hotspot: (0.5, 0.5),
     }
 }
@@ -248,7 +331,14 @@ fn four_way_arrow() -> CursorDesign {
     for quarter in 0..4 {
         let angle = quarter as f32 * FRAC_PI_2;
         shapes.push(Shape::Polygon(vec![(0.04, 0.5), (0.22, 0.34), (0.22, 0.66)]).rotated(angle));
-        shapes.push(Shape::Capsule { from: (0.18, 0.5), to: (0.5, 0.5), radius: 0.055 }.rotated(angle));
+        shapes.push(
+            Shape::Capsule {
+                from: (0.18, 0.5),
+                to: (0.5, 0.5),
+                radius: 0.055,
+            }
+            .rotated(angle),
+        );
     }
     CursorDesign {
         layers: vec![Layer::gloss(shapes)],
@@ -260,9 +350,21 @@ fn crosshair(is_thick: bool) -> CursorDesign {
     let radius = if is_thick { 0.07 } else { 0.035 };
     CursorDesign {
         layers: vec![Layer::gloss(vec![
-            Shape::Capsule { from: (0.5, 0.08), to: (0.5, 0.92), radius },
-            Shape::Capsule { from: (0.08, 0.5), to: (0.92, 0.5), radius },
-            Shape::Ring { center: (0.5, 0.5), outer: 0.2, inner: 0.14 },
+            Shape::Capsule {
+                from: (0.5, 0.08),
+                to: (0.5, 0.92),
+                radius,
+            },
+            Shape::Capsule {
+                from: (0.08, 0.5),
+                to: (0.92, 0.5),
+                radius,
+            },
+            Shape::Ring {
+                center: (0.5, 0.5),
+                outer: 0.2,
+                inner: 0.14,
+            },
         ])],
         hotspot: (0.5, 0.5),
     }
@@ -271,8 +373,16 @@ fn crosshair(is_thick: bool) -> CursorDesign {
 fn not_allowed() -> CursorDesign {
     CursorDesign {
         layers: vec![Layer::gloss(vec![
-            Shape::Ring { center: (0.5, 0.5), outer: 0.38, inner: 0.27 },
-            Shape::Capsule { from: (0.30, 0.30), to: (0.70, 0.70), radius: 0.055 },
+            Shape::Ring {
+                center: (0.5, 0.5),
+                outer: 0.38,
+                inner: 0.27,
+            },
+            Shape::Capsule {
+                from: (0.30, 0.30),
+                to: (0.70, 0.70),
+                radius: 0.055,
+            },
         ])],
         hotspot: (0.5, 0.5),
     }
@@ -280,12 +390,28 @@ fn not_allowed() -> CursorDesign {
 
 fn magnifier(has_plus: bool) -> CursorDesign {
     let mut shapes = vec![
-        Shape::Ring { center: (0.42, 0.42), outer: 0.30, inner: 0.22 },
-        Shape::Capsule { from: (0.64, 0.64), to: (0.88, 0.88), radius: 0.07 },
-        Shape::Capsule { from: (0.30, 0.42), to: (0.54, 0.42), radius: 0.035 },
+        Shape::Ring {
+            center: (0.42, 0.42),
+            outer: 0.30,
+            inner: 0.22,
+        },
+        Shape::Capsule {
+            from: (0.64, 0.64),
+            to: (0.88, 0.88),
+            radius: 0.07,
+        },
+        Shape::Capsule {
+            from: (0.30, 0.42),
+            to: (0.54, 0.42),
+            radius: 0.035,
+        },
     ];
     if has_plus {
-        shapes.push(Shape::Capsule { from: (0.42, 0.30), to: (0.42, 0.54), radius: 0.035 });
+        shapes.push(Shape::Capsule {
+            from: (0.42, 0.30),
+            to: (0.42, 0.54),
+            radius: 0.035,
+        });
     }
     CursorDesign {
         layers: vec![Layer::gloss(shapes)],
@@ -295,7 +421,11 @@ fn magnifier(has_plus: bool) -> CursorDesign {
 
 fn spinner(phase: f32, center: Point, outer: f32, inner: f32) -> Layer {
     Layer {
-        shapes: vec![Shape::Ring { center, outer, inner }],
+        shapes: vec![Shape::Ring {
+            center,
+            outer,
+            inner,
+        }],
         paint: Paint::Spinner { phase, center },
     }
 }
@@ -303,7 +433,12 @@ fn spinner(phase: f32, center: Point, outer: f32, inner: f32) -> Layer {
 fn wait_frames() -> Vec<CursorDesign> {
     (0..ANIMATION_FRAMES)
         .map(|frame| CursorDesign {
-            layers: vec![spinner(frame as f32 / ANIMATION_FRAMES as f32, (0.5, 0.5), 0.40, 0.24)],
+            layers: vec![spinner(
+                frame as f32 / ANIMATION_FRAMES as f32,
+                (0.5, 0.5),
+                0.40,
+                0.24,
+            )],
             hotspot: (0.5, 0.5),
         })
         .collect()
@@ -314,7 +449,12 @@ fn progress_frames() -> Vec<CursorDesign> {
         .map(|frame| CursorDesign {
             layers: vec![
                 Layer::gloss(vec![arrow_shape()]),
-                spinner(frame as f32 / ANIMATION_FRAMES as f32, (0.76, 0.76), 0.2, 0.11),
+                spinner(
+                    frame as f32 / ANIMATION_FRAMES as f32,
+                    (0.76, 0.76),
+                    0.2,
+                    0.11,
+                ),
             ],
             hotspot: (0.14, 0.06),
         })
@@ -334,12 +474,20 @@ fn paint_color(paint: Paint, point: Point, palette: &CursorPalette) -> Color {
         Paint::Spinner { phase, center } => {
             let angle = (point.1 - center.1).atan2(point.0 - center.0);
             let turn = (angle / TAU - phase).rem_euclid(1.0);
-            palette.bottom.mix(palette.top, turn).mix(palette.gloss, turn * turn * 0.4)
+            palette
+                .bottom
+                .mix(palette.top, turn)
+                .mix(palette.gloss, turn * turn * 0.4)
         }
     }
 }
 
-fn sample(design: &CursorDesign, point: Point, pixel_size: f32, palette: &CursorPalette) -> Option<Color> {
+fn sample(
+    design: &CursorDesign,
+    point: Point,
+    pixel_size: f32,
+    palette: &CursorPalette,
+) -> Option<Color> {
     let outline_width = 1.4 * pixel_size;
     let rim_width = outline_width + pixel_size;
     let mut result = None;
@@ -356,7 +504,12 @@ fn sample(design: &CursorDesign, point: Point, pixel_size: f32, palette: &Cursor
     result
 }
 
-fn rasterize(design: &CursorDesign, nominal_size: u32, delay_ms: u32, palette: &CursorPalette) -> CursorImage {
+fn rasterize(
+    design: &CursorDesign,
+    nominal_size: u32,
+    delay_ms: u32,
+    palette: &CursorPalette,
+) -> CursorImage {
     let size = nominal_size;
     let pixel_size = 1.0 / size as f32;
     let samples_per_pixel = (SUPERSAMPLING * SUPERSAMPLING) as f32;
@@ -367,7 +520,8 @@ fn rasterize(design: &CursorDesign, nominal_size: u32, delay_ms: u32, palette: &
             for sub_row in 0..SUPERSAMPLING {
                 for sub_column in 0..SUPERSAMPLING {
                     let point = (
-                        (column as f32 + (sub_column as f32 + 0.5) / SUPERSAMPLING as f32) * pixel_size,
+                        (column as f32 + (sub_column as f32 + 0.5) / SUPERSAMPLING as f32)
+                            * pixel_size,
                         (row as f32 + (sub_row as f32 + 0.5) / SUPERSAMPLING as f32) * pixel_size,
                     );
                     let Some(color) = sample(design, point, pixel_size, palette) else {
@@ -436,7 +590,11 @@ fn encode_xcursor(images: &[CursorImage]) -> Vec<u8> {
 }
 
 fn render_cursor(frames: &[CursorDesign], palette: &CursorPalette) -> Vec<u8> {
-    let delay = if frames.len() > 1 { ANIMATION_DELAY_MS } else { 0 };
+    let delay = if frames.len() > 1 {
+        ANIMATION_DELAY_MS
+    } else {
+        0
+    };
     let images: Vec<CursorImage> = NOMINAL_SIZES
         .iter()
         .flat_map(|size| frames.iter().map(move |frame| (size, frame)))
@@ -447,25 +605,196 @@ fn render_cursor(frames: &[CursorDesign], palette: &CursorPalette) -> Vec<u8> {
 
 fn cursor_set() -> Vec<(Vec<CursorDesign>, &'static [&'static str])> {
     vec![
-        (vec![arrow()], &["default", "left_ptr", "arrow", "top_left_arrow", "left-arrow", "context-menu"]),
-        (vec![pointing_hand()], &["pointer", "hand1", "hand2", "pointing_hand", "e29285e634086352946a0e7090d73106", "9d800788f1b08800ae810202380a0822"]),
+        (
+            vec![arrow()],
+            &[
+                "default",
+                "left_ptr",
+                "arrow",
+                "top_left_arrow",
+                "left-arrow",
+                "context-menu",
+            ],
+        ),
+        (
+            vec![pointing_hand()],
+            &[
+                "pointer",
+                "hand1",
+                "hand2",
+                "pointing_hand",
+                "e29285e634086352946a0e7090d73106",
+                "9d800788f1b08800ae810202380a0822",
+            ],
+        ),
         (vec![text_beam(false)], &["text", "xterm", "ibeam"]),
         (vec![text_beam(true)], &["vertical-text"]),
         (wait_frames(), &["wait", "watch"]),
-        (progress_frames(), &["progress", "left_ptr_watch", "half-busy", "00000000000000020006000e7e9ffc3f", "08e8e1c95fe2fc01f976f1e063a24ccd", "3ecb610c1bf2410f44200f48c40d3599"]),
-        (vec![crosshair(false)], &["crosshair", "cross", "tcross", "cross_reverse", "diamond_cross"]),
+        (
+            progress_frames(),
+            &[
+                "progress",
+                "left_ptr_watch",
+                "half-busy",
+                "00000000000000020006000e7e9ffc3f",
+                "08e8e1c95fe2fc01f976f1e063a24ccd",
+                "3ecb610c1bf2410f44200f48c40d3599",
+            ],
+        ),
+        (
+            vec![crosshair(false)],
+            &[
+                "crosshair",
+                "cross",
+                "tcross",
+                "cross_reverse",
+                "diamond_cross",
+            ],
+        ),
         (vec![crosshair(true)], &["cell", "plus"]),
-        (vec![four_way_arrow()], &["move", "all-scroll", "fleur", "size_all", "dnd-move", "4498f0e0c1937ffe01fd06f973665830", "9081237383d90e509aa00f00170e968f"]),
-        (vec![double_arrow(0.0)], &["ew-resize", "col-resize", "sb_h_double_arrow", "h_double_arrow", "size_hor", "split_h", "e-resize", "w-resize", "left_side", "right_side", "14fef782d02440884392942c11205230", "028006030e0e7ebffc7f7070c0600140"]),
-        (vec![double_arrow(FRAC_PI_2)], &["ns-resize", "row-resize", "sb_v_double_arrow", "v_double_arrow", "size_ver", "split_v", "n-resize", "s-resize", "top_side", "bottom_side", "00008160000006810000408080010102", "2870a09082c103050810ffdffffe0204"]),
-        (vec![double_arrow(FRAC_PI_4)], &["nwse-resize", "nw-resize", "se-resize", "size_fdiag", "top_left_corner", "bottom_right_corner", "bd_double_arrow", "c7088f0f3e6c8088236ef8e1e3e70000"]),
-        (vec![double_arrow(-FRAC_PI_4)], &["nesw-resize", "ne-resize", "sw-resize", "size_bdiag", "top_right_corner", "bottom_left_corner", "fd_double_arrow", "fcf1c3c7cd4491d801f1e1c78f100000"]),
-        (vec![not_allowed()], &["not-allowed", "forbidden", "crossed_circle", "circle", "no-drop", "dnd-no-drop", "dnd-none", "03b6e0fcb3499374a867c041f52298f0"]),
-        (vec![arrow_with_badge(vec![Shape::Ring { center: (0.78, 0.78), outer: 0.13, inner: 0.07 }])], &["help", "question_arrow", "whats_this", "left_ptr_help", "5c6cd98b3f3ebcb1f9c7f1c204630408", "d9ce0ab605698f320427677b458ad60b"]),
-        (vec![open_hand(false)], &["grab", "openhand", "9141b49c8149039304290b508d208c40", "5aca4d189052212118709018842178c0"]),
-        (vec![open_hand(true)], &["grabbing", "closedhand", "208530c400c041818281048008011002", "fcf21c00b30f7e3f83fe0dfd12e71cff"]),
-        (vec![arrow_with_badge(plus_badge())], &["copy", "dnd-copy", "1081e37283d90000800003c07f3ef6bf", "6407b0e94181790501fd1e167b474872", "b66166c04f8c3109214a4fbd64a50fc8"]),
-        (vec![arrow_with_badge(vec![Shape::Capsule { from: (0.68, 0.86), to: (0.90, 0.70), radius: 0.04 }])], &["alias", "link", "dnd-link", "3085a0e285430894940527032f8b26df", "640fb0e74195791501fd1ed57b41487f", "a2a266d0498c3104214a47bd64ab0fc8"]),
+        (
+            vec![four_way_arrow()],
+            &[
+                "move",
+                "all-scroll",
+                "fleur",
+                "size_all",
+                "dnd-move",
+                "4498f0e0c1937ffe01fd06f973665830",
+                "9081237383d90e509aa00f00170e968f",
+            ],
+        ),
+        (
+            vec![double_arrow(0.0)],
+            &[
+                "ew-resize",
+                "col-resize",
+                "sb_h_double_arrow",
+                "h_double_arrow",
+                "size_hor",
+                "split_h",
+                "e-resize",
+                "w-resize",
+                "left_side",
+                "right_side",
+                "14fef782d02440884392942c11205230",
+                "028006030e0e7ebffc7f7070c0600140",
+            ],
+        ),
+        (
+            vec![double_arrow(FRAC_PI_2)],
+            &[
+                "ns-resize",
+                "row-resize",
+                "sb_v_double_arrow",
+                "v_double_arrow",
+                "size_ver",
+                "split_v",
+                "n-resize",
+                "s-resize",
+                "top_side",
+                "bottom_side",
+                "00008160000006810000408080010102",
+                "2870a09082c103050810ffdffffe0204",
+            ],
+        ),
+        (
+            vec![double_arrow(FRAC_PI_4)],
+            &[
+                "nwse-resize",
+                "nw-resize",
+                "se-resize",
+                "size_fdiag",
+                "top_left_corner",
+                "bottom_right_corner",
+                "bd_double_arrow",
+                "c7088f0f3e6c8088236ef8e1e3e70000",
+            ],
+        ),
+        (
+            vec![double_arrow(-FRAC_PI_4)],
+            &[
+                "nesw-resize",
+                "ne-resize",
+                "sw-resize",
+                "size_bdiag",
+                "top_right_corner",
+                "bottom_left_corner",
+                "fd_double_arrow",
+                "fcf1c3c7cd4491d801f1e1c78f100000",
+            ],
+        ),
+        (
+            vec![not_allowed()],
+            &[
+                "not-allowed",
+                "forbidden",
+                "crossed_circle",
+                "circle",
+                "no-drop",
+                "dnd-no-drop",
+                "dnd-none",
+                "03b6e0fcb3499374a867c041f52298f0",
+            ],
+        ),
+        (
+            vec![arrow_with_badge(vec![Shape::Ring {
+                center: (0.78, 0.78),
+                outer: 0.13,
+                inner: 0.07,
+            }])],
+            &[
+                "help",
+                "question_arrow",
+                "whats_this",
+                "left_ptr_help",
+                "5c6cd98b3f3ebcb1f9c7f1c204630408",
+                "d9ce0ab605698f320427677b458ad60b",
+            ],
+        ),
+        (
+            vec![open_hand(false)],
+            &[
+                "grab",
+                "openhand",
+                "9141b49c8149039304290b508d208c40",
+                "5aca4d189052212118709018842178c0",
+            ],
+        ),
+        (
+            vec![open_hand(true)],
+            &[
+                "grabbing",
+                "closedhand",
+                "208530c400c041818281048008011002",
+                "fcf21c00b30f7e3f83fe0dfd12e71cff",
+            ],
+        ),
+        (
+            vec![arrow_with_badge(plus_badge())],
+            &[
+                "copy",
+                "dnd-copy",
+                "1081e37283d90000800003c07f3ef6bf",
+                "6407b0e94181790501fd1e167b474872",
+                "b66166c04f8c3109214a4fbd64a50fc8",
+            ],
+        ),
+        (
+            vec![arrow_with_badge(vec![Shape::Capsule {
+                from: (0.68, 0.86),
+                to: (0.90, 0.70),
+                radius: 0.04,
+            }])],
+            &[
+                "alias",
+                "link",
+                "dnd-link",
+                "3085a0e285430894940527032f8b26df",
+                "640fb0e74195791501fd1ed57b41487f",
+                "a2a266d0498c3104214a47bd64ab0fc8",
+            ],
+        ),
         (vec![magnifier(true)], &["zoom-in"]),
         (vec![magnifier(false)], &["zoom-out"]),
     ]
@@ -509,14 +838,24 @@ mod tests {
         };
         let bytes = render_cursor(&[arrow()], &palette);
         assert_eq!(&bytes[..4], b"Xcur");
-        let read = |offset: usize| u32::from_le_bytes([bytes[offset], bytes[offset + 1], bytes[offset + 2], bytes[offset + 3]]);
+        let read = |offset: usize| {
+            u32::from_le_bytes([
+                bytes[offset],
+                bytes[offset + 1],
+                bytes[offset + 2],
+                bytes[offset + 3],
+            ])
+        };
         assert_eq!(read(12), NOMINAL_SIZES.len() as u32);
         let first_image = read(24) as usize;
         assert_eq!(read(first_image), 36);
         assert_eq!(read(first_image + 16), 24);
         let expected: usize = 16
             + 12 * NOMINAL_SIZES.len()
-            + NOMINAL_SIZES.iter().map(|size| 36 + (size * size * 4) as usize).sum::<usize>();
+            + NOMINAL_SIZES
+                .iter()
+                .map(|size| 36 + (size * size * 4) as usize)
+                .sum::<usize>();
         assert_eq!(bytes.len(), expected);
         let hotspot_pixel_alpha = read(first_image + 36 + (2 * 24 + 4) * 4) >> 24;
         assert!(hotspot_pixel_alpha > 0);

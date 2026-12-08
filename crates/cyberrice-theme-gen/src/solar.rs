@@ -176,8 +176,14 @@ mod tests {
 
     #[test]
     fn arctic_has_polar_day_and_night() {
-        assert_eq!(sun_day(78.22, 15.65, MIDSUMMER_2024_NOON_UTC), SunDay::PolarDay);
-        assert_eq!(sun_day(78.22, 15.65, MIDWINTER_2024_NOON_UTC), SunDay::PolarNight);
+        assert_eq!(
+            sun_day(78.22, 15.65, MIDSUMMER_2024_NOON_UTC),
+            SunDay::PolarDay
+        );
+        assert_eq!(
+            sun_day(78.22, 15.65, MIDWINTER_2024_NOON_UTC),
+            SunDay::PolarNight
+        );
     }
 
     #[test]

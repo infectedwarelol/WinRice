@@ -161,9 +161,7 @@ impl Palette {
             ("mono", &self.fonts.mono),
         ] {
             if family.trim().is_empty() {
-                return Err(CoreError::InvalidPalette(format!(
-                    "font '{role}' is empty"
-                )));
+                return Err(CoreError::InvalidPalette(format!("font '{role}' is empty")));
             }
             if family.contains(['"', '\'', ',', '\n']) {
                 return Err(CoreError::InvalidPalette(format!(
@@ -206,7 +204,10 @@ mod tests {
         let palette = Palette::parse(SAMPLE_PALETTE).unwrap();
         assert_eq!(palette.dark.background, Color::opaque(0x05, 0x08, 0x0f));
         assert_eq!(palette.light.accent_blue, Color::opaque(0x17, 0x58, 0xc7));
-        assert_eq!(palette.colors(Mode::Light).text, Color::opaque(0x0b, 0x2a, 0x4a));
+        assert_eq!(
+            palette.colors(Mode::Light).text,
+            Color::opaque(0x0b, 0x2a, 0x4a)
+        );
         assert!((palette.dark.glass_surface.alpha - 0.62).abs() < f32::EPSILON);
     }
 

@@ -1,6 +1,11 @@
 [workspace]
 resolver = "3"
-members = ["crates/cyberrice-core"]
+members = [
+    "crates/cyberrice-core",
+    "crates/cyberrice-theme-gen",
+    "crates/cyberrice-wallpaper",
+    "crates/cyberrice-cli",
+]
 
 [workspace.package]
 version = "0.1.0"
@@ -22,6 +27,7 @@ tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 cyberrice-core = { path = "crates/cyberrice-core" }
 cyberrice-theme-gen = { path = "crates/cyberrice-theme-gen" }
+cyberrice-wallpaper = { path = "crates/cyberrice-wallpaper" }
 
 [profile.release]
 lto = "thin"
