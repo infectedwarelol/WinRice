@@ -5,7 +5,7 @@ use cyberrice_core::change::{read_config_value, read_optional};
 use cyberrice_core::{Change, ConfigKey, Palette, PendingChange, plan_changes};
 use cyberrice_theme_gen::{BaseDir, PRIMARY_WALLPAPER, generate_all, wallpaper_file_name};
 
-use crate::environment::{UserPaths, has_executable, run_checked, spawn_detached};
+use crate::environment::{UserPaths, has_executable, run_checked};
 
 pub const LOOK_AND_FEEL_ID: &str = "org.cyberrice.desktop";
 const FALLBACK_COLOR_SCHEME: &str = "BreezeLight";
@@ -62,7 +62,9 @@ impl PostAction {
                 )
             }
             PostAction::ReconfigureKwin => "qdbus6 org.kde.KWin /KWin reconfigure".to_owned(),
-            PostAction::RestartPlasmaShell => "plasmashell --replace".to_owned(),
+            PostAction::RestartPlasmaShell => {
+                "systemctl --user restart plasma-plasmashell.service".to_owned()
+            }
         }
     }
 }
@@ -393,10 +395,11 @@ pub fn run_post_actions(
                 run_if_available("qdbus6", &["org.kde.KWin", "/KWin", "reconfigure"])?
             }
             PostAction::RestartPlasmaShell => {
-                if has_executable("plasmashell") {
-                    spawn_detached("plasmashell", ["--replace"])
-                        .context("cannot restart plasmashell")?;
-                }
+                run_checked(
+                    "systemctl",
+                    ["--user", "restart", "plasma-plasmashell.service"],
+                )
+                .context("cannot restart plasmashell")?;
             }
         }
     }

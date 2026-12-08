@@ -102,21 +102,6 @@ where
     Ok(())
 }
 
-pub fn spawn_detached<I, S>(program: &str, arguments: I) -> Result<()>
-where
-    I: IntoIterator<Item = S>,
-    S: AsRef<OsStr>,
-{
-    Command::new(program)
-        .args(arguments)
-        .stdin(Stdio::null())
-        .stdout(Stdio::null())
-        .stderr(Stdio::null())
-        .spawn()
-        .with_context(|| format!("cannot start {program}"))?;
-    Ok(())
-}
-
 pub fn is_directory_writable(directory: &Path) -> bool {
     if std::fs::create_dir_all(directory).is_err() {
         return false;
