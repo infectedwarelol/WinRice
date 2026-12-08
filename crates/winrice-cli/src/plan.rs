@@ -146,6 +146,11 @@ fn plasma_changes(paths: &UserPaths, theme_qml: &str, changes: &mut Vec<Change>)
         changes,
     )?;
     copy_tree(
+        &paths.assets().join("ghostty"),
+        &paths.config_file("ghostty"),
+        changes,
+    )?;
+    copy_tree(
         &paths.assets().join("aurorae"),
         &paths.data.join("aurorae").join("themes"),
         changes,

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/><stop offset="0.09" stop-color="#9cc0dc" stop-opacity="0.25"/><stop offset="0.1" stop-color="#5d86a8" stop-opacity="0.22"/><stop offset="1" stop-color="#5d86a8" stop-opacity="0.22"/></linearGradient>
 <g id="decoration">
-<path id="decoration-topleft" d="M0.5,30 V7 Q0.5,0.5 7,0.5 H8 V30 Z" fill="url(#ga)" stroke="#000" stroke-opacity="0.55"/>
+<rect id="decoration-topleft" x="0" y="0" width="8" height="30" fill="url(#ga)"/>
 <rect id="decoration-top" x="8" y="0" width="284" height="30" fill="url(#ga)"/>
-<path id="decoration-topright" d="M292,0.5 H293 Q299.5,0.5 299.5,7 V30 H292 Z" fill="url(#ga)" stroke="#000" stroke-opacity="0.55"/>
+<rect id="decoration-topright" x="292" y="0" width="8" height="30" fill="url(#ga)"/>
 <rect id="decoration-left" x="0" y="30" width="8" height="262" fill="#5d86a8" fill-opacity="0.22"/>
 <rect id="decoration-center" x="8" y="30" width="284" height="262" fill="#5d86a8" fill-opacity="0.22"/>
 <rect id="decoration-right" x="292" y="30" width="8" height="262" fill="#5d86a8" fill-opacity="0.22"/>
@@ -12,9 +12,9 @@
 <rect id="decoration-bottomright" x="292" y="292" width="8" height="8" fill="#5d86a8" fill-opacity="0.22"/>
 </g><linearGradient id="gi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.4"/><stop offset="0.09" stop-color="#9cc0dc" stop-opacity="0.25"/><stop offset="0.1" stop-color="#5d86a8" stop-opacity="0.16"/><stop offset="1" stop-color="#5d86a8" stop-opacity="0.16"/></linearGradient>
 <g id="decoration-inactive">
-<path id="decoration-inactive-topleft" d="M0.5,30 V7 Q0.5,0.5 7,0.5 H8 V30 Z" fill="url(#gi)" stroke="#000" stroke-opacity="0.35"/>
+<rect id="decoration-inactive-topleft" x="0" y="0" width="8" height="30" fill="url(#gi)"/>
 <rect id="decoration-inactive-top" x="8" y="0" width="284" height="30" fill="url(#gi)"/>
-<path id="decoration-inactive-topright" d="M292,0.5 H293 Q299.5,0.5 299.5,7 V30 H292 Z" fill="url(#gi)" stroke="#000" stroke-opacity="0.35"/>
+<rect id="decoration-inactive-topright" x="292" y="0" width="8" height="30" fill="url(#gi)"/>
 <rect id="decoration-inactive-left" x="0" y="30" width="8" height="262" fill="#5d86a8" fill-opacity="0.16"/>
 <rect id="decoration-inactive-center" x="8" y="30" width="284" height="262" fill="#5d86a8" fill-opacity="0.16"/>
 <rect id="decoration-inactive-right" x="292" y="30" width="8" height="262" fill="#5d86a8" fill-opacity="0.16"/>
