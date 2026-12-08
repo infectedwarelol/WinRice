@@ -1,0 +1,92 @@
+# CyberRice
+
+Y2K cybercore meets Frutiger Aero on KDE Plasma 6 (Wayland). Sky-blue glass, aqua orbs, monospace data labels, and a floating top bar plus centered dock in the spirit of Noctalia, all built on stock Plasma.
+
+Every color comes from `palette.toml`. The Rust installer renders the Plasma color scheme, Kvantum theme, Konsole profile, GTK colors, SDDM theme config, wallpapers, and a palette JSON from it, backs up everything it touches, and can undo itself.
+
+## Screenshots
+
+_Coming soon._
+
+## Requirements
+
+- Arch Linux, x86_64
+- KDE Plasma 6 in a Wayland session
+- Rust stable (edition 2024) through rustup
+- `yay` for the AUR cursor theme
+
+`cyberrice install` installs these packages if they are missing:
+
+- pacman: `plasma-desktop plasma-workspace kconfig kwin kvantum konsole qt6-tools sddm papirus-icon-theme inter-font ttf-jetbrains-mono`
+- AUR: `bibata-cursor-theme-bin`
+
+## Install
+
+```bash
+cargo build --release
+./target/release/cyberrice doctor
+./target/release/cyberrice install --dry-run
+./target/release/cyberrice install
+```
+
+Add `--reset-layout` to `install` to replace your panels with the CyberRice layout (top bar and dock). Without it your panels stay as they are. Add `--skip-packages` to skip pacman and yay.
+
+The login theme needs root, so `install` stages it in `~/.local/share/cyberrice/sddm/cyberrice` and prints the two `sudo` commands that copy it into place.
+
+## Usage
+
+| Command | What it does |
+| --- | --- |
+| `cyberrice doctor` | Checks Plasma 6, Wayland, `kwriteconfig6`, `plasma-apply-colorscheme`, packages, and write access. Exits nonzero on fatal problems. |
+| `cyberrice install` | Installs missing packages, then runs `apply`. |
+| `cyberrice apply` | Writes every generated file and setting. Running it again changes nothing. |
+| `cyberrice backup` | Snapshots every file CyberRice manages without changing anything. |
+| `cyberrice restore` | Reverts the most recent backup. |
+| `cyberrice uninstall` | Puts back the original files and removes only files CyberRice created. |
+
+Every write command accepts `--dry-run`, which prints a unified diff and the follow-up commands without touching anything. `--palette <file>` picks another palette. Without it, `~/.config/cyberrice/palette.toml` is used if it exists, otherwise the built-in palette.
+
+Backups go to `~/.local/share/cyberrice/backup/<timestamp>/` with a `manifest.toml`. `~/.local/share/cyberrice/ledger.toml` records which files existed before the first install, so `uninstall` never deletes anything it did not create.
+
+## Customizing
+
+Edit a copy of `palette.toml` at `~/.config/cyberrice/palette.toml` and run `cyberrice apply`. The palette is checked on load: every text color must meet WCAG AA (4.5:1) against its background, or the apply stops with the failing pair.
+
+To regenerate the assets without installing:
+
+```bash
+cargo run -p cyberrice-theme-gen -- palette.toml out/
+```
+
+## Layout
+
+```
+crates/cyberrice-core       palette model, template rendering, diffs, backup and restore
+crates/cyberrice-theme-gen  palette to Plasma, Kvantum, Konsole, GTK, SDDM, wallpapers, JSON
+crates/cyberrice-cli        the cyberrice binary
+assets/look-and-feel        org.cyberrice.desktop global theme package
+assets/sddm/cyberrice       SDDM login theme
+assets/wallpapers           generated SVG wallpapers
+palette.toml                single source of truth for colors, fonts, and theme names
+```
+
+## Uninstall
+
+```bash
+cyberrice uninstall --dry-run
+cyberrice uninstall
+sudo rm -r /usr/share/sddm/themes/cyberrice /etc/sddm.conf.d/cyberrice.conf
+```
+
+Log out and back in afterward so every Plasma component reloads.
+
+## Dependencies
+
+Beyond the standard set (clap, serde, toml, minijinja, thiserror, anyhow, dirs, tracing, tracing-subscriber):
+
+- `similar`: produces the unified diffs printed by `--dry-run`.
+- `serde_json`: writes the palette JSON for scripts and widgets.
+
+## License
+
+MIT
