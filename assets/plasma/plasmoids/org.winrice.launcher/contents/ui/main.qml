@@ -236,6 +236,17 @@ PlasmoidItem {
                     height: 28
                     focus: true
                     placeholderText: "Search programs and files"
+                    Component.onCompleted: Qt.callLater(forceActiveFocus)
+
+                    Connections {
+                        target: root
+                        function onExpandedChanged() {
+                            if (root.expanded) {
+                                Qt.callLater(search.forceActiveFocus);
+                            }
+                        }
+                    }
+
                     text: root.searchText
                     onTextChanged: root.searchText = text
                     font.family: theme.fontUi
