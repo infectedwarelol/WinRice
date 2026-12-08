@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "envywarelol"
+            }
+        ],
+        "Category": "",
+        "Description": "Y2K cybercore and Frutiger Aero glass in sky blue",
+        "Id": "org.cyberrice.desktop",
+        "License": "MIT",
+        "Name": "CyberRice",
+        "Version": "0.1.0",
+        "Website": ""
+    },
+    "X-Plasma-APIVersion": "2"
+}
