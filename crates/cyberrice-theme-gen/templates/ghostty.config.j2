@@ -1,0 +1,18 @@
+font-family = {{ fonts.mono }}
+font-size = 11
+background = {{ d.term_background.hex }}
+foreground = {{ d.term_foreground.hex }}
+cursor-color = {{ p.accent_cyan.hex }}
+selection-background = {{ p.accent_blue.hex }}
+selection-foreground = {{ p.on_accent.hex }}
+{% for slot in terminal_slots %}palette = {{ slot.index }}={{ slot.hex }}
+{% endfor %}{% for slot in terminal_slots %}palette = {{ slot.index + 8 }}={{ slot.intense_hex }}
+{% endfor %}background-opacity = 0.9
+background-blur = true
+window-padding-x = 16
+window-padding-y = 12
+window-theme = {{ "dark" if mode_title == "Dark" else "light" }}
+cursor-style = bar
+confirm-close-surface = false
+shell-integration = fish
+command = /usr/bin/fish -C fastfetch

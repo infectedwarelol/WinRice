@@ -347,10 +347,26 @@ fn config_changes(
             cyberrice_theme_gen::CURSOR_SIZE.to_string(),
         ),
         ConfigKey::new(
-            paths.data.join("icons").join(ICON_THEME).join("index.theme"),
+            paths
+                .data
+                .join("icons")
+                .join(ICON_THEME)
+                .join("index.theme"),
             &["Icon Theme"],
             "Inherits",
             "breeze,hicolor",
+        ),
+        ConfigKey::new(
+            kdeglobals.clone(),
+            &["General"],
+            "TerminalApplication",
+            "ghostty",
+        ),
+        ConfigKey::new(
+            kdeglobals.clone(),
+            &["General"],
+            "TerminalService",
+            "com.mitchellh.ghostty.desktop",
         ),
         ConfigKey::new(
             paths.config_file("konsolerc"),

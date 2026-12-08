@@ -2,12 +2,13 @@ use anyhow::{Context, Result};
 
 use crate::system::{capture_output, has_executable, run_interactive};
 
-pub const REQUIRED_PACKAGES: [&str; 10] = [
+pub const REQUIRED_PACKAGES: [&str; 11] = [
     "plasma-workspace",
     "plasma5support",
     "kdeplasma-addons",
     "kvantum",
     "konsole",
+    "ghostty",
     "fastfetch",
     "qt6-svg",
     "noto-fonts-cjk",
