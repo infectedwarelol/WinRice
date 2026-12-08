@@ -1,11 +1,8 @@
 [ContrastEffect]
-enabled=true
-contrast=0.6
-intensity=1.4
-saturation=1.8
+enabled=false
 
 [BlurBehindEffect]
-enabled=true
+enabled=false
 
 [Settings]
 FallbackTheme=default
