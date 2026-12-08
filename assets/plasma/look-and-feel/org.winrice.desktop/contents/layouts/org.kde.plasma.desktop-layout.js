@@ -27,4 +27,8 @@ clock.currentConfigGroup = ["Appearance"];
 clock.writeConfig("showDate", true);
 clock.writeConfig("dateDisplayFormat", "BelowTime");
 clock.writeConfig("dateFormat", "shortDate");
+clock.writeConfig("autoFontAndSize", false);
+clock.writeConfig("fontFamily", "Inter");
+clock.writeConfig("fontSize", 9);
+clock.writeConfig("fontWeight", 400);
 taskbar.addWidget("org.kde.plasma.showdesktop");
