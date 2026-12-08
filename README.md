@@ -17,8 +17,8 @@ _Coming soon._
 
 `cyberrice install` installs these packages if they are missing:
 
-- pacman: `plasma-desktop plasma-workspace kconfig kwin kvantum konsole qt6-tools sddm papirus-icon-theme inter-font ttf-jetbrains-mono`
-- AUR: `bibata-cursor-theme-bin`
+- pacman: `plasma-desktop plasma-workspace kconfig kwin kvantum konsole qt6-tools sddm papirus-icon-theme inter-font ttf-jetbrains-mono ttf-mplus-nerd ttf-sharetech-mono-nerd fastfetch fish`
+- AUR: `kwin-effect-rounded-corners-git` (rounded window corners and the thin bright window outline)
 
 ## Install
 
@@ -51,6 +51,56 @@ Backups go to `~/.local/share/cyberrice/backup/<timestamp>/` with a `manifest.to
 GTK apps pick up the colors through Plasma's own `colors.css`. CyberRice also writes `gtk-3.0/cyberrice.css` and `gtk-4.0/cyberrice.css` with libadwaita color names, but never edits your `gtk.css`. To use them, add `@import 'cyberrice.css';` to it yourself.
 
 Run `apply` and `install` from inside a Plasma session. Other sessions can set `XDG_CONFIG_HOME` to their own folder, and CyberRice would write there instead.
+
+## What gets themed
+
+- Plasma: color scheme, Kvantum widget style, the `cyberrice` Plasma Style (translucent aqua bar), the global theme (top bar and dock), lock screen wallpaper.
+- Windows: blue title bars through the color scheme header colors, rounded corners and a thin ice-blue outline through the rounded corners KWin effect.
+- Cursor: `CyberRice-Cursor`. Its default and pointer images are the hand cursor from sammwy.com. The text, wait, progress, crosshair, move, not-allowed, and resize cursors are original drawings in the same style. `XCURSOR_THEME` and `XCURSOR_SIZE` are set in `~/.config/environment.d` for XWayland apps.
+- Konsole: dark-blue glass profile with cyan and magenta accents.
+- fish: a prompt with a `──` divider line, the time, the current folder, and a `❯` on the next line.
+- fastfetch: a glossy orb logo, an info block beside it, and a row of palette-colored dots.
+- Zen and Firefox: `userChrome.css`, `userContent.css`, and `user.js` in every active profile, with rounded glossy tabs and a highlighted active tab.
+
+## Fonts
+
+The design values come from sammwy.com. Its fonts map to Arch packages like this:
+
+- M PLUS Rounded 1c → `M+1 Nerd Font` (`ttf-mplus-nerd`). The rounded cut isn't packaged, so the regular M+ is the closest match.
+- Share Tech Mono → `ShureTechMono Nerd Font` (`ttf-sharetech-mono-nerd`).
+- Audiowide and DotGothic16 have no package and aren't used.
+
+## Palette keys
+
+| Key | Use |
+| --- | --- |
+| `background`, `surface`, `surface_alt` | Window, view, and alternate backgrounds |
+| `glass`, `glass_edge` | Translucent glass fill and its bright highlight edge |
+| `sky_top`, `sky_bottom`, `water` | Wallpaper and login gradients |
+| `accent`, `accent_bright`, `accent_deep` | Selection, glow, and pressed states |
+| `aero_green`, `lime` | Positive accents and terminal bright green |
+| `text`, `text_muted`, `text_on_accent` | Text on light surfaces and on the accent |
+| `visited`, `positive`, `neutral`, `negative` | Link and status colors |
+| `shadow` | Soft drop shadows |
+| `ink` | Deep navy taken from sammwy.com, used for outlines and dark ends of gradients |
+| `ice` | Pale aqua highlight for focus rings and the active-tab glow |
+| `pink` | Magenta accent for bright ANSI magenta and visited links in headers |
+| `browser_accent` | Browser accent and the main blue of the browser background |
+| `browser_surface` | Browser URL bar and menu background |
+| `browser_sidebar` | Browser sidebar and secondary panels |
+| `browser_tab_active` | Active tab fill |
+| `browser_text` | Text on browser glass surfaces |
+| `terminal_background`, `terminal_background_alt` | Konsole background (its alpha sets the opacity) and intense background |
+| `terminal_text`, `terminal_muted` | Terminal foreground and faint text |
+| `terminal_cursor` | Konsole cursor color |
+| `terminal_cyan`, `terminal_magenta`, `terminal_green`, `terminal_yellow`, `terminal_red` | ANSI accents, also used by the prompt and fastfetch |
+| `bar_background` | Top bar and dock fill |
+| `bar_pill`, `bar_pill_edge` | Pill fill and bar outline |
+| `bar_text` | Text and icons on the bar |
+| `titlebar_active`, `titlebar_inactive`, `titlebar_text` | Window title bar colors |
+| `window_border` | Thin outline around the active window |
+
+`[shape]` sets `radius` (panels and menus), `pill_radius`, `window_radius` (windows and bar corners), and `bar_height`.
 
 ## Customizing
 
