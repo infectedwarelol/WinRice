@@ -1,7 +1,7 @@
 font-family = {{ fonts.mono }}
 font-size = 11
-background = {{ d.term_background.hex }}
-foreground = {{ d.term_foreground.hex }}
+background = {{ p.shadow.hex }}
+foreground = {{ p.on_accent.hex }}
 cursor-color = {{ p.accent_cyan.hex }}
 selection-background = {{ p.accent_blue.hex }}
 selection-foreground = {{ p.on_accent.hex }}
@@ -13,7 +13,7 @@ window-padding-x = 16
 window-padding-y = 12
 window-width = 118
 window-height = 32
-window-theme = {{ "dark" if mode_title == "Dark" else "light" }}
+window-theme = dark
 cursor-style = bar
 confirm-close-surface = false
 shell-integration = fish
