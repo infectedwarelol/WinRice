@@ -48,6 +48,10 @@ Every write command accepts `--dry-run`, which prints a unified diff and the fol
 
 Backups go to `~/.local/share/cyberrice/backup/<timestamp>/` with a `manifest.toml`. `~/.local/share/cyberrice/ledger.toml` records which files existed before the first install, so `uninstall` never deletes anything it did not create.
 
+GTK apps pick up the colors through Plasma's own `colors.css`. CyberRice also writes `gtk-3.0/cyberrice.css` and `gtk-4.0/cyberrice.css` with libadwaita color names, but never edits your `gtk.css`. To use them, add `@import 'cyberrice.css';` to it yourself.
+
+Run `apply` and `install` from inside a Plasma session. Other sessions can set `XDG_CONFIG_HOME` to their own folder, and CyberRice would write there instead.
+
 ## Customizing
 
 Edit a copy of `palette.toml` at `~/.config/cyberrice/palette.toml` and run `cyberrice apply`. The palette is checked on load: every text color must meet WCAG AA (4.5:1) against its background, or the apply stops with the failing pair.

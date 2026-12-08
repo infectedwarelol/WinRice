@@ -105,9 +105,9 @@ fn check_wayland_session() -> CheckResult {
         desktop.as_str()
     };
     CheckResult::new(
-        Severity::Warning,
+        Severity::Fatal,
         format!(
-            "Wayland session is {shown}, not Plasma: files can be written but nothing reloads live"
+            "Wayland session is {shown}, log in to Plasma (Wayland) first so files land in the Plasma config"
         ),
     )
 }

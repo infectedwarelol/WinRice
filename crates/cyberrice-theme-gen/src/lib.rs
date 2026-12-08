@@ -14,7 +14,6 @@ const KVANTUM_SVG_TEMPLATE: &str = include_str!("../templates/kvantum.svg.j2");
 const KONSOLE_SCHEME_TEMPLATE: &str = include_str!("../templates/konsole.colorscheme.j2");
 const KONSOLE_PROFILE_TEMPLATE: &str = include_str!("../templates/konsole.profile.j2");
 const GTK_COLORS_TEMPLATE: &str = include_str!("../templates/gtk.css.j2");
-const GTK_IMPORT_TEMPLATE: &str = include_str!("../templates/gtk-import.css.j2");
 const SDDM_CONFIG_TEMPLATE: &str = include_str!("../templates/sddm-theme.conf.j2");
 const WALLPAPER_TEMPLATES: [(&str, &str); 3] = [
     (
@@ -155,17 +154,11 @@ pub fn generate_all(palette: &Palette) -> Result<Vec<GeneratedFile>, ThemeGenErr
         ),
     ];
     let gtk_colors = renderer.render("gtk-colors", GTK_COLORS_TEMPLATE)?;
-    let gtk_import = renderer.render("gtk-import", GTK_IMPORT_TEMPLATE)?;
     for gtk_dir in ["gtk-3.0", "gtk-4.0"] {
         files.push(GeneratedFile::new(
             BaseDir::Config,
             format!("{gtk_dir}/{id}.css"),
             gtk_colors.clone(),
-        ));
-        files.push(GeneratedFile::new(
-            BaseDir::Config,
-            format!("{gtk_dir}/gtk.css"),
-            gtk_import.clone(),
         ));
     }
     for (variant, source) in WALLPAPER_TEMPLATES {
@@ -334,7 +327,7 @@ mod tests {
             "cyberrice/sddm/cyberrice/wallpaper.svg",
             "cyberrice/palette.json",
             "gtk-3.0/cyberrice.css",
-            "gtk-4.0/gtk.css",
+            "gtk-4.0/cyberrice.css",
             "wallpapers/cyberrice-aero-sky.svg",
             "wallpapers/cyberrice-cyber-grid.svg",
             "wallpapers/cyberrice-scanline-glass.svg",
