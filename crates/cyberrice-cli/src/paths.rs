@@ -96,6 +96,7 @@ impl UserPaths {
         match destination {
             Destination::Config(relative) => self.config.join(relative),
             Destination::Data(relative) => self.data.join(relative),
+            Destination::Home(relative) => self.home.join(relative),
         }
     }
 }
