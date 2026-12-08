@@ -15,7 +15,7 @@ use winrice_core::backup::{
     finish_uninstall, plan_restore, plan_uninstall, write_atomically,
 };
 use winrice_core::{Change, ConfigKey, Mode, Palette, PendingChange, plan_changes};
-use winrice_theme_gen::TICK_TIMER;
+use winrice_theme_gen::{SPECTACLE_SERVICE, TICK_TIMER};
 use winrice_wallpaper::{file_name, rotation_index};
 use tracing_subscriber::EnvFilter;
 
@@ -245,6 +245,12 @@ fn run_post_actions(actions: &[PostAction]) {
             PostAction::ReloadUserUnits => {
                 run_if_available("systemctl", &["--user", "daemon-reload"]).and_then(|()| {
                     run_if_available("systemctl", &["--user", "enable", "--now", TICK_TIMER])
+                        .and_then(|()| {
+                            run_if_available(
+                                "systemctl",
+                                &["--user", "enable", "--now", SPECTACLE_SERVICE],
+                            )
+                        })
                 })
             }
             PostAction::RestartPlasmaHint => {
@@ -374,10 +380,14 @@ fn uninstall(session: &Session) -> Result<()> {
         println!("  {}", action.describe());
     }
     if session.is_dry_run {
-        println!("dry-run: would disable {TICK_TIMER}");
+        println!("dry-run: would disable {TICK_TIMER} and {SPECTACLE_SERVICE}");
         return Ok(());
     }
     let _ = run_if_available("systemctl", &["--user", "disable", "--now", TICK_TIMER]);
+    let _ = run_if_available(
+        "systemctl",
+        &["--user", "disable", "--now", SPECTACLE_SERVICE],
+    );
     execute_revert(&actions)?;
     finish_uninstall(&session.paths.state)?;
     match std::fs::remove_file(session.paths.wallpaper_state()) {

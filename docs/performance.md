@@ -16,3 +16,10 @@
 ## Left as is
 
 These are user apps, not part of the rice: Spotify, Discord, gpu-screen-recorder (replay buffer, about 12% CPU all the time).
+
+## Region screenshot (Super+Shift+S)
+
+- Cause: Super+Shift+S launched Spectacle from scratch every time (about 1.2 s of CPU per start).
+- Fix: `winrice-spectacle.service` keeps one Spectacle running in D-Bus mode and starts a new one after each capture. The `winrice-screenshot` KWin script binds Super+Shift+S and calls `org.kde.Spectacle.RectangularRegion` over D-Bus, so no new process starts on key press. Spectacle's own launch shortcut is now Print only.
+- Measured from shortcut to overlay window (KWin `windowAdded` timestamp): before, median 1594 ms (1045 to 1874 ms, 5 runs); after, median 440 ms (427 to 1069 ms, 9 runs).
+- Cost: one resident Spectacle process, about 115 MB RAM.
