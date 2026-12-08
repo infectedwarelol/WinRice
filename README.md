@@ -2,7 +2,13 @@
 
 Created by [@infectedwarelol](https://github.com/infectedwarelol).
 
+![The WinRice desktop with the glass taskbar and the Windows 7 wallpaper](screenshots/desktop.png)
+
 WinRice is a Windows 7 Aero rice for KDE Plasma 6 on Arch Linux. It has a glass taskbar with the real Start orb, a two-column Start menu, the Windows 7 Aero icons, see-through glass everywhere and the Windows 7 flag in fastfetch. Everything is colored from one file, `palette.toml`. A small Rust tool turns it into themes for Plasma, Kvantum, GTK, Konsole, Ghostty, fastfetch, fish, Firefox, the cursor and the login screen. It has a light mode and a dark mode, and it can switch between them at sunrise and sunset.
+
+| Windows | Start menu | Terminal |
+| --- | --- | --- |
+| ![Dolphin and Ghostty in Aero glass frames](screenshots/windows.png) | ![The two-column Start menu](screenshots/start-menu.png) | ![Ghostty with fastfetch and the Windows 7 flag](screenshots/terminal.png) |
 
 ## Install
 
