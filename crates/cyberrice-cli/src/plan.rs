@@ -135,6 +135,11 @@ fn plasma_changes(paths: &UserPaths, theme_qml: &str, changes: &mut Vec<Change>)
         .join(LOOK_AND_FEEL_ID);
     let look_and_feel_destination = paths.look_and_feel().join(LOOK_AND_FEEL_ID);
     copy_tree(&look_and_feel_source, &look_and_feel_destination, changes)?;
+    copy_tree(
+        &paths.assets().join("applications"),
+        &paths.data.join("applications"),
+        changes,
+    )?;
     let splash = look_and_feel_destination.join("contents").join("splash");
     for (relative, bytes) in &shared {
         changes.push(change_for_bytes(splash.join(relative), bytes.clone()));
