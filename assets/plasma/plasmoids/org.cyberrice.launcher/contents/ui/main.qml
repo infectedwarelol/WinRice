@@ -13,6 +13,7 @@ PlasmoidItem {
 
     property int categoryIndex: 0
     property string searchText: ""
+    property bool isBrowsingCategory: false
     readonly property bool isSearching: searchText.length > 0
     readonly property var gridModel: isSearching
         ? (runnerModel.count > 0 ? runnerModel.modelForRow(0) : null)
@@ -26,6 +27,7 @@ PlasmoidItem {
     onExpandedChanged: {
         if (!root.expanded) {
             searchText = "";
+            isBrowsingCategory = false;
         }
     }
 
@@ -138,290 +140,265 @@ PlasmoidItem {
     }
 
     fullRepresentation: Item {
-        Layout.preferredWidth: 620
-        Layout.preferredHeight: 470
-        Layout.minimumWidth: 480
-        Layout.minimumHeight: 380
+        Layout.preferredWidth: 500
+        Layout.preferredHeight: 520
+        Layout.minimumWidth: 460
+        Layout.minimumHeight: 460
 
         Rectangle {
             anchors.fill: parent
-            radius: 18
-            color: theme.view
+            radius: 8
             border.width: 1
-            border.color: theme.glassHighlight
-            clip: true
+            border.color: Qt.darker(theme.accentBlue, 1.6)
+            gradient: Gradient {
+                GradientStop { position: 0.0; color: theme.accentBlue }
+                GradientStop { position: 1.0; color: Qt.darker(theme.accentBlue, 1.8) }
+            }
 
             Rectangle {
-                id: header
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.top: parent.top
-                height: 64
-                radius: 18
-                gradient: Gradient {
-                    GradientStop { position: 0.0; color: theme.accentCyan }
-                    GradientStop { position: 1.0; color: theme.accentBlue }
-                }
+                id: leftPane
+                x: 8
+                y: 8
+                width: 290
+                height: parent.height - 16
+                radius: 4
+                color: theme.paper
+                border.width: 1
+                border.color: Qt.darker(theme.accentBlue, 1.3)
 
-                Rectangle {
+                ListView {
+                    id: programList
                     anchors.left: parent.left
                     anchors.right: parent.right
                     anchors.top: parent.top
-                    anchors.margins: 2
-                    height: parent.height / 2
-                    radius: 16
-                    gradient: Gradient {
-                        GradientStop { position: 0.0; color: theme.glassHighlight }
-                        GradientStop { position: 1.0; color: "transparent" }
-                    }
-                }
-
-                Row {
-                    anchors.left: parent.left
-                    anchors.leftMargin: 16
-                    anchors.verticalCenter: parent.verticalCenter
-                    spacing: 10
-
-                    Kirigami.Avatar {
-                        width: 38
-                        height: 38
-                        source: currentUser.faceIconUrl
-                        name: currentUser.fullName
-                    }
-
-                    Text {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: currentUser.fullName.length > 0 ? currentUser.fullName : currentUser.loginName
-                        color: theme.onAccent
-                        font.family: theme.fontUi
-                        font.pixelSize: 16
-                        font.bold: true
-                    }
-                }
-
-                QQC2.TextField {
-                    id: searchField
-                    anchors.right: parent.right
-                    anchors.rightMargin: 16
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: 230
-                    placeholderText: "搜索 · Search…"
-                    color: theme.text
-                    font.family: theme.fontUi
-                    focus: true
-                    text: root.searchText
-                    onTextChanged: root.searchText = text
-                    Keys.onReturnPressed: root.launch(root.gridModel, 0)
-                    Keys.onEscapePressed: root.expanded = false
-                    background: Rectangle {
-                        radius: height / 2
-                        color: theme.view
-                        border.width: 1
-                        border.color: searchField.activeFocus ? theme.accentCyan : theme.glassHighlight
-                    }
-                }
-            }
-
-            ListView {
-                id: categories
-                anchors.left: parent.left
-                anchors.top: header.bottom
-                anchors.bottom: footer.top
-                anchors.margins: 10
-                width: 190
-                clip: true
-                spacing: 2
-                model: rootModel
-                currentIndex: root.categoryIndex
-                visible: !root.isSearching
-
-                delegate: Rectangle {
-                    required property int index
-                    required property var model
-                    width: ListView.view.width
-                    height: 30
-                    radius: 8
-                    border.width: index === root.categoryIndex ? 1 : 0
-                    border.color: theme.glassHighlight
-                    gradient: Gradient {
-                        GradientStop { position: 0.0; color: index === root.categoryIndex ? theme.accentCyan : (categoryPointer.containsMouse ? theme.glassHighlight : "transparent") }
-                        GradientStop { position: 1.0; color: index === root.categoryIndex ? theme.accentBlue : "transparent" }
-                    }
-
-                    Row {
-                        anchors.left: parent.left
-                        anchors.leftMargin: 8
-                        anchors.verticalCenter: parent.verticalCenter
-                        spacing: 8
-
-                        Kirigami.Icon {
-                            width: 18
-                            height: 18
-                            source: model.decoration
-                        }
-
-                        Text {
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: model.display
-                            color: index === root.categoryIndex ? theme.onAccent : theme.text
-                            font.family: theme.fontUi
-                            font.pixelSize: 12
-                            font.bold: index === root.categoryIndex
-                        }
-                    }
-
-                    MouseArea {
-                        id: categoryPointer
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        onClicked: root.categoryIndex = index
-                        onContainsMouseChanged: {
-                            if (containsMouse) {
-                                root.categoryIndex = index;
-                            }
-                        }
-                    }
-                }
-            }
-
-            Rectangle {
-                anchors.left: root.isSearching ? parent.left : categories.right
-                anchors.right: parent.right
-                anchors.top: header.bottom
-                anchors.bottom: footer.top
-                anchors.margins: 10
-                radius: 12
-                color: theme.glassSurface
-                border.width: 1
-                border.color: theme.glassHighlight
-
-                GridView {
-                    id: grid
-                    anchors.fill: parent
+                    anchors.bottom: allPrograms.top
                     anchors.margins: 6
                     clip: true
-                    cellWidth: Math.floor(width / Math.max(1, Math.floor(width / 100)))
-                    cellHeight: 92
-                    model: root.gridModel
+                    spacing: 1
+                    model: root.isSearching || root.isBrowsingCategory ? root.gridModel : rootModel
 
-                    delegate: Item {
+                    delegate: Rectangle {
                         required property int index
                         required property var model
-                        width: grid.cellWidth
-                        height: grid.cellHeight
+                        width: ListView.view.width
+                        height: 38
+                        radius: 3
+                        color: rowPointer.containsMouse ? Qt.lighter(theme.accentCyan, 1.6) : "transparent"
+                        border.width: rowPointer.containsMouse ? 1 : 0
+                        border.color: theme.accentCyan
 
-                        Rectangle {
-                            anchors.fill: parent
-                            anchors.margins: 3
-                            radius: 10
-                            color: appPointer.containsMouse ? theme.glassHighlight : "transparent"
-                            border.width: appPointer.containsMouse ? 1 : 0
-                            border.color: theme.accentCyan
-                        }
-
-                        Column {
-                            anchors.centerIn: parent
-                            width: parent.width - 10
-                            spacing: 4
+                        Row {
+                            anchors.left: parent.left
+                            anchors.leftMargin: 6
+                            anchors.verticalCenter: parent.verticalCenter
+                            spacing: 8
 
                             Kirigami.Icon {
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                width: 44
-                                height: 44
+                                width: 30
+                                height: 30
                                 source: model.decoration
                             }
 
                             Text {
-                                width: parent.width
-                                horizontalAlignment: Text.AlignHCenter
-                                text: model.display
-                                color: theme.text
+                                anchors.verticalCenter: parent.verticalCenter
+                                width: programList.width - 60
                                 elide: Text.ElideRight
-                                maximumLineCount: 2
-                                wrapMode: Text.Wrap
+                                text: model.display
+                                color: theme.paperInk
                                 font.family: theme.fontUi
-                                font.pixelSize: 11
+                                font.pixelSize: 12
                             }
                         }
 
                         MouseArea {
-                            id: appPointer
+                            id: rowPointer
                             anchors.fill: parent
                             hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: root.launch(grid.model, index)
+                            onClicked: {
+                                if (root.isSearching || root.isBrowsingCategory) {
+                                    root.launch(root.gridModel, index);
+                                } else {
+                                    root.categoryIndex = index;
+                                    root.isBrowsingCategory = true;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                Rectangle {
+                    id: allPrograms
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.bottom: search.top
+                    anchors.margins: 6
+                    height: 30
+                    radius: 3
+                    color: allPointer.containsMouse ? Qt.lighter(theme.accentCyan, 1.6) : "transparent"
+
+                    Rectangle {
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.top: parent.top
+                        height: 1
+                        color: theme.paperLine
+                    }
+
+                    Text {
+                        anchors.left: parent.left
+                        anchors.leftMargin: 10
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: root.isBrowsingCategory || root.isSearching ? "◀  Back" : "▶  All Programs"
+                        color: theme.paperInk
+                        font.family: theme.fontUi
+                        font.pixelSize: 12
+                        font.bold: true
+                    }
+
+                    MouseArea {
+                        id: allPointer
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        onClicked: {
+                            root.isBrowsingCategory = false;
+                            root.searchText = "";
+                        }
+                    }
+                }
+
+                QQC2.TextField {
+                    id: search
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.bottom: parent.bottom
+                    anchors.margins: 8
+                    height: 28
+                    focus: true
+                    placeholderText: "Search programs and files"
+                    text: root.searchText
+                    onTextChanged: root.searchText = text
+                    font.family: theme.fontUi
+                    color: theme.paperInk
+                    background: Rectangle {
+                        radius: 3
+                        color: theme.paper
+                        border.width: 1
+                        border.color: search.activeFocus ? theme.accentCyan : theme.paperLine
+                    }
+                    Keys.onReturnPressed: root.launch(root.gridModel, 0)
+                }
+            }
+
+            Column {
+                anchors.left: leftPane.right
+                anchors.leftMargin: 10
+                anchors.right: parent.right
+                anchors.rightMargin: 8
+                anchors.top: parent.top
+                anchors.topMargin: 14
+                spacing: 2
+
+                Rectangle {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    width: 64
+                    height: 64
+                    radius: 6
+                    border.width: 2
+                    border.color: theme.onAccent
+                    gradient: Gradient {
+                        GradientStop { position: 0.0; color: theme.accentCyan }
+                        GradientStop { position: 1.0; color: theme.accentBlue }
+                    }
+
+                    Text {
+                        anchors.centerIn: parent
+                        text: currentUser.loginName.charAt(0).toUpperCase()
+                        color: theme.onAccent
+                        font.family: theme.fontUi
+                        font.pixelSize: 30
+                        font.bold: true
+                    }
+                }
+
+                Item { width: 1; height: 10 }
+
+                Repeater {
+                    model: [
+                        { label: currentUser.loginName, command: "sh -c 'xdg-open \"$HOME\"'" },
+                        { label: "Documents", command: "sh -c 'xdg-open \"$(xdg-user-dir DOCUMENTS)\"'" },
+                        { label: "Pictures", command: "sh -c 'xdg-open \"$(xdg-user-dir PICTURES)\"'" },
+                        { label: "Music", command: "sh -c 'xdg-open \"$(xdg-user-dir MUSIC)\"'" },
+                        { label: "Downloads", command: "sh -c 'xdg-open \"$(xdg-user-dir DOWNLOAD)\"'" },
+                        { label: "Computer", command: "xdg-open /" },
+                        { label: "Control Panel", command: "systemsettings" },
+                        { label: "Terminal", command: "ghostty" }
+                    ]
+
+                    Rectangle {
+                        width: parent.width
+                        height: 30
+                        radius: 3
+                        color: linkPointer.containsMouse ? Qt.rgba(theme.onAccent.r, theme.onAccent.g, theme.onAccent.b, 0.18) : "transparent"
+                        border.width: linkPointer.containsMouse ? 1 : 0
+                        border.color: Qt.rgba(theme.onAccent.r, theme.onAccent.g, theme.onAccent.b, 0.4)
+
+                        Text {
+                            anchors.left: parent.left
+                            anchors.leftMargin: 10
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: modelData.label
+                            color: theme.onAccent
+                            font.family: theme.fontUi
+                            font.pixelSize: 12
+                        }
+
+                        MouseArea {
+                            id: linkPointer
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            onClicked: root.runCommand(modelData.command)
                         }
                     }
                 }
             }
 
-            Rectangle {
-                id: footer
-                anchors.left: parent.left
+            Row {
                 anchors.right: parent.right
+                anchors.rightMargin: 12
                 anchors.bottom: parent.bottom
-                height: 44
-                color: theme.header
+                anchors.bottomMargin: 10
+                spacing: 2
 
-                Text {
-                    anchors.left: parent.left
-                    anchors.leftMargin: 18
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: "应用 · Applications"
-                    color: theme.text
-                    font.family: theme.fontCjk
-                    font.pixelSize: 12
-                    font.bold: true
-                }
+                Repeater {
+                    model: [
+                        { label: "Shut down", command: "qdbus6 org.kde.LogoutPrompt /LogoutPrompt promptShutDown" },
+                        { label: "▸", command: "qdbus6 org.kde.LogoutPrompt /LogoutPrompt promptAll" }
+                    ]
 
-                Row {
-                    anchors.right: parent.right
-                    anchors.rightMargin: 12
-                    anchors.verticalCenter: parent.verticalCenter
-                    spacing: 6
+                    Rectangle {
+                        width: modelData.label === "▸" ? 22 : 84
+                        height: 26
+                        radius: 3
+                        border.width: 1
+                        border.color: Qt.darker(theme.accentBlue, 1.8)
+                        gradient: Gradient {
+                            GradientStop { position: 0.0; color: shutPointer.containsMouse ? theme.accentCyan : Qt.lighter(theme.accentBlue, 1.3) }
+                            GradientStop { position: 1.0; color: Qt.darker(theme.accentBlue, 1.3) }
+                        }
 
-                    Repeater {
-                        model: [
-                            { label: "Sleep", icon: "system-suspend", command: "systemctl suspend" },
-                            { label: "Restart", icon: "system-reboot", command: "qdbus6 org.kde.LogoutPrompt /LogoutPrompt promptReboot" },
-                            { label: "Shut Down", icon: "system-shutdown", command: "qdbus6 org.kde.LogoutPrompt /LogoutPrompt promptShutDown" },
-                            { label: "Leave", icon: "system-log-out", command: "qdbus6 org.kde.LogoutPrompt /LogoutPrompt promptAll" }
-                        ]
+                        Text {
+                            anchors.centerIn: parent
+                            text: modelData.label
+                            color: theme.onAccent
+                            font.family: theme.fontUi
+                            font.pixelSize: 12
+                        }
 
-                        Rectangle {
-                            width: powerRow.implicitWidth + 16
-                            height: 28
-                            radius: 14
-                            color: powerPointer.containsMouse ? theme.glassHighlight : "transparent"
-                            border.width: 1
-                            border.color: powerPointer.containsMouse ? theme.accentCyan : "transparent"
-
-                            Row {
-                                id: powerRow
-                                anchors.centerIn: parent
-                                spacing: 5
-
-                                Kirigami.Icon {
-                                    width: 16
-                                    height: 16
-                                    source: modelData.icon
-                                }
-
-                                Text {
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    text: modelData.label
-                                    color: theme.text
-                                    font.family: theme.fontUi
-                                    font.pixelSize: 11
-                                }
-                            }
-
-                            MouseArea {
-                                id: powerPointer
-                                anchors.fill: parent
-                                hoverEnabled: true
-                                onClicked: root.runCommand(modelData.command)
-                            }
+                        MouseArea {
+                            id: shutPointer
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            onClicked: root.runCommand(modelData.command)
                         }
                     }
                 }
