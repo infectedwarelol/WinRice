@@ -1,0 +1,37 @@
+[meta]
+name = "CyberRice"
+id = "cyberrice"
+is_dark_mode = false
+
+[colors]
+background = "#D6EEFA"
+surface = "#F2FAFF"
+surface_alt = "#E3F3FC"
+glass = "#FFFFFF8C"
+glass_edge = "#FFFFFFD9"
+sky_top = "#7FD3F7"
+sky_bottom = "#E9F8FF"
+water = "#1AA3DB"
+accent = "#0F74B5"
+accent_bright = "#3CC6F2"
+accent_deep = "#0A3D62"
+aero_green = "#4CBF5E"
+lime = "#A8E063"
+text = "#0B2537"
+text_muted = "#3F6178"
+text_on_accent = "#FFFFFF"
+visited = "#5B3FA8"
+positive = "#23752F"
+neutral = "#9A5B00"
+negative = "#B3261E"
+shadow = "#0A3D6233"
+
+[fonts]
+ui = "Inter"
+mono = "JetBrains Mono"
+size = 10
+
+[theme]
+icon_theme = "Papirus"
+cursor_theme = "Bibata-Modern-Ice"
+cursor_size = 24
