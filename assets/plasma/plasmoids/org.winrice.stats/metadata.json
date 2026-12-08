@@ -1,7 +1,7 @@
 {
     "KPackageStructure": "Plasma/Applet",
     "KPlugin": {
-        "Authors": [{ "Name": "envywarelol" }],
+        "Authors": [{ "Name": "infectedwarelol" }],
         "Category": "System Information",
         "Description": "Glossy pills with CPU, memory, temperature and battery",
         "Icon": "utilities-system-monitor",

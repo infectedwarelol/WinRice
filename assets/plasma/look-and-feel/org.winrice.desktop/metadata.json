@@ -1,7 +1,7 @@
 {
     "KPackageStructure": "Plasma/LookAndFeel",
     "KPlugin": {
-        "Authors": [{ "Name": "envywarelol" }],
+        "Authors": [{ "Name": "infectedwarelol" }],
         "Description": "Y2K cybercore and Frutiger Aero glass desktop",
         "Id": "org.winrice.desktop",
         "License": "MIT",

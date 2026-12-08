@@ -146,6 +146,11 @@ fn plasma_changes(paths: &UserPaths, theme_qml: &str, changes: &mut Vec<Change>)
         changes,
     )?;
     copy_tree(
+        &paths.assets().join("aurorae"),
+        &paths.data.join("aurorae").join("themes"),
+        changes,
+    )?;
+    copy_tree(
         &paths.assets().join("applications"),
         &paths.data.join("applications"),
         changes,
@@ -378,6 +383,30 @@ fn config_changes(
             &["org.kde.kdecoration2"],
             "ButtonsOnLeft",
             "",
+        ),
+        ConfigKey::new(
+            paths.config_file("kwinrc"),
+            &["org.kde.kdecoration2"],
+            "ButtonsOnRight",
+            "IAX",
+        ),
+        ConfigKey::new(
+            paths.config_file("kwinrc"),
+            &["org.kde.kdecoration2"],
+            "library",
+            "org.kde.kwin.aurorae",
+        ),
+        ConfigKey::new(
+            paths.config_file("kwinrc"),
+            &["org.kde.kdecoration2"],
+            "theme",
+            "__aurorae__svg__WinRice",
+        ),
+        ConfigKey::new(
+            paths.config_file("kwinrc"),
+            &["Plugins"],
+            "blurEnabled",
+            "true",
         ),
         ConfigKey::new(
             paths.config_file("plasmarc"),

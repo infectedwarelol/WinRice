@@ -1,7 +1,7 @@
 {
     "KPackageStructure": "Plasma/Applet",
     "KPlugin": {
-        "Authors": [{ "Name": "envywarelol" }],
+        "Authors": [{ "Name": "infectedwarelol" }],
         "Category": "Date and Time",
         "Description": "Seven-segment glass clock with Chinese weekday, date, and period of day",
         "Icon": "preferences-system-time",
