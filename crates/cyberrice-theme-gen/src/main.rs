@@ -14,16 +14,20 @@ fn run(palette_path: PathBuf, output_dir: PathBuf) -> Result<usize, String> {
         };
         let target = output_dir.join(base).join(&file.relative);
         if let Some(parent) = target.parent() {
-            std::fs::create_dir_all(parent).map_err(|error| format!("{}: {error}", parent.display()))?;
+            std::fs::create_dir_all(parent)
+                .map_err(|error| format!("{}: {error}", parent.display()))?;
         }
-        std::fs::write(&target, &file.contents).map_err(|error| format!("{}: {error}", target.display()))?;
+        std::fs::write(&target, &file.contents)
+            .map_err(|error| format!("{}: {error}", target.display()))?;
     }
     Ok(files.len())
 }
 
 fn main() -> ExitCode {
     let mut arguments = std::env::args_os().skip(1);
-    let (Some(palette_path), Some(output_dir), None) = (arguments.next(), arguments.next(), arguments.next()) else {
+    let (Some(palette_path), Some(output_dir), None) =
+        (arguments.next(), arguments.next(), arguments.next())
+    else {
         eprintln!("usage: cyberrice-theme-gen <palette.toml> <output-dir>");
         return ExitCode::from(2);
     };

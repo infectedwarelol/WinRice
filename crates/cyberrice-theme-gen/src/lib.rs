@@ -17,9 +17,18 @@ const GTK_COLORS_TEMPLATE: &str = include_str!("../templates/gtk.css.j2");
 const GTK_IMPORT_TEMPLATE: &str = include_str!("../templates/gtk-import.css.j2");
 const SDDM_CONFIG_TEMPLATE: &str = include_str!("../templates/sddm-theme.conf.j2");
 const WALLPAPER_TEMPLATES: [(&str, &str); 3] = [
-    ("aero-sky", include_str!("../templates/wallpaper-aero-sky.svg.j2")),
-    ("cyber-grid", include_str!("../templates/wallpaper-cyber-grid.svg.j2")),
-    ("scanline-glass", include_str!("../templates/wallpaper-scanline-glass.svg.j2")),
+    (
+        "aero-sky",
+        include_str!("../templates/wallpaper-aero-sky.svg.j2"),
+    ),
+    (
+        "cyber-grid",
+        include_str!("../templates/wallpaper-cyber-grid.svg.j2"),
+    ),
+    (
+        "scanline-glass",
+        include_str!("../templates/wallpaper-scanline-glass.svg.j2"),
+    ),
 ];
 
 #[derive(Debug, Error)]
@@ -148,8 +157,16 @@ pub fn generate_all(palette: &Palette) -> Result<Vec<GeneratedFile>, ThemeGenErr
     let gtk_colors = renderer.render("gtk-colors", GTK_COLORS_TEMPLATE)?;
     let gtk_import = renderer.render("gtk-import", GTK_IMPORT_TEMPLATE)?;
     for gtk_dir in ["gtk-3.0", "gtk-4.0"] {
-        files.push(GeneratedFile::new(BaseDir::Config, format!("{gtk_dir}/{id}.css"), gtk_colors.clone()));
-        files.push(GeneratedFile::new(BaseDir::Config, format!("{gtk_dir}/gtk.css"), gtk_import.clone()));
+        files.push(GeneratedFile::new(
+            BaseDir::Config,
+            format!("{gtk_dir}/{id}.css"),
+            gtk_colors.clone(),
+        ));
+        files.push(GeneratedFile::new(
+            BaseDir::Config,
+            format!("{gtk_dir}/gtk.css"),
+            gtk_import.clone(),
+        ));
     }
     for (variant, source) in WALLPAPER_TEMPLATES {
         let contents = render_wallpaper(&renderer, variant, source)?;
@@ -171,11 +188,41 @@ pub fn generate_all(palette: &Palette) -> Result<Vec<GeneratedFile>, ThemeGenErr
 
 fn render_kvantum_svg(renderer: &TemplateRenderer) -> Result<String, ThemeGenError> {
     let states = [
-        KvantumState { name: "normal", top: "glass_edge", middle: "surface", bottom: "sky_bottom", edge: "sky_top" },
-        KvantumState { name: "focused", top: "glass_edge", middle: "sky_bottom", bottom: "sky_top", edge: "accent_bright" },
-        KvantumState { name: "pressed", top: "accent_bright", middle: "accent", bottom: "accent_deep", edge: "accent_deep" },
-        KvantumState { name: "toggled", top: "accent_bright", middle: "accent", bottom: "accent", edge: "accent" },
-        KvantumState { name: "disabled", top: "surface", middle: "surface_alt", bottom: "surface_alt", edge: "surface_alt" },
+        KvantumState {
+            name: "normal",
+            top: "glass_edge",
+            middle: "surface",
+            bottom: "sky_bottom",
+            edge: "sky_top",
+        },
+        KvantumState {
+            name: "focused",
+            top: "glass_edge",
+            middle: "sky_bottom",
+            bottom: "sky_top",
+            edge: "accent_bright",
+        },
+        KvantumState {
+            name: "pressed",
+            top: "accent_bright",
+            middle: "accent",
+            bottom: "accent_deep",
+            edge: "accent_deep",
+        },
+        KvantumState {
+            name: "toggled",
+            top: "accent_bright",
+            middle: "accent",
+            bottom: "accent",
+            edge: "accent",
+        },
+        KvantumState {
+            name: "disabled",
+            top: "surface",
+            middle: "surface_alt",
+            bottom: "surface_alt",
+            edge: "surface_alt",
+        },
     ];
     let elements = ["button", "progress"];
     let cell = 60;
@@ -193,10 +240,16 @@ fn render_kvantum_svg(renderer: &TemplateRenderer) -> Result<String, ThemeGenErr
     Ok(renderer.render_with("kvantum-svg", KVANTUM_SVG_TEMPLATE, extra)?)
 }
 
-fn render_wallpaper(renderer: &TemplateRenderer, variant: &str, source: &str) -> Result<String, ThemeGenError> {
+fn render_wallpaper(
+    renderer: &TemplateRenderer,
+    variant: &str,
+    source: &str,
+) -> Result<String, ThemeGenError> {
     let width = f64::from(WALLPAPER_WIDTH);
     let height = f64::from(WALLPAPER_HEIGHT);
-    let mut sequence = SeededSequence { state: 0x00C0_FFEE_2000 };
+    let mut sequence = SeededSequence {
+        state: 0x00C0_FFEE_2000,
+    };
     let horizon = height * 0.55;
 
     let bubbles: Vec<Bubble> = (0..14)
@@ -264,7 +317,7 @@ mod tests {
     fn find<'a>(files: &'a [GeneratedFile], relative: &str) -> &'a GeneratedFile {
         files
             .iter()
-            .find(|file| file.relative == PathBuf::from(relative))
+            .find(|file| file.relative.as_path() == std::path::Path::new(relative))
             .unwrap_or_else(|| panic!("missing {relative}"))
     }
 
@@ -286,7 +339,10 @@ mod tests {
             "wallpapers/cyberrice-cyber-grid.svg",
             "wallpapers/cyberrice-scanline-glass.svg",
         ] {
-            assert!(!find(&files, relative).contents.is_empty(), "{relative} is empty");
+            assert!(
+                !find(&files, relative).contents.is_empty(),
+                "{relative} is empty"
+            );
         }
     }
 
@@ -302,13 +358,18 @@ mod tests {
     #[test]
     fn generation_is_deterministic() {
         let palette = shipped_palette();
-        assert_eq!(generate_all(&palette).unwrap(), generate_all(&palette).unwrap());
+        assert_eq!(
+            generate_all(&palette).unwrap(),
+            generate_all(&palette).unwrap()
+        );
     }
 
     #[test]
     fn palette_change_propagates() {
         let mut palette = shipped_palette();
-        palette.colors.insert("accent".to_owned(), "#0A5A8C".parse().unwrap());
+        palette
+            .colors
+            .insert("accent".to_owned(), "#0A5A8C".parse().unwrap());
         let files = generate_all(&palette).unwrap();
         let gtk = &find(&files, "gtk-4.0/cyberrice.css").contents;
         assert!(gtk.contains("@define-color accent_color #0A5A8C;"));

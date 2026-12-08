@@ -24,14 +24,24 @@ impl ConfigKey {
     }
 
     pub fn group_header(&self) -> String {
-        self.groups.iter().map(|group| format!("[{group}]")).collect()
+        self.groups
+            .iter()
+            .map(|group| format!("[{group}]"))
+            .collect()
     }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Change {
-    WriteFile { target: PathBuf, contents: String },
+    WriteFile {
+        target: PathBuf,
+        contents: String,
+    },
     SetConfigKey(ConfigKey),
+    ExternalEdit {
+        target: PathBuf,
+        description: String,
+    },
 }
 
 impl Change {
@@ -39,6 +49,7 @@ impl Change {
         match self {
             Change::WriteFile { target, .. } => target,
             Change::SetConfigKey(config_key) => &config_key.file,
+            Change::ExternalEdit { target, .. } => target,
         }
     }
 }
@@ -81,7 +92,11 @@ pub fn read_config_value(contents: &str, groups: &[String], key: &str) -> Option
 
 pub fn render_file_diff(target: &Path, current: Option<&str>, proposed: &str) -> String {
     let label = target.display().to_string();
-    let original_label = if current.is_some() { label.clone() } else { "/dev/null".to_owned() };
+    let original_label = if current.is_some() {
+        label.clone()
+    } else {
+        "/dev/null".to_owned()
+    };
     TextDiff::from_lines(current.unwrap_or_default(), proposed)
         .unified_diff()
         .context_radius(2)
@@ -113,13 +128,19 @@ pub fn plan_changes(changes: Vec<Change>) -> Result<Vec<PendingChange>, CoreErro
                 render_file_diff(target, current.as_deref(), contents)
             }
             Change::SetConfigKey(config_key) => {
-                let current_value = current
-                    .as_deref()
-                    .and_then(|contents| read_config_value(contents, &config_key.groups, &config_key.key));
+                let current_value = current.as_deref().and_then(|contents| {
+                    read_config_value(contents, &config_key.groups, &config_key.key)
+                });
                 if current_value.as_deref() == Some(config_key.value.as_str()) {
                     continue;
                 }
                 render_key_diff(config_key, current_value.as_deref())
+            }
+            Change::ExternalEdit {
+                target,
+                description,
+            } => {
+                format!("~~~ {}\n~ {description}\n", target.display())
             }
         };
         pending.push(PendingChange { change, diff });
@@ -136,18 +157,31 @@ mod tests {
     #[test]
     fn reads_flat_and_nested_groups() {
         let general = vec!["General".to_owned()];
-        assert_eq!(read_config_value(SAMPLE_CONFIG, &general, "ColorScheme").as_deref(), Some("BreezeLight"));
+        assert_eq!(
+            read_config_value(SAMPLE_CONFIG, &general, "ColorScheme").as_deref(),
+            Some("BreezeLight")
+        );
         let nested: Vec<String> = ["Greeter", "Wallpaper", "org.kde.image", "General"]
             .iter()
             .map(|group| (*group).to_owned())
             .collect();
-        assert_eq!(read_config_value(SAMPLE_CONFIG, &nested, "Image").as_deref(), Some("file:///old.png"));
-        assert_eq!(read_config_value(SAMPLE_CONFIG, &general, "widgetStyle"), None);
+        assert_eq!(
+            read_config_value(SAMPLE_CONFIG, &nested, "Image").as_deref(),
+            Some("file:///old.png")
+        );
+        assert_eq!(
+            read_config_value(SAMPLE_CONFIG, &general, "widgetStyle"),
+            None
+        );
     }
 
     #[test]
     fn file_diff_marks_removed_and_added_lines() {
-        let diff = render_file_diff(Path::new("/home/user/file.conf"), Some("alpha\nbeta\n"), "alpha\ngamma\n");
+        let diff = render_file_diff(
+            Path::new("/home/user/file.conf"),
+            Some("alpha\nbeta\n"),
+            "alpha\ngamma\n",
+        );
         assert!(diff.contains("--- /home/user/file.conf"));
         assert!(diff.contains("-beta"));
         assert!(diff.contains("+gamma"));
@@ -163,7 +197,12 @@ mod tests {
 
     #[test]
     fn key_diff_shows_old_and_new_value() {
-        let config_key = ConfigKey::new(PathBuf::from("/home/user/.config/kdeglobals"), &["General"], "ColorScheme", "CyberRice");
+        let config_key = ConfigKey::new(
+            PathBuf::from("/home/user/.config/kdeglobals"),
+            &["General"],
+            "ColorScheme",
+            "CyberRice",
+        );
         let diff = render_key_diff(&config_key, Some("BreezeLight"));
         assert!(diff.contains("[General]"));
         assert!(diff.contains("-ColorScheme=BreezeLight"));

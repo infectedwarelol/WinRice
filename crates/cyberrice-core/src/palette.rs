@@ -115,7 +115,9 @@ impl Color {
             }
             ((normalized + 0.055) / 1.055).powf(2.4)
         };
-        0.2126 * linearize(self.red) + 0.7152 * linearize(self.green) + 0.0722 * linearize(self.blue)
+        0.2126 * linearize(self.red)
+            + 0.7152 * linearize(self.green)
+            + 0.0722 * linearize(self.blue)
     }
 
     pub fn contrast_ratio(self, other: Color) -> f64 {
@@ -136,7 +138,10 @@ impl FromStr for Color {
     fn from_str(raw: &str) -> Result<Self, Self::Err> {
         let invalid = || CoreError::InvalidColor(raw.to_owned());
         let digits = raw.trim().strip_prefix('#').ok_or_else(invalid)?;
-        if !digits.chars().all(|character| character.is_ascii_hexdigit()) {
+        if !digits
+            .chars()
+            .all(|character| character.is_ascii_hexdigit())
+        {
             return Err(invalid());
         }
         let channel = |index: usize| -> Result<u8, CoreError> {
@@ -231,20 +236,30 @@ impl Palette {
     }
 
     pub fn validate(&self) -> Result<(), CoreError> {
-        if self.meta.id.is_empty() || !self.meta.id.chars().all(|character| character.is_ascii_lowercase() || character == '-') {
+        if self.meta.id.is_empty()
+            || !self
+                .meta
+                .id
+                .chars()
+                .all(|character| character.is_ascii_lowercase() || character == '-')
+        {
             return Err(CoreError::InvalidPalette(format!(
                 "meta.id '{}' must be lowercase ascii letters or dashes",
                 self.meta.id
             )));
         }
         if self.fonts.size == 0 {
-            return Err(CoreError::InvalidPalette("fonts.size must be positive".to_owned()));
+            return Err(CoreError::InvalidPalette(
+                "fonts.size must be positive".to_owned(),
+            ));
         }
         for name in REQUIRED_COLORS {
             self.color(name)?;
         }
         for (foreground, background) in READABLE_PAIRS {
-            let ratio = self.color(foreground)?.contrast_ratio(self.color(background)?);
+            let ratio = self
+                .color(foreground)?
+                .contrast_ratio(self.color(background)?);
             if ratio < WCAG_AA_NORMAL_TEXT {
                 return Err(CoreError::InsufficientContrast {
                     foreground: foreground.to_owned(),
@@ -266,7 +281,10 @@ mod tests {
     #[test]
     fn parses_rgb_and_rgba_hex() {
         let opaque: Color = "#0F74B5".parse().unwrap();
-        assert_eq!((opaque.red, opaque.green, opaque.blue, opaque.alpha), (15, 116, 181, 255));
+        assert_eq!(
+            (opaque.red, opaque.green, opaque.blue, opaque.alpha),
+            (15, 116, 181, 255)
+        );
         let translucent: Color = "#FFFFFF8C".parse().unwrap();
         assert_eq!(translucent.alpha, 0x8C);
         assert_eq!(translucent.to_hex(), "#FFFFFF8C");
@@ -305,7 +323,9 @@ mod tests {
     #[test]
     fn reports_missing_color() {
         let broken = SHIPPED_PALETTE.replace("surface_alt = ", "surface_other = ");
-        assert!(matches!(Palette::parse(&broken), Err(CoreError::MissingColor(name)) if name == "surface_alt"));
+        assert!(
+            matches!(Palette::parse(&broken), Err(CoreError::MissingColor(name)) if name == "surface_alt")
+        );
     }
 
     #[test]

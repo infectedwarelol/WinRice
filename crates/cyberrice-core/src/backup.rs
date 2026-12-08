@@ -112,11 +112,16 @@ pub fn format_utc_timestamp(seconds_since_epoch: u64) -> String {
     let shifted = days + 719_468;
     let era = shifted.div_euclid(146_097);
     let day_of_era = shifted.rem_euclid(146_097);
-    let year_of_era = (day_of_era - day_of_era / 1_460 + day_of_era / 36_524 - day_of_era / 146_096) / 365;
+    let year_of_era =
+        (day_of_era - day_of_era / 1_460 + day_of_era / 36_524 - day_of_era / 146_096) / 365;
     let day_of_year = day_of_era - (365 * year_of_era + year_of_era / 4 - year_of_era / 100);
     let month_index = (5 * day_of_year + 2) / 153;
     let day = day_of_year - (153 * month_index + 2) / 5 + 1;
-    let month = if month_index < 10 { month_index + 3 } else { month_index - 9 };
+    let month = if month_index < 10 {
+        month_index + 3
+    } else {
+        month_index - 9
+    };
     let year = year_of_era + era * 400 + i64::from(month <= 2);
     format!(
         "{year:04}{month:02}{day:02}T{:02}{:02}{:02}Z",
@@ -164,8 +169,14 @@ fn create_unique_backup_dir(layout: &StateLayout, timestamp: &str) -> Result<Pat
     Ok(candidate)
 }
 
-fn backup_file_path(layout: &StateLayout, backup_dir: &Path, target: &Path) -> Result<PathBuf, CoreError> {
-    Ok(backup_dir.join(BACKUP_FILES_DIR).join(layout.relative_to_home(target)?))
+fn backup_file_path(
+    layout: &StateLayout,
+    backup_dir: &Path,
+    target: &Path,
+) -> Result<PathBuf, CoreError> {
+    Ok(backup_dir
+        .join(BACKUP_FILES_DIR)
+        .join(layout.relative_to_home(target)?))
 }
 
 fn write_backup(
@@ -191,12 +202,23 @@ fn write_backup(
             existed_before,
         });
     }
-    write_atomically(&backup_dir.join(MANIFEST_FILE), &toml::to_string_pretty(&manifest)?)?;
+    write_atomically(
+        &backup_dir.join(MANIFEST_FILE),
+        &toml::to_string_pretty(&manifest)?,
+    )?;
     Ok((backup_dir, manifest))
 }
 
-pub fn create_snapshot(layout: &StateLayout, targets: &[PathBuf], timestamp: &str) -> Result<PathBuf, CoreError> {
-    let existing: BTreeSet<PathBuf> = targets.iter().filter(|target| target.is_file()).cloned().collect();
+pub fn create_snapshot(
+    layout: &StateLayout,
+    targets: &[PathBuf],
+    timestamp: &str,
+) -> Result<PathBuf, CoreError> {
+    let existing: BTreeSet<PathBuf> = targets
+        .iter()
+        .filter(|target| target.is_file())
+        .cloned()
+        .collect();
     Ok(write_backup(layout, &existing, timestamp)?.0)
 }
 
@@ -241,6 +263,7 @@ pub fn apply_changes(
                     message,
                 })?;
             }
+            Change::ExternalEdit { .. } => {}
         }
     }
     Ok(ApplyReport {
@@ -287,14 +310,22 @@ pub fn plan_restore(layout: &StateLayout) -> Result<RestorePlan, CoreError> {
     for entry in manifest.entries {
         if entry.existed_before {
             let from = backup_file_path(layout, &backup_dir, &entry.target)?;
-            actions.push(RevertAction::Restore { target: entry.target, from });
+            actions.push(RevertAction::Restore {
+                target: entry.target,
+                from,
+            });
             continue;
         }
         if entry.target.exists() {
-            actions.push(RevertAction::Remove { target: entry.target });
+            actions.push(RevertAction::Remove {
+                target: entry.target,
+            });
         }
     }
-    Ok(RestorePlan { backup_dir, actions })
+    Ok(RestorePlan {
+        backup_dir,
+        actions,
+    })
 }
 
 pub fn plan_uninstall(layout: &StateLayout) -> Result<Vec<RevertAction>, CoreError> {
@@ -303,12 +334,17 @@ pub fn plan_uninstall(layout: &StateLayout) -> Result<Vec<RevertAction>, CoreErr
     for entry in ledger.entries {
         if entry.is_created_by_cyberrice {
             if entry.target.exists() {
-                actions.push(RevertAction::Remove { target: entry.target });
+                actions.push(RevertAction::Remove {
+                    target: entry.target,
+                });
             }
             continue;
         }
         let from = backup_file_path(layout, &entry.backup_dir, &entry.target)?;
-        actions.push(RevertAction::Restore { target: entry.target, from });
+        actions.push(RevertAction::Restore {
+            target: entry.target,
+            from,
+        });
     }
     Ok(actions)
 }
@@ -330,7 +366,9 @@ pub fn execute_revert(actions: &[RevertAction]) -> Result<(), CoreError> {
 pub fn finish_restore(layout: &StateLayout, backup_dir: &Path) -> Result<PathBuf, CoreError> {
     let ledger_path = layout.ledger_path();
     let mut ledger = Ledger::load(&ledger_path)?;
-    ledger.entries.retain(|entry| entry.backup_dir != backup_dir);
+    ledger
+        .entries
+        .retain(|entry| entry.backup_dir != backup_dir);
     ledger.save(&ledger_path)?;
     let mut retired_name = backup_dir.as_os_str().to_owned();
     retired_name.push(RESTORED_SUFFIX);
@@ -359,7 +397,8 @@ mod tests {
 
     impl TestHome {
         fn new(name: &str) -> Self {
-            let root = std::env::temp_dir().join(format!("cyberrice-test-{}-{name}", std::process::id()));
+            let root =
+                std::env::temp_dir().join(format!("cyberrice-test-{}-{name}", std::process::id()));
             let _ = std::fs::remove_dir_all(&root);
             std::fs::create_dir_all(&root).unwrap();
             TestHome { root }
@@ -380,7 +419,12 @@ mod tests {
     }
 
     fn write_key_as_plain_line(config_key: &ConfigKey) -> Result<(), String> {
-        let contents = format!("{}\n{}={}\n", config_key.group_header(), config_key.key, config_key.value);
+        let contents = format!(
+            "{}\n{}={}\n",
+            config_key.group_header(),
+            config_key.key,
+            config_key.value
+        );
         std::fs::write(&config_key.file, contents).map_err(|error| error.to_string())
     }
 
@@ -401,26 +445,58 @@ mod tests {
         std::fs::write(&existing, "user content\n").unwrap();
 
         let changes = vec![
-            Change::WriteFile { target: existing.clone(), contents: "rice content\n".to_owned() },
-            Change::WriteFile { target: created.clone(), contents: "new file\n".to_owned() },
+            Change::WriteFile {
+                target: existing.clone(),
+                contents: "rice content\n".to_owned(),
+            },
+            Change::WriteFile {
+                target: created.clone(),
+                contents: "new file\n".to_owned(),
+            },
         ];
         let pending = plan_changes(changes.clone()).unwrap();
         assert_eq!(pending.len(), 2);
-        let report = apply_changes(&layout, &pending, "20260101T000000Z", &mut write_key_as_plain_line).unwrap();
+        let report = apply_changes(
+            &layout,
+            &pending,
+            "20260101T000000Z",
+            &mut write_key_as_plain_line,
+        )
+        .unwrap();
         let backup_dir = report.backup_dir.unwrap();
 
         let manifest = load_manifest(&backup_dir).unwrap();
         assert_eq!(manifest.entries.len(), 2);
-        assert!(manifest.entries.iter().any(|entry| entry.target == existing && entry.existed_before));
-        assert!(manifest.entries.iter().any(|entry| entry.target == created && !entry.existed_before));
+        assert!(
+            manifest
+                .entries
+                .iter()
+                .any(|entry| entry.target == existing && entry.existed_before)
+        );
+        assert!(
+            manifest
+                .entries
+                .iter()
+                .any(|entry| entry.target == created && !entry.existed_before)
+        );
         assert_eq!(
             std::fs::read_to_string(backup_dir.join("files/.config/existing.conf")).unwrap(),
             "user content\n"
         );
 
         let ledger = Ledger::load(&layout.ledger_path()).unwrap();
-        assert!(ledger.entries.iter().any(|entry| entry.target == created && entry.is_created_by_cyberrice));
-        assert!(ledger.entries.iter().any(|entry| entry.target == existing && !entry.is_created_by_cyberrice));
+        assert!(
+            ledger
+                .entries
+                .iter()
+                .any(|entry| entry.target == created && entry.is_created_by_cyberrice)
+        );
+        assert!(
+            ledger
+                .entries
+                .iter()
+                .any(|entry| entry.target == existing && !entry.is_created_by_cyberrice)
+        );
 
         assert!(plan_changes(changes).unwrap().is_empty());
     }
@@ -433,17 +509,41 @@ mod tests {
         std::fs::create_dir_all(target.parent().unwrap()).unwrap();
         std::fs::write(&target, "original\n").unwrap();
 
-        let first = plan_changes(vec![Change::WriteFile { target: target.clone(), contents: "first\n".to_owned() }]).unwrap();
-        apply_changes(&layout, &first, "20260101T000000Z", &mut write_key_as_plain_line).unwrap();
-        let second = plan_changes(vec![Change::WriteFile { target: target.clone(), contents: "second\n".to_owned() }]).unwrap();
-        apply_changes(&layout, &second, "20260102T000000Z", &mut write_key_as_plain_line).unwrap();
+        let first = plan_changes(vec![Change::WriteFile {
+            target: target.clone(),
+            contents: "first\n".to_owned(),
+        }])
+        .unwrap();
+        apply_changes(
+            &layout,
+            &first,
+            "20260101T000000Z",
+            &mut write_key_as_plain_line,
+        )
+        .unwrap();
+        let second = plan_changes(vec![Change::WriteFile {
+            target: target.clone(),
+            contents: "second\n".to_owned(),
+        }])
+        .unwrap();
+        apply_changes(
+            &layout,
+            &second,
+            "20260102T000000Z",
+            &mut write_key_as_plain_line,
+        )
+        .unwrap();
 
         let plan = plan_restore(&layout).unwrap();
         assert!(plan.backup_dir.ends_with("20260102T000000Z"));
         execute_revert(&plan.actions).unwrap();
         finish_restore(&layout, &plan.backup_dir).unwrap();
         assert_eq!(std::fs::read_to_string(&target).unwrap(), "first\n");
-        assert!(find_latest_backup(&layout).unwrap().ends_with("20260101T000000Z"));
+        assert!(
+            find_latest_backup(&layout)
+                .unwrap()
+                .ends_with("20260101T000000Z")
+        );
     }
 
     #[test]
@@ -451,46 +551,88 @@ mod tests {
         let home = TestHome::new("uninstall");
         let layout = home.layout();
         let existing = home.root.join(".config/kdeglobals");
-        let created = home.root.join(".local/share/color-schemes/CyberRice.colors");
+        let created = home
+            .root
+            .join(".local/share/color-schemes/CyberRice.colors");
         let unrelated = home.root.join(".config/unrelated.conf");
         std::fs::create_dir_all(existing.parent().unwrap()).unwrap();
         std::fs::write(&existing, "[General]\nColorScheme=BreezeLight\n").unwrap();
         std::fs::write(&unrelated, "keep me\n").unwrap();
 
         let changes = vec![
-            Change::SetConfigKey(ConfigKey::new(existing.clone(), &["General"], "ColorScheme", "CyberRice")),
-            Change::WriteFile { target: created.clone(), contents: "scheme\n".to_owned() },
+            Change::SetConfigKey(ConfigKey::new(
+                existing.clone(),
+                &["General"],
+                "ColorScheme",
+                "CyberRice",
+            )),
+            Change::WriteFile {
+                target: created.clone(),
+                contents: "scheme\n".to_owned(),
+            },
         ];
         let pending = plan_changes(changes).unwrap();
-        apply_changes(&layout, &pending, "20260101T000000Z", &mut write_key_as_plain_line).unwrap();
-        assert!(std::fs::read_to_string(&existing).unwrap().contains("CyberRice"));
+        apply_changes(
+            &layout,
+            &pending,
+            "20260101T000000Z",
+            &mut write_key_as_plain_line,
+        )
+        .unwrap();
+        assert!(
+            std::fs::read_to_string(&existing)
+                .unwrap()
+                .contains("CyberRice")
+        );
 
         let actions = plan_uninstall(&layout).unwrap();
         assert_eq!(actions.len(), 2);
         execute_revert(&actions).unwrap();
         finish_uninstall(&layout).unwrap();
 
-        assert_eq!(std::fs::read_to_string(&existing).unwrap(), "[General]\nColorScheme=BreezeLight\n");
+        assert_eq!(
+            std::fs::read_to_string(&existing).unwrap(),
+            "[General]\nColorScheme=BreezeLight\n"
+        );
         assert!(!created.exists());
         assert_eq!(std::fs::read_to_string(&unrelated).unwrap(), "keep me\n");
-        assert!(Ledger::load(&layout.ledger_path()).unwrap().entries.is_empty());
+        assert!(
+            Ledger::load(&layout.ledger_path())
+                .unwrap()
+                .entries
+                .is_empty()
+        );
     }
 
     #[test]
     fn rejects_targets_outside_home() {
         let home = TestHome::new("outside");
         let pending = vec![PendingChange {
-            change: Change::WriteFile { target: PathBuf::from("/etc/cyberrice.conf"), contents: String::new() },
+            change: Change::WriteFile {
+                target: PathBuf::from("/etc/cyberrice.conf"),
+                contents: String::new(),
+            },
             diff: String::new(),
         }];
-        let result = apply_changes(&home.layout(), &pending, "20260101T000000Z", &mut write_key_as_plain_line);
+        let result = apply_changes(
+            &home.layout(),
+            &pending,
+            "20260101T000000Z",
+            &mut write_key_as_plain_line,
+        );
         assert!(matches!(result, Err(CoreError::OutsideHome(_))));
     }
 
     #[test]
     fn empty_plan_creates_no_backup() {
         let home = TestHome::new("empty");
-        let report = apply_changes(&home.layout(), &[], "20260101T000000Z", &mut write_key_as_plain_line).unwrap();
+        let report = apply_changes(
+            &home.layout(),
+            &[],
+            "20260101T000000Z",
+            &mut write_key_as_plain_line,
+        )
+        .unwrap();
         assert!(report.backup_dir.is_none());
         assert!(!home.layout().backup_root().exists());
     }

@@ -79,13 +79,19 @@ impl TemplateRenderer {
     }
 }
 
-fn mix_colors(first: String, second: String, weight_of_second: f64) -> Result<String, minijinja::Error> {
+fn mix_colors(
+    first: String,
+    second: String,
+    weight_of_second: f64,
+) -> Result<String, minijinja::Error> {
     let parse = |raw: &str| {
         raw.parse::<Color>().map_err(|error| {
             minijinja::Error::new(minijinja::ErrorKind::InvalidOperation, error.to_string())
         })
     };
-    Ok(parse(&first)?.mix(parse(&second)?, weight_of_second).to_hex())
+    Ok(parse(&first)?
+        .mix(parse(&second)?, weight_of_second)
+        .to_hex())
 }
 
 #[cfg(test)]
@@ -105,14 +111,20 @@ mod tests {
                 "{{ colors.accent.hex }} {{ colors.accent.rgb }} {{ colors.glass.rgba }} {{ fonts.ui }}",
             )
             .unwrap();
-        assert_eq!(output, "#0F74B5 15,116,181 rgba(255, 255, 255, 0.549) Inter");
+        assert_eq!(
+            output,
+            "#0F74B5 15,116,181 rgba(255, 255, 255, 0.549) Inter"
+        );
     }
 
     #[test]
     fn mixes_colors_in_templates() {
         let renderer = TemplateRenderer::new(&shipped_palette());
         let output = renderer
-            .render("mix", "{{ raw_colors.text | mix(raw_colors.text_on_accent, 1.0) }}")
+            .render(
+                "mix",
+                "{{ raw_colors.text | mix(raw_colors.text_on_accent, 1.0) }}",
+            )
             .unwrap();
         assert_eq!(output, "#FFFFFF");
     }
@@ -128,7 +140,11 @@ mod tests {
     fn exposes_extra_context() {
         let renderer = TemplateRenderer::new(&shipped_palette());
         let output = renderer
-            .render_with("extra", "{{ extra.width }}x{{ extra.height }}", context! { width => 3840, height => 2160 })
+            .render_with(
+                "extra",
+                "{{ extra.width }}x{{ extra.height }}",
+                context! { width => 3840, height => 2160 },
+            )
             .unwrap();
         assert_eq!(output, "3840x2160");
     }
