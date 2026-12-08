@@ -6,8 +6,16 @@ for (const desktop of desktopsArray) {
 const panel = new Panel;
 panel.location = "top";
 panel.height = 30;
+panel.floating = false;
 panel.addWidget("org.cyberrice.launcher");
 panel.addWidget("org.cyberrice.pager");
 panel.addWidget("org.kde.plasma.panelspacer");
 panel.addWidget("org.kde.plasma.systemtray");
 panel.addWidget("org.cyberrice.power");
+
+const taskbar = new Panel;
+taskbar.location = "bottom";
+taskbar.height = 44;
+taskbar.floating = false;
+taskbar.alignment = "center";
+taskbar.addWidget("org.kde.plasma.icontasks");
