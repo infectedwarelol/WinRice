@@ -409,6 +409,12 @@ fn config_changes(
             "true",
         ),
         ConfigKey::new(
+            paths.config_file("kwinrc"),
+            &["Plugins"],
+            "kwin4_effect_shapecornersEnabled",
+            "false",
+        ),
+        ConfigKey::new(
             paths.config_file("plasmarc"),
             &["Theme"],
             "name",
