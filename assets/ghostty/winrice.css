@@ -1,3 +1,13 @@
-window, window.background, window.csd, window decoration, .window-frame, overlay, box, widget {
+:root {
+    --window-radius: 0;
+}
+
+* {
     border-radius: 0;
+}
+
+window, window.background, window.ssd, window.csd {
+    border-radius: 0;
+    box-shadow: none;
+    outline: none;
 }
