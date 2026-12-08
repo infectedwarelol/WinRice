@@ -17,6 +17,7 @@ tasks.writeConfig("launchers", [
     "applications:com.mitchellh.ghostty.desktop"
 ]);
 tasks.writeConfig("showToolTips", false);
+tasks.writeConfig("iconSpacing", 2);
 taskbar.addWidget("org.winrice.stats");
 taskbar.addWidget("org.kde.plasma.systemtray");
 const clock = taskbar.addWidget("org.kde.plasma.digitalclock");
