@@ -11,7 +11,7 @@ use serde::Serialize;
 
 use crate::derived::DerivedColors;
 
-pub const CURSOR_SIZE: u32 = 24;
+pub const CURSOR_SIZE: u32 = 20;
 pub const KONSOLE_PROFILE: &str = "CyberRice.profile";
 pub const TICK_TIMER: &str = "cyberrice-tick.timer";
 
