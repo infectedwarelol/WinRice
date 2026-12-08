@@ -504,6 +504,8 @@ fn sample(
     result
 }
 
+const CURSOR_MARGIN_PIXELS: f32 = 2.5;
+
 fn rasterize(
     design: &CursorDesign,
     nominal_size: u32,
@@ -511,7 +513,10 @@ fn rasterize(
     palette: &CursorPalette,
 ) -> CursorImage {
     let size = nominal_size;
+    let margin = CURSOR_MARGIN_PIXELS / size as f32;
+    let scale = 1.0 - 2.0 * margin;
     let pixel_size = 1.0 / size as f32;
+    let design_pixel_size = pixel_size / scale;
     let samples_per_pixel = (SUPERSAMPLING * SUPERSAMPLING) as f32;
     let mut pixels = Vec::with_capacity((size * size) as usize);
     for row in 0..size {
@@ -524,7 +529,9 @@ fn rasterize(
                             * pixel_size,
                         (row as f32 + (sub_row as f32 + 0.5) / SUPERSAMPLING as f32) * pixel_size,
                     );
-                    let Some(color) = sample(design, point, pixel_size, palette) else {
+                    let design_point = ((point.0 - margin) / scale, (point.1 - margin) / scale);
+                    let Some(color) = sample(design, design_point, design_pixel_size, palette)
+                    else {
                         continue;
                     };
                     red += f32::from(color.red) * color.alpha;
@@ -542,7 +549,7 @@ fn rasterize(
             );
         }
     }
-    let hotspot = |value: f32| ((value * size as f32) as u32).min(size - 1);
+    let hotspot = |value: f32| (((margin + value * scale) * size as f32) as u32).min(size - 1);
     CursorImage {
         nominal_size,
         width: size,

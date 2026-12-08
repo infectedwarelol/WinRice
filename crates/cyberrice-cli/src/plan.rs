@@ -308,6 +308,60 @@ fn config_changes(
             color_scheme_name(mode),
         ),
         ConfigKey::new(
+            kdeglobals.clone(),
+            &["Icons"],
+            "Theme",
+            if mode == Mode::Dark {
+                "breeze-dark"
+            } else {
+                "breeze"
+            },
+        ),
+        ConfigKey::new(
+            paths.config_file("gtk-3.0").join("settings.ini"),
+            &["Settings"],
+            "gtk-icon-theme-name",
+            if mode == Mode::Dark {
+                "breeze-dark"
+            } else {
+                "breeze"
+            },
+        ),
+        ConfigKey::new(
+            paths.config_file("gtk-3.0").join("settings.ini"),
+            &["Settings"],
+            "gtk-application-prefer-dark-theme",
+            if mode == Mode::Dark { "true" } else { "false" },
+        ),
+        ConfigKey::new(
+            paths.config_file("gtk-3.0").join("settings.ini"),
+            &["Settings"],
+            "gtk-cursor-theme-size",
+            cyberrice_theme_gen::CURSOR_SIZE.to_string(),
+        ),
+        ConfigKey::new(
+            paths.config_file("gtk-4.0").join("settings.ini"),
+            &["Settings"],
+            "gtk-icon-theme-name",
+            if mode == Mode::Dark {
+                "breeze-dark"
+            } else {
+                "breeze"
+            },
+        ),
+        ConfigKey::new(
+            paths.config_file("gtk-4.0").join("settings.ini"),
+            &["Settings"],
+            "gtk-application-prefer-dark-theme",
+            if mode == Mode::Dark { "true" } else { "false" },
+        ),
+        ConfigKey::new(
+            paths.config_file("gtk-4.0").join("settings.ini"),
+            &["Settings"],
+            "gtk-cursor-theme-size",
+            cyberrice_theme_gen::CURSOR_SIZE.to_string(),
+        ),
+        ConfigKey::new(
             paths.config_file("konsolerc"),
             &["Desktop Entry"],
             "DefaultProfile",
