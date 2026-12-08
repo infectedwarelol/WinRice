@@ -5,7 +5,7 @@ Item {
     visible: false
     readonly property bool isDarkMode: Kirigami.Theme.backgroundColor.hslLightness < 0.5
 {%- for color in qml_colors %}
-    readonly property color {{ color.name }}: isDarkMode ? "{{ color.dark }}" : "{{ color.light }}"
+    readonly property color {{ "consoleBackground" if color.name == "console" else color.name }}: isDarkMode ? "{{ color.dark }}" : "{{ color.light }}"
 {%- endfor %}
     readonly property string fontUi: "{{ fonts.ui }}"
     readonly property string fontCjk: "{{ fonts.cjk }}"
