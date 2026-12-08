@@ -146,6 +146,11 @@ fn plasma_changes(paths: &UserPaths, theme_qml: &str, changes: &mut Vec<Change>)
         changes,
     )?;
     copy_tree(
+        &paths.assets().join("kwin"),
+        &paths.data.join("kwin"),
+        changes,
+    )?;
+    copy_tree(
         &paths.assets().join("ghostty"),
         &paths.config_file("ghostty"),
         changes,
@@ -469,6 +474,18 @@ fn config_changes(
     ];
     changes.extend(keys.into_iter().map(Change::SetConfigKey));
     let kglobalshortcutsrc = paths.config_file("kglobalshortcutsrc");
+    changes.push(Change::SetConfigKey(ConfigKey::new(
+        kglobalshortcutsrc.clone(),
+        &["services", "org.kde.spectacle.desktop"],
+        "_launch",
+        "Print",
+    )));
+    changes.push(Change::SetConfigKey(ConfigKey::new(
+        paths.config_file("kwinrc"),
+        &["Plugins"],
+        "winrice-screenshotEnabled",
+        "true",
+    )));
     for (slot, azerty_key) in AZERTY_NUMBER_ROW.iter().enumerate() {
         let entry = slot + 1;
         changes.push(Change::SetConfigKey(ConfigKey::new(

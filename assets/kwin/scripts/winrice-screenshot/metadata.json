@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Name": "infectedwarelol" }],
+        "Description": "Opens Spectacle region capture over D-Bus without starting a new process",
+        "Id": "winrice-screenshot",
+        "License": "MIT",
+        "Name": "WinRice Region Screenshot",
+        "Version": "1.0"
+    },
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js",
+    "KPackageStructure": "KWin/Script"
+}

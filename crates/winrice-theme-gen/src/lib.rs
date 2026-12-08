@@ -14,6 +14,7 @@ use crate::derived::DerivedColors;
 pub const CURSOR_SIZE: u32 = 20;
 pub const KONSOLE_PROFILE: &str = "WinRice.profile";
 pub const TICK_TIMER: &str = "winrice-tick.timer";
+pub const SPECTACLE_SERVICE: &str = "winrice-spectacle.service";
 
 const TEMPLATES: &[(&str, &str)] = &[
     (
@@ -76,6 +77,10 @@ const TEMPLATES: &[(&str, &str)] = &[
     (
         "winrice-tick.timer",
         include_str!("../templates/winrice-tick.timer.j2"),
+    ),
+    (
+        "winrice-spectacle.service",
+        include_str!("../templates/winrice-spectacle.service.j2"),
     ),
 ];
 
@@ -361,6 +366,10 @@ impl ThemeGenerator {
         files.push(GeneratedFile::config(
             systemd_dir.join(TICK_TIMER),
             self.renderer.render("winrice-tick.timer", &context)?,
+        ));
+        files.push(GeneratedFile::config(
+            systemd_dir.join(SPECTACLE_SERVICE),
+            self.renderer.render("winrice-spectacle.service", &context)?,
         ));
         files.push(GeneratedFile::data(
             Path::new("winrice")
