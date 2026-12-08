@@ -3,7 +3,7 @@ use std::f32::consts::{FRAC_PI_2, FRAC_PI_4, TAU};
 use cyberrice_core::{Color, ModeColors};
 
 pub const THEME_NAME: &str = "CyberRice-Cursor";
-pub const NOMINAL_SIZES: [u32; 3] = [24, 32, 48];
+pub const NOMINAL_SIZES: [u32; 4] = [20, 24, 32, 48];
 const SUPERSAMPLING: u32 = 4;
 const XCURSOR_IMAGE_TYPE: u32 = 0xfffd_0002;
 const XCURSOR_IMAGE_VERSION: u32 = 1;
@@ -849,7 +849,7 @@ mod tests {
         assert_eq!(read(12), NOMINAL_SIZES.len() as u32);
         let first_image = read(24) as usize;
         assert_eq!(read(first_image), 36);
-        assert_eq!(read(first_image + 16), 24);
+        assert_eq!(read(first_image + 16), 20);
         let expected: usize = 16
             + 12 * NOMINAL_SIZES.len()
             + NOMINAL_SIZES
@@ -857,7 +857,7 @@ mod tests {
                 .map(|size| 36 + (size * size * 4) as usize)
                 .sum::<usize>();
         assert_eq!(bytes.len(), expected);
-        let hotspot_pixel_alpha = read(first_image + 36 + (2 * 24 + 4) * 4) >> 24;
+        let hotspot_pixel_alpha = read(first_image + 36 + (2 * 20 + 3) * 4) >> 24;
         assert!(hotspot_pixel_alpha > 0);
     }
 
