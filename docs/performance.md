@@ -19,7 +19,12 @@ These are user apps, not part of the rice: Spotify, Discord, gpu-screen-recorder
 
 ## Region screenshot (Super+Shift+S)
 
-- Cause: Super+Shift+S launched Spectacle from scratch every time (about 1.2 s of CPU per start).
-- Fix: `winrice-spectacle.service` keeps one Spectacle running in D-Bus mode and starts a new one after each capture. The `winrice-screenshot` KWin script binds Super+Shift+S and calls `org.kde.Spectacle.RectangularRegion` over D-Bus, so no new process starts on key press. Spectacle's own launch shortcut is now Print only.
-- Measured from shortcut to overlay window (KWin `windowAdded` timestamp): before, median 1594 ms (1045 to 1874 ms, 5 runs); after, median 440 ms (427 to 1069 ms, 9 runs).
-- Cost: one resident Spectacle process, about 115 MB RAM.
+- Cause of the slowness: Super+Shift+S launched Spectacle from scratch every time (about 1.2 s of CPU per start).
+- `winrice-spectacle.service` keeps one Spectacle running in D-Bus mode and starts a new one after each capture.
+- Super+Shift+S is bound to Spectacle's own "Capture Rectangular Region" action. Spectacle's launch shortcut is Print only.
+- A KWin script that called Spectacle over D-Bus was faster (median 440 ms vs 1594 ms) but was removed after kwin_wayland crashed (SIGSEGV) on Super+Shift+S on 2026-12-08. No backtrace was saved, so the cause is not confirmed.
+
+## Notifications
+
+- mako from the Hyprland rice is D-Bus activated whenever no notification daemon is running, for example while plasmashell restarts. It then keeps the notification name, so notifications show in mako's style at the top right.
+- `mako.service.d/winrice.conf` stops mako from starting in a KDE session.

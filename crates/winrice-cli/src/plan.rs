@@ -146,8 +146,8 @@ fn plasma_changes(paths: &UserPaths, theme_qml: &str, changes: &mut Vec<Change>)
         changes,
     )?;
     copy_tree(
-        &paths.assets().join("kwin"),
-        &paths.data.join("kwin"),
+        &paths.assets().join("systemd-user"),
+        &paths.config.join("systemd").join("user"),
         changes,
     )?;
     copy_tree(
@@ -481,10 +481,10 @@ fn config_changes(
         "Print",
     )));
     changes.push(Change::SetConfigKey(ConfigKey::new(
-        paths.config_file("kwinrc"),
-        &["Plugins"],
-        "winrice-screenshotEnabled",
-        "true",
+        kglobalshortcutsrc.clone(),
+        &["services", "org.kde.spectacle.desktop"],
+        "RectangularRegionScreenShot",
+        "Meta+Shift+S",
     )));
     for (slot, azerty_key) in AZERTY_NUMBER_ROW.iter().enumerate() {
         let entry = slot + 1;
