@@ -364,6 +364,12 @@ fn config_changes(
             "com.mitchellh.ghostty.desktop",
         ),
         ConfigKey::new(
+            paths.config_file("kwinrc"),
+            &["org.kde.kdecoration2"],
+            "ButtonsOnLeft",
+            "",
+        ),
+        ConfigKey::new(
             paths.config_file("konsolerc"),
             &["Desktop Entry"],
             "DefaultProfile",
