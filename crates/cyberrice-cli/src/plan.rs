@@ -251,6 +251,8 @@ pub fn drop_effective_matches(pending: Vec<PendingChange>) -> Result<Vec<Pending
     Ok(kept)
 }
 
+const ICON_THEME: &str = "Chicago95";
+
 fn font_spec(family: &str, size: u32, weight: u32) -> String {
     format!("{family},{size},-1,5,{weight},0,0,0,0,0,0,0,0,0,0,1")
 }
@@ -307,25 +309,12 @@ fn config_changes(
             "theme",
             color_scheme_name(mode),
         ),
-        ConfigKey::new(
-            kdeglobals.clone(),
-            &["Icons"],
-            "Theme",
-            if mode == Mode::Dark {
-                "breeze-dark"
-            } else {
-                "breeze"
-            },
-        ),
+        ConfigKey::new(kdeglobals.clone(), &["Icons"], "Theme", ICON_THEME),
         ConfigKey::new(
             paths.config_file("gtk-3.0").join("settings.ini"),
             &["Settings"],
             "gtk-icon-theme-name",
-            if mode == Mode::Dark {
-                "breeze-dark"
-            } else {
-                "breeze"
-            },
+            ICON_THEME,
         ),
         ConfigKey::new(
             paths.config_file("gtk-3.0").join("settings.ini"),
@@ -343,11 +332,7 @@ fn config_changes(
             paths.config_file("gtk-4.0").join("settings.ini"),
             &["Settings"],
             "gtk-icon-theme-name",
-            if mode == Mode::Dark {
-                "breeze-dark"
-            } else {
-                "breeze"
-            },
+            ICON_THEME,
         ),
         ConfigKey::new(
             paths.config_file("gtk-4.0").join("settings.ini"),

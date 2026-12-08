@@ -55,7 +55,7 @@ pub fn unix_now() -> i64 {
 pub fn read_setting(paths: &UserPaths) -> Result<ModeSetting> {
     match std::fs::read_to_string(paths.mode_file()) {
         Ok(contents) => contents.parse(),
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(ModeSetting::Auto),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(ModeSetting::Light),
         Err(error) => Err(error.into()),
     }
 }

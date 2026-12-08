@@ -2,10 +2,10 @@
 widgetStyle=kvantum
 
 [kdeglobals][General]
-ColorScheme=CyberRiceDark
+ColorScheme=CyberRiceLight
 
 [kdeglobals][Icons]
-Theme=breeze-dark
+Theme=Chicago95
 
 [plasmarc][Theme]
 name=default

@@ -3,7 +3,8 @@
 ## Commands
 
 - `cargo build --release`, then `./target/release/cyberrice install` (copies itself to `~/.local/bin/cyberrice`).
-- `cyberrice mode light|dark|auto`: auto switches at local sunrise and sunset.
+- `cyberrice mode light|dark|auto`: light is the default; auto switches at local sunrise and sunset.
+- Icons: Chicago95 (`yay -S chicago95-theme`, or copy `Icons/Chicago95` from github.com/grassmunk/Chicago95 into `~/.local/share/icons`).
 - Every write command accepts `--dry-run`; add `--verbose` for full diffs.
 - `cyberrice restore` rolls back the latest backup; `cyberrice uninstall` restores the originals recorded on first install and removes files CyberRice created.
 
