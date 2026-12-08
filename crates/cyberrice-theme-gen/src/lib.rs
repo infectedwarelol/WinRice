@@ -303,7 +303,10 @@ impl ThemeGenerator {
         for gtk_dir in ["gtk-3.0", "gtk-4.0"] {
             files.push(GeneratedFile::config(
                 Path::new(gtk_dir).join("gtk.css"),
-                self.renderer.render("gtk.css", &context)?,
+                self.renderer
+                    .render("gtk.css", &context)?
+                    .trim_end()
+                    .to_owned(),
             ));
         }
         files.push(GeneratedFile::config(
