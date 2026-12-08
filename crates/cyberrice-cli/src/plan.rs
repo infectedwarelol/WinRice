@@ -347,6 +347,12 @@ fn config_changes(
             cyberrice_theme_gen::CURSOR_SIZE.to_string(),
         ),
         ConfigKey::new(
+            paths.data.join("icons").join(ICON_THEME).join("index.theme"),
+            &["Icon Theme"],
+            "Inherits",
+            "breeze,hicolor",
+        ),
+        ConfigKey::new(
             paths.config_file("konsolerc"),
             &["Desktop Entry"],
             "DefaultProfile",

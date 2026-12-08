@@ -10,6 +10,7 @@ panel.floating = false;
 panel.addWidget("org.cyberrice.launcher");
 panel.addWidget("org.cyberrice.pager");
 panel.addWidget("org.kde.plasma.panelspacer");
+panel.addWidget("org.cyberrice.stats");
 panel.addWidget("org.kde.plasma.systemtray");
 panel.addWidget("org.cyberrice.power");
 
@@ -18,4 +19,6 @@ taskbar.location = "bottom";
 taskbar.height = 44;
 taskbar.floating = false;
 taskbar.alignment = "center";
-taskbar.addWidget("org.kde.plasma.icontasks");
+const tasks = taskbar.addWidget("org.kde.plasma.icontasks");
+tasks.currentConfigGroup = ["General"];
+tasks.writeConfig("launchers", ["applications:org.kde.konsole.desktop"]);
