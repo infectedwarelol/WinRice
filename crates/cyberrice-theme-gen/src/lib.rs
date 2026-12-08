@@ -22,6 +22,7 @@ const CURSOR_ENVIRONMENT_TEMPLATE: &str = include_str!("../templates/environment
 const BROWSER_PREFERENCES_TEMPLATE: &str = include_str!("../templates/zen-user.js.j2");
 const BROWSER_CHROME_TEMPLATE: &str = include_str!("../templates/zen-userChrome.css.j2");
 const BROWSER_CONTENT_TEMPLATE: &str = include_str!("../templates/zen-userContent.css.j2");
+const LAUNCHER_ICON_TEMPLATE: &str = include_str!("../templates/launcher-icon.svg.j2");
 const DESKTOP_THEME_METADATA_TEMPLATE: &str =
     include_str!("../templates/desktoptheme-metadata.json.j2");
 const DESKTOP_THEME_COLORS_TEMPLATE: &str = include_str!("../templates/desktoptheme-colors.j2");
@@ -218,6 +219,11 @@ pub fn generate_all(palette: &Palette) -> Result<Vec<GeneratedFile>, ThemeGenErr
             renderer.render("desktop-theme-panel", DESKTOP_THEME_PANEL_TEMPLATE)?,
         ),
     ];
+    files.push(GeneratedFile::new(
+        BaseDir::Data,
+        format!("icons/hicolor/scalable/apps/{id}-launcher.svg"),
+        renderer.render("launcher-icon", LAUNCHER_ICON_TEMPLATE)?,
+    ));
     for (base, relative, contents) in rendered {
         files.push(GeneratedFile::new(base, relative, contents));
     }
@@ -394,6 +400,7 @@ mod tests {
             "cyberrice/sddm/cyberrice/theme.conf",
             "cyberrice/sddm/cyberrice/wallpaper.svg",
             "cyberrice/palette.json",
+            "icons/hicolor/scalable/apps/cyberrice-launcher.svg",
             "gtk-3.0/cyberrice.css",
             "gtk-4.0/cyberrice.css",
             "wallpapers/cyberrice-aero-sky.svg",

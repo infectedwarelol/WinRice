@@ -5,15 +5,10 @@ for (var desktopIndex = 0; desktopIndex < desktopList.length; desktopIndex++) {
 
 var topBar = new Panel;
 topBar.location = "top";
-topBar.height = Math.round(gridUnit * 1.9);
+topBar.height = Math.round(gridUnit * 1.6);
 topBar.floating = true;
 topBar.lengthMode = "fill";
 topBar.hiding = "none";
-
-var launcher = topBar.addWidget("org.kde.plasma.kickoff");
-launcher.currentConfigGroup = ["General"];
-launcher.writeConfig("icon", "start-here-symbolic");
-launcher.writeConfig("favoritesDisplay", 0);
 
 var workspaces = topBar.addWidget("org.kde.plasma.pager");
 workspaces.currentConfigGroup = ["General"];
@@ -29,7 +24,7 @@ clock.writeConfig("dateDisplayFormat", "BesideTime");
 clock.writeConfig("dateFormat", "isoDate");
 clock.writeConfig("use24hFormat", 2);
 clock.writeConfig("autoFontAndSize", false);
-clock.writeConfig("fontFamily", "JetBrains Mono");
+clock.writeConfig("fontFamily", "ShureTechMono Nerd Font");
 clock.writeConfig("fontWeight", 500);
 
 topBar.addWidget("org.kde.plasma.panelspacer");
@@ -42,6 +37,11 @@ dock.floating = true;
 dock.alignment = "center";
 dock.lengthMode = "fit";
 dock.hiding = "dodgewindows";
+
+var launcher = dock.addWidget("org.kde.plasma.kickoff");
+launcher.currentConfigGroup = ["General"];
+launcher.writeConfig("icon", "cyberrice-launcher");
+launcher.writeConfig("favoritesDisplay", 0);
 
 var taskList = dock.addWidget("org.kde.plasma.icontasks");
 taskList.currentConfigGroup = ["General"];
