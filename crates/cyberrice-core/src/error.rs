@@ -10,12 +10,6 @@ pub enum CoreError {
     MissingColor(String),
     #[error("invalid palette: {0}")]
     InvalidPalette(String),
-    #[error("contrast of '{foreground}' on '{background}' is {ratio:.2}, below WCAG AA 4.5")]
-    InsufficientContrast {
-        foreground: String,
-        background: String,
-        ratio: f64,
-    },
     #[error("cannot parse TOML: {0}")]
     TomlParse(#[from] toml::de::Error),
     #[error("cannot serialize TOML: {0}")]
