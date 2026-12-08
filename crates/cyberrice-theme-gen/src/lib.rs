@@ -44,6 +44,10 @@ const TEMPLATES: &[(&str, &str)] = &[
         "ghostty.config",
         include_str!("../templates/ghostty.config.j2"),
     ),
+    (
+        "panel-background.svg",
+        include_str!("../templates/panel-background.svg.j2"),
+    ),
     ("gtk.css", include_str!("../templates/gtk.css.j2")),
     (
         "userChrome.css",
@@ -300,6 +304,19 @@ impl ThemeGenerator {
         files.push(GeneratedFile::data(
             Path::new("konsole").join(KONSOLE_PROFILE),
             self.renderer.render("konsole.profile", &context)?,
+        ));
+        let panel_svg = self.renderer.render("panel-background.svg", &context)?;
+        let desktop_theme = Path::new("plasma").join("desktoptheme").join("cyberrice");
+        files.push(GeneratedFile::data(
+            desktop_theme.join("widgets").join("panel-background.svg"),
+            panel_svg.clone(),
+        ));
+        files.push(GeneratedFile::data(
+            desktop_theme
+                .join("translucent")
+                .join("widgets")
+                .join("panel-background.svg"),
+            panel_svg,
         ));
         files.push(GeneratedFile::config(
             Path::new("ghostty").join("config.ghostty"),

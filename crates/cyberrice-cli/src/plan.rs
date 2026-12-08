@@ -136,6 +136,16 @@ fn plasma_changes(paths: &UserPaths, theme_qml: &str, changes: &mut Vec<Change>)
     let look_and_feel_destination = paths.look_and_feel().join(LOOK_AND_FEEL_ID);
     copy_tree(&look_and_feel_source, &look_and_feel_destination, changes)?;
     copy_tree(
+        &paths.assets().join("plasma").join("desktoptheme"),
+        &paths.data.join("plasma").join("desktoptheme"),
+        changes,
+    )?;
+    copy_tree(
+        &paths.assets().join("wallpapers"),
+        &paths.wallpapers(),
+        changes,
+    )?;
+    copy_tree(
         &paths.assets().join("applications"),
         &paths.data.join("applications"),
         changes,
@@ -368,6 +378,12 @@ fn config_changes(
             &["org.kde.kdecoration2"],
             "ButtonsOnLeft",
             "",
+        ),
+        ConfigKey::new(
+            paths.config_file("plasmarc"),
+            &["Theme"],
+            "name",
+            "cyberrice",
         ),
         ConfigKey::new(
             paths.config_file("konsolerc"),

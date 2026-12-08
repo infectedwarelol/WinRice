@@ -125,12 +125,30 @@ impl Location {
     }
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct WallpaperOverride {
+    pub light: Option<String>,
+    pub dark: Option<String>,
+}
+
+impl WallpaperOverride {
+    pub fn for_mode(&self, mode: Mode) -> Option<&str> {
+        match mode {
+            Mode::Light => self.light.as_deref(),
+            Mode::Dark => self.dark.as_deref(),
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Palette {
     pub fonts: Fonts,
     #[serde(default)]
     pub location: Location,
+    #[serde(default)]
+    pub wallpaper: WallpaperOverride,
     pub dark: ModeColors,
     pub light: ModeColors,
 }
