@@ -1,0 +1,11 @@
+[Unit]
+Description=Run WinRice tick every five minutes
+PartOf=graphical-session.target
+
+[Timer]
+OnStartupSec=20s
+OnCalendar=*:0/5
+Persistent=false
+
+[Install]
+WantedBy=timers.target

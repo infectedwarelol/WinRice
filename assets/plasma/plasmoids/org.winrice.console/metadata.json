@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "envywarelol" }],
+        "Category": "System Information",
+        "Description": "Handheld console showing system stats, media, time, and a Chinese word",
+        "Icon": "input-gaming",
+        "Id": "org.winrice.console",
+        "License": "MIT",
+        "Name": "WinRice Zhangji 2000",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -1,12 +1,12 @@
-# CyberRice install notes
+# WinRice install notes
 
 ## Commands
 
-- `cargo build --release`, then `./target/release/cyberrice install` (copies itself to `~/.local/bin/cyberrice`).
-- `cyberrice mode light|dark|auto`: light is the default; auto switches at local sunrise and sunset.
+- `cargo build --release`, then `./target/release/winrice install` (copies itself to `~/.local/bin/winrice`).
+- `winrice mode light|dark|auto`: light is the default; auto switches at local sunrise and sunset.
 - Icons: Windows 7 Aero (`yay -S aerothemeplasma-icons-git`, or copy `Windows 7 Aero` from gitgud.io/aeroshell/atp/aerothemeplasma-icons into `~/.local/share/icons`).
 - Every write command accepts `--dry-run`; add `--verbose` for full diffs.
-- `cyberrice restore` rolls back the latest backup; `cyberrice uninstall` restores the originals recorded on first install and removes files CyberRice created.
+- `winrice restore` rolls back the latest backup; `winrice uninstall` restores the originals recorded on first install and removes files WinRice created.
 
 ## Location for sunrise and sunset
 
@@ -18,14 +18,14 @@ The porthole widget reads the Plasma `weather` data engine. Set the source strin
 
 ## SDDM
 
-Install stages the theme at `~/.local/share/cyberrice/sddm/cyberrice`. Enabling it needs root:
+Install stages the theme at `~/.local/share/winrice/sddm/winrice`. Enabling it needs root:
 
-    sudo cp -r ~/.local/share/cyberrice/sddm/cyberrice /usr/share/sddm/themes/
-    printf '[Theme]\nCurrent=cyberrice\n' | sudo tee /etc/sddm.conf.d/cyberrice.conf
+    sudo cp -r ~/.local/share/winrice/sddm/winrice /usr/share/sddm/themes/
+    printf '[Theme]\nCurrent=winrice\n' | sudo tee /etc/sddm.conf.d/winrice.conf
 
 ## Gotchas
 
 - `install` resets the Plasma panel and desktop layout; the old `plasma-org.kde.plasma.desktop-appletsrc` is backed up first.
 - The tick timer runs every 5 minutes; a light/dark switch creates a new backup snapshot each time.
-- The lock screen uses the stock Breeze greeter with the CyberRice light wallpaper.
-- Assets are read from the repository path compiled into the binary; set `CYBERRICE_ROOT` if the repository moves.
+- The lock screen uses the stock Breeze greeter with the WinRice light wallpaper.
+- Assets are read from the repository path compiled into the binary; set `WINRICE_ROOT` if the repository moves.

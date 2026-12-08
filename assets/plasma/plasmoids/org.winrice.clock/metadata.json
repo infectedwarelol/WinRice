@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "envywarelol" }],
+        "Category": "Date and Time",
+        "Description": "Seven-segment glass clock with Chinese weekday, date, and period of day",
+        "Icon": "preferences-system-time",
+        "Id": "org.winrice.clock",
+        "License": "MIT",
+        "Name": "WinRice Chrono 2000",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

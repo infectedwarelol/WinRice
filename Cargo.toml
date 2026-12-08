@@ -1,10 +1,10 @@
 [workspace]
 resolver = "3"
 members = [
-    "crates/cyberrice-core",
-    "crates/cyberrice-theme-gen",
-    "crates/cyberrice-wallpaper",
-    "crates/cyberrice-cli",
+    "crates/winrice-core",
+    "crates/winrice-theme-gen",
+    "crates/winrice-wallpaper",
+    "crates/winrice-cli",
 ]
 
 [workspace.package]
@@ -25,9 +25,9 @@ thiserror = "2"
 toml = "0.8"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
-cyberrice-core = { path = "crates/cyberrice-core" }
-cyberrice-theme-gen = { path = "crates/cyberrice-theme-gen" }
-cyberrice-wallpaper = { path = "crates/cyberrice-wallpaper" }
+winrice-core = { path = "crates/winrice-core" }
+winrice-theme-gen = { path = "crates/winrice-theme-gen" }
+winrice-wallpaper = { path = "crates/winrice-wallpaper" }
 
 [profile.release]
 lto = "thin"
