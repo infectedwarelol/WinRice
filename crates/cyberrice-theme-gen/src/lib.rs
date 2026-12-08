@@ -79,6 +79,7 @@ const TEMPLATES: &[(&str, &str)] = &[
 pub enum Destination {
     Config(PathBuf),
     Data(PathBuf),
+    Home(PathBuf),
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -342,18 +343,18 @@ impl ThemeGenerator {
             self.renderer.render("sddm-theme.conf", &context)?,
         ));
 
-        let cursor_dir = Path::new("icons").join(cursor::THEME_NAME);
-        files.push(GeneratedFile::data(
-            cursor_dir.join("index.theme"),
-            cursor::index_theme(),
-        ));
-        files.push(GeneratedFile::data(
-            Path::new("icons").join("default").join("index.theme"),
-            format!("[Icon Theme]\nInherits={}\n", cursor::THEME_NAME),
-        ));
+        let cursor_dir = Path::new(".icons").join(cursor::THEME_NAME);
+        files.push(GeneratedFile {
+            destination: Destination::Home(cursor_dir.join("index.theme")),
+            contents: Contents::Text(cursor::index_theme()),
+        });
+        files.push(GeneratedFile {
+            destination: Destination::Home(Path::new(".icons").join("default").join("index.theme")),
+            contents: Contents::Text(format!("[Icon Theme]\nInherits={}\n", cursor::THEME_NAME)),
+        });
         for (name, bytes) in cursor::generate_cursor_files(&inputs.palette.dark) {
             files.push(GeneratedFile {
-                destination: Destination::Data(cursor_dir.join("cursors").join(name)),
+                destination: Destination::Home(cursor_dir.join("cursors").join(name)),
                 contents: Contents::Binary(bytes),
             });
         }
@@ -418,7 +419,7 @@ mod tests {
             assert!(dark_scheme.contains("ColorScheme=CyberRiceDark"));
             let profile = text_of(&files, KONSOLE_PROFILE);
             assert!(profile.contains(&format!("ColorScheme=CyberRice{}", mode.title())));
-            assert!(text_of(&files, "config.jsonc").contains("\"symbol\": \"circle\""));
+            assert!(text_of(&files, "config.jsonc").contains("\"symbol\": \"block\""));
             let qml = generator.render_qml_theme(&inputs).unwrap();
             assert!(qml.contains(
                 "readonly property color accentCyan: isDarkMode ? \"#ff5fc8ff\" : \"#ff2aaee8\""

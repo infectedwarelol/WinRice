@@ -2,7 +2,7 @@
 
 Created by [@infectedwarelol](https://github.com/infectedwarelol).
 
-CyberRice is a Y2K cybercore and Frutiger Aero rice for KDE Plasma 6 on Arch Linux. It's all glossy aqua bubbles, glassy panels and Windows 95 icons. It has a light underwater mode and a dark neon mode, and it can switch between them at sunrise and sunset. One file, `palette.toml`, holds every color, and a small Rust tool turns it into themes for Plasma, Kvantum, GTK, Konsole, Ghostty, fastfetch, fish, Firefox, the cursor, the wallpapers and the login screen.
+CyberRice is a Y2K cybercore and Frutiger Aero rice for KDE Plasma 6 on Arch Linux. It's all glossy aqua bubbles, glassy panels and Windows 7 Aero icons. It has a light underwater mode and a dark neon mode, and it can switch between them at sunrise and sunset. One file, `palette.toml`, holds every color, and a small Rust tool turns it into themes for Plasma, Kvantum, GTK, Konsole, Ghostty, fastfetch, fish, Firefox, the cursor, the wallpapers and the login screen.
 
 ## Install
 
@@ -25,13 +25,13 @@ The installer:
 - copies itself to `~/.local/bin/cyberrice` and starts a systemd timer that keeps the mode and wallpaper up to date
 - stages the SDDM login theme (enabling it needs root, see below)
 
-The Windows 95 icons come from Chicago95. Install them from the AUR:
+The Windows 7 Aero icons come from AeroThemePlasma. Install them from the AUR:
 
 ```bash
-yay -S chicago95-theme
+yay -S aerothemeplasma-icons-git
 ```
 
-Or copy `Icons/Chicago95` from [grassmunk/Chicago95](https://github.com/grassmunk/Chicago95) into `~/.local/share/icons`.
+Or copy `Windows 7 Aero` from [aerothemeplasma-icons](https://gitgud.io/aeroshell/atp/aerothemeplasma-icons) into `~/.local/share/icons`.
 
 You need Arch or a derivative with Plasma 6 on Wayland. Log out and back in when it finishes.
 
@@ -55,7 +55,7 @@ Every command that writes takes `--dry-run`, and `--verbose` prints full diffs.
 - **Top bar.** Attached across the top: the glossy launcher orb, system pills for CPU, RAM, temperature and battery that turn amber and red under load, the tray with your background apps, and a round power button.
 - **Taskbar.** Attached across the bottom, with Ghostty pinned.
 - **Launcher.** A glass menu on Super with search, favorites and every app.
-- **Icons.** Chicago95, with Breeze filling in any icon it doesn't have.
+- **Icons.** Windows 7 Aero from AeroThemePlasma, with Breeze filling in any icon it doesn't have.
 - **Apps.** One look everywhere. Qt apps use Kvantum and GTK 3 and 4 apps use matching colors. Icons, the dark preference and the cursor follow the mode.
 - **Terminal.** Ghostty in the palette's colors, opening fish with fastfetch and the CyberRice logo, plus a pill prompt with the time in Chinese.
 - **Cursor.** `CyberRice-Cursor`, a glossy aqua arrow drawn by the Rust tool at 20, 24, 32 and 48 px.
@@ -101,13 +101,12 @@ Change a color, run `cyberrice apply`, and every app picks it up.
 cyberrice uninstall
 ```
 
-This puts back the files that were there before the first install and removes the ones CyberRice created. It doesn't remove packages, the Chicago95 icons or the SDDM theme.
+This puts back the files that were there before the first install and removes the ones CyberRice created. It doesn't remove packages, the Aero icons or the SDDM theme.
 
 ## If something looks off
 
 - **Widgets or the bar didn't change.** Restart Plasma: `systemctl --user restart plasma-plasmashell`.
 - **An app still has the old cursor or icons.** Close and reopen it, or log out and back in.
-- **Tray icons are blank.** The icon theme can't find a fallback. Run `cyberrice apply`, which sets Chicago95 to inherit Breeze.
 - **The login screen is still Breeze.** Enable it with root:
 
 ```bash
@@ -119,4 +118,4 @@ printf '[Theme]\nCurrent=cyberrice\n' | sudo tee /etc/sddm.conf.d/cyberrice.conf
 
 ## Credits
 
-Built on [KDE Plasma](https://kde.org/plasma-desktop), [Kvantum](https://github.com/tsujan/Kvantum), [Ghostty](https://ghostty.org), [fastfetch](https://github.com/fastfetch-cli/fastfetch), [fish](https://fishshell.com), [minijinja](https://github.com/mitsuhiko/minijinja), the [Chicago95 icons](https://github.com/grassmunk/Chicago95) by grassmunk and the [Breeze icons](https://invent.kde.org/frameworks/breeze-icons).
+Built on [KDE Plasma](https://kde.org/plasma-desktop), [Kvantum](https://github.com/tsujan/Kvantum), [Ghostty](https://ghostty.org), [fastfetch](https://github.com/fastfetch-cli/fastfetch), [fish](https://fishshell.com), [minijinja](https://github.com/mitsuhiko/minijinja), the [Windows 7 Aero icons](https://gitgud.io/aeroshell/atp/aerothemeplasma-icons) from AeroThemePlasma and the [Breeze icons](https://invent.kde.org/frameworks/breeze-icons).

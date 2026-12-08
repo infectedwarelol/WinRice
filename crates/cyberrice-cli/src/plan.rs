@@ -251,7 +251,7 @@ pub fn drop_effective_matches(pending: Vec<PendingChange>) -> Result<Vec<Pending
     Ok(kept)
 }
 
-const ICON_THEME: &str = "Chicago95";
+const ICON_THEME: &str = "Windows 7 Aero";
 
 fn font_spec(family: &str, size: u32, weight: u32) -> String {
     format!("{family},{size},-1,5,{weight},0,0,0,0,0,0,0,0,0,0,1")
@@ -345,16 +345,6 @@ fn config_changes(
             &["Settings"],
             "gtk-cursor-theme-size",
             cyberrice_theme_gen::CURSOR_SIZE.to_string(),
-        ),
-        ConfigKey::new(
-            paths
-                .data
-                .join("icons")
-                .join(ICON_THEME)
-                .join("index.theme"),
-            &["Icon Theme"],
-            "Inherits",
-            "breeze,hicolor",
         ),
         ConfigKey::new(
             kdeglobals.clone(),
@@ -520,7 +510,7 @@ pub fn post_actions(
             needs_refresh: scope == Scope::Install || !is_scheme_switch,
         });
     }
-    let cursor_dir = paths.data.join("icons").join(cursor::THEME_NAME);
+    let cursor_dir = paths.home.join(".icons").join(cursor::THEME_NAME);
     if scope == Scope::Install || has_tagged_edit(CURSOR_TAG) || has_target_under(&cursor_dir) {
         actions.push(PostAction::ApplyCursor);
     }
