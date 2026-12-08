@@ -40,6 +40,10 @@ const TEMPLATES: &[(&str, &str)] = &[
         "fish_prompt.fish",
         include_str!("../templates/fish_prompt.fish.j2"),
     ),
+    (
+        "ghostty.config",
+        include_str!("../templates/ghostty.config.j2"),
+    ),
     ("gtk.css", include_str!("../templates/gtk.css.j2")),
     (
         "userChrome.css",
@@ -130,6 +134,8 @@ struct TerminalSlot {
     normal: String,
     intense: String,
     faint: String,
+    hex: String,
+    intense_hex: String,
 }
 
 #[derive(Serialize)]
@@ -240,6 +246,8 @@ impl ThemeGenerator {
                 normal: color.kde_rgb(),
                 intense: color.mix(colors.on_accent, 0.25).kde_rgb(),
                 faint: color.mix(derived.term_background, 0.4).kde_rgb(),
+                hex: color.hex(),
+                intense_hex: color.mix(colors.on_accent, 0.25).hex(),
             })
             .collect();
         Ok(TemplateContext {
@@ -291,6 +299,10 @@ impl ThemeGenerator {
         files.push(GeneratedFile::data(
             Path::new("konsole").join(KONSOLE_PROFILE),
             self.renderer.render("konsole.profile", &context)?,
+        ));
+        files.push(GeneratedFile::config(
+            Path::new("ghostty").join("config.ghostty"),
+            self.renderer.render("ghostty.config", &context)?,
         ));
         files.push(GeneratedFile::config(
             Path::new("fastfetch").join("config.jsonc"),

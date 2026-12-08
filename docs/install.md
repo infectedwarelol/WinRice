@@ -27,6 +27,5 @@ Install stages the theme at `~/.local/share/cyberrice/sddm/cyberrice`. Enabling 
 
 - `install` resets the Plasma panel and desktop layout; the old `plasma-org.kde.plasma.desktop-appletsrc` is backed up first.
 - The tick timer runs every 5 minutes; a light/dark switch creates a new backup snapshot each time.
-- The pager switches desktops through `qdbus6 org.kde.KWin /KWin setCurrentDesktop`.
 - The lock screen uses the stock Breeze greeter with the CyberRice light wallpaper.
 - Assets are read from the repository path compiled into the binary; set `CYBERRICE_ROOT` if the repository moves.
