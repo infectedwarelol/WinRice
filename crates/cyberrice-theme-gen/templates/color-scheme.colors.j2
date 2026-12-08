@@ -18,7 +18,7 @@ Enable=false
 IntensityAmount=0
 IntensityEffect=0
 
-{% for section in ["View", "Window", "Button", "Header", "Tooltip"] -%}
+{% for section in ["View", "Window", "Button", "Tooltip"] -%}
 [Colors:{{ section }}]
 {% if section == "View" -%}
 BackgroundNormal={{ colors.surface.rgb }}
@@ -56,6 +56,26 @@ ForegroundNormal={{ colors.text_on_accent.rgb }}
 ForegroundPositive={{ colors.aero_green.rgb }}
 ForegroundVisited={{ colors.visited.rgb }}
 
+[Colors:Header]
+BackgroundNormal={{ colors.titlebar_active.rgb }}
+BackgroundAlternate={{ colors.titlebar_inactive.rgb }}
+DecorationFocus={{ colors.ice.rgb }}
+DecorationHover={{ colors.ice.rgb }}
+ForegroundActive={{ colors.ice.rgb }}
+ForegroundInactive={{ colors.titlebar_text.rgb }}
+ForegroundLink={{ colors.ice.rgb }}
+ForegroundNegative={{ colors.terminal_red.rgb }}
+ForegroundNeutral={{ colors.terminal_yellow.rgb }}
+ForegroundNormal={{ colors.titlebar_text.rgb }}
+ForegroundPositive={{ colors.terminal_green.rgb }}
+ForegroundVisited={{ colors.pink.rgb }}
+
+[Colors:Header][Inactive]
+BackgroundNormal={{ colors.titlebar_inactive.rgb }}
+BackgroundAlternate={{ colors.titlebar_inactive.rgb }}
+ForegroundNormal={{ colors.titlebar_text.rgb }}
+ForegroundInactive={{ colors.titlebar_text.rgb }}
+
 [Colors:Selection]
 BackgroundNormal={{ colors.accent.rgb }}
 BackgroundAlternate={{ colors.accent_deep.rgb }}
@@ -79,9 +99,9 @@ shadeSortColumn=true
 contrast=4
 
 [WM]
-activeBackground={{ colors.sky_top.rgb }}
-activeBlend={{ colors.accent_bright.rgb }}
-activeForeground={{ colors.text.rgb }}
-inactiveBackground={{ colors.background.rgb }}
-inactiveBlend={{ colors.surface_alt.rgb }}
-inactiveForeground={{ colors.text_muted.rgb }}
+activeBackground={{ colors.titlebar_active.rgb }}
+activeBlend={{ colors.ice.rgb }}
+activeForeground={{ colors.titlebar_text.rgb }}
+inactiveBackground={{ colors.titlebar_inactive.rgb }}
+inactiveBlend={{ colors.titlebar_inactive.rgb }}
+inactiveForeground={{ colors.titlebar_text.rgb }}

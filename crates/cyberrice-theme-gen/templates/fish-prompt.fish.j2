@@ -1,0 +1,20 @@
+function fish_prompt
+    set -l last_status $status
+    set_color {{ colors.terminal_muted.bare_hex }}
+    echo -n "── "
+    set_color {{ colors.terminal_cyan.bare_hex }}
+    echo -n (date +%H:%M)
+    set_color {{ colors.terminal_muted.bare_hex }}
+    echo -n " · "
+    set_color {{ colors.terminal_text.bare_hex }}
+    echo -n (prompt_pwd)
+    set_color {{ colors.terminal_muted.bare_hex }}
+    echo " ──"
+    if test $last_status -eq 0
+        set_color {{ colors.terminal_magenta.bare_hex }}
+    else
+        set_color {{ colors.terminal_red.bare_hex }}
+    end
+    echo -n "❯ "
+    set_color normal
+end

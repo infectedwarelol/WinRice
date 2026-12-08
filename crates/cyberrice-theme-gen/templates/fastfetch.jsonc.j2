@@ -1,0 +1,37 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "data",
+    "source": {{ extra.logo_json }},
+    "color": {
+      "1": "{{ colors.glass_edge.ansi }}",
+      "2": "{{ colors.browser_accent.ansi }}",
+      "3": "{{ colors.ice.ansi }}"
+    },
+    "padding": { "top": 1, "left": 2, "right": 4 }
+  },
+  "display": {
+    "separator": "  ",
+    "color": {
+      "keys": "{{ colors.terminal_cyan.ansi }}",
+      "title": "{{ colors.terminal_magenta.ansi }}",
+      "output": "{{ colors.terminal_text.ansi }}",
+      "separator": "{{ colors.terminal_muted.ansi }}"
+    },
+    "key": { "width": 10 },
+    "bar": { "char": { "elapsed": "█", "total": "░" }, "width": 12 },
+    "percent": { "type": 3 }
+  },
+  "modules": [
+    { "type": "custom", "format": "{{ meta.name | lower }} 2000 · aero edition", "outputColor": "{{ colors.terminal_magenta.ansi }}" },
+    { "type": "custom", "format": "──────────────────────────────", "outputColor": "{{ colors.terminal_muted.ansi }}" },
+    { "type": "os", "key": "os", "format": "{name}" },
+    { "type": "uptime", "key": "uptime" },
+    { "type": "memory", "key": "memory" },
+    { "type": "disk", "key": "disk", "folders": "/" },
+    { "type": "battery", "key": "battery" },
+    { "type": "wm", "key": "wm" },
+    "break",
+    { "type": "colors", "symbol": "circle", "paddingLeft": 0 }
+  ]
+}

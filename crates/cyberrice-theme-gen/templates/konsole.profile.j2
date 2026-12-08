@@ -1,13 +1,20 @@
 [Appearance]
 ColorScheme={{ meta.name }}
-Font={{ fonts.mono }},{{ fonts.size + 1 }},-1,5,400,0,0,0,0,0,0,0,0,0,0,1
-LineSpacing=2
+Font={{ fonts.mono }},{{ fonts.size + 2 }},-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+LineSpacing=3
+
+[Cursor Options]
+CursorShape=1
+CustomCursorColor={{ colors.terminal_cursor.rgb }}
+CustomCursorTextColor={{ colors.terminal_background.rgb }}
+UseCustomCursorColor=true
 
 [General]
+Command=/usr/bin/fish
 Name={{ meta.name }}
 Parent=FALLBACK/
-TerminalMargin=12
 TerminalCenter=true
+TerminalMargin=16
 
 [Scrolling]
 ScrollBarPosition=2

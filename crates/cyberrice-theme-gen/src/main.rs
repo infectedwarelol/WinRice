@@ -11,6 +11,7 @@ fn run(palette_path: PathBuf, output_dir: PathBuf) -> Result<usize, String> {
         let base = match file.base {
             BaseDir::Config => "config",
             BaseDir::Data => "data",
+            BaseDir::BrowserProfile => "browser-profile",
         };
         let target = output_dir.join(base).join(&file.relative);
         if let Some(parent) = target.parent() {

@@ -15,6 +15,18 @@ const KONSOLE_SCHEME_TEMPLATE: &str = include_str!("../templates/konsole.colorsc
 const KONSOLE_PROFILE_TEMPLATE: &str = include_str!("../templates/konsole.profile.j2");
 const GTK_COLORS_TEMPLATE: &str = include_str!("../templates/gtk.css.j2");
 const SDDM_CONFIG_TEMPLATE: &str = include_str!("../templates/sddm-theme.conf.j2");
+const FISH_PROMPT_TEMPLATE: &str = include_str!("../templates/fish-prompt.fish.j2");
+const FASTFETCH_CONFIG_TEMPLATE: &str = include_str!("../templates/fastfetch.jsonc.j2");
+const FASTFETCH_LOGO_TEMPLATE: &str = include_str!("../templates/fastfetch-logo.txt.j2");
+const CURSOR_ENVIRONMENT_TEMPLATE: &str = include_str!("../templates/environment-cursor.conf.j2");
+const BROWSER_PREFERENCES_TEMPLATE: &str = include_str!("../templates/zen-user.js.j2");
+const BROWSER_CHROME_TEMPLATE: &str = include_str!("../templates/zen-userChrome.css.j2");
+const BROWSER_CONTENT_TEMPLATE: &str = include_str!("../templates/zen-userContent.css.j2");
+const DESKTOP_THEME_METADATA_TEMPLATE: &str =
+    include_str!("../templates/desktoptheme-metadata.json.j2");
+const DESKTOP_THEME_COLORS_TEMPLATE: &str = include_str!("../templates/desktoptheme-colors.j2");
+const DESKTOP_THEME_PANEL_TEMPLATE: &str =
+    include_str!("../templates/desktoptheme-panel-background.svg.j2");
 const WALLPAPER_TEMPLATES: [(&str, &str); 3] = [
     (
         "aero-sky",
@@ -42,6 +54,7 @@ pub enum ThemeGenError {
 pub enum BaseDir {
     Config,
     Data,
+    BrowserProfile,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -153,6 +166,61 @@ pub fn generate_all(palette: &Palette) -> Result<Vec<GeneratedFile>, ThemeGenErr
             format!("{}\n", serde_json::to_string_pretty(palette)?),
         ),
     ];
+    let fastfetch_logo = renderer.render("fastfetch-logo", FASTFETCH_LOGO_TEMPLATE)?;
+    let fastfetch_extra = minijinja::context! {
+        logo_json => serde_json::to_string(fastfetch_logo.trim_end())?,
+    };
+    let desktop_theme_dir = format!("plasma/desktoptheme/{id}");
+    let rendered = [
+        (
+            BaseDir::Config,
+            "fish/functions/fish_prompt.fish".to_owned(),
+            renderer.render("fish-prompt", FISH_PROMPT_TEMPLATE)?,
+        ),
+        (
+            BaseDir::Config,
+            "fastfetch/config.jsonc".to_owned(),
+            renderer.render_with("fastfetch", FASTFETCH_CONFIG_TEMPLATE, fastfetch_extra)?,
+        ),
+        (
+            BaseDir::Config,
+            format!("environment.d/{id}-cursor.conf"),
+            renderer.render("cursor-environment", CURSOR_ENVIRONMENT_TEMPLATE)?,
+        ),
+        (
+            BaseDir::BrowserProfile,
+            "user.js".to_owned(),
+            renderer.render("browser-preferences", BROWSER_PREFERENCES_TEMPLATE)?,
+        ),
+        (
+            BaseDir::BrowserProfile,
+            "chrome/userChrome.css".to_owned(),
+            renderer.render("browser-chrome", BROWSER_CHROME_TEMPLATE)?,
+        ),
+        (
+            BaseDir::BrowserProfile,
+            "chrome/userContent.css".to_owned(),
+            renderer.render("browser-content", BROWSER_CONTENT_TEMPLATE)?,
+        ),
+        (
+            BaseDir::Data,
+            format!("{desktop_theme_dir}/metadata.json"),
+            renderer.render("desktop-theme-metadata", DESKTOP_THEME_METADATA_TEMPLATE)?,
+        ),
+        (
+            BaseDir::Data,
+            format!("{desktop_theme_dir}/colors"),
+            renderer.render("desktop-theme-colors", DESKTOP_THEME_COLORS_TEMPLATE)?,
+        ),
+        (
+            BaseDir::Data,
+            format!("{desktop_theme_dir}/widgets/panel-background.svg"),
+            renderer.render("desktop-theme-panel", DESKTOP_THEME_PANEL_TEMPLATE)?,
+        ),
+    ];
+    for (base, relative, contents) in rendered {
+        files.push(GeneratedFile::new(base, relative, contents));
+    }
     let gtk_colors = renderer.render("gtk-colors", GTK_COLORS_TEMPLATE)?;
     for gtk_dir in ["gtk-3.0", "gtk-4.0"] {
         files.push(GeneratedFile::new(
@@ -331,6 +399,15 @@ mod tests {
             "wallpapers/cyberrice-aero-sky.svg",
             "wallpapers/cyberrice-cyber-grid.svg",
             "wallpapers/cyberrice-scanline-glass.svg",
+            "fish/functions/fish_prompt.fish",
+            "fastfetch/config.jsonc",
+            "environment.d/cyberrice-cursor.conf",
+            "user.js",
+            "chrome/userChrome.css",
+            "chrome/userContent.css",
+            "plasma/desktoptheme/cyberrice/metadata.json",
+            "plasma/desktoptheme/cyberrice/colors",
+            "plasma/desktoptheme/cyberrice/widgets/panel-background.svg",
         ] {
             assert!(
                 !find(&files, relative).contents.is_empty(),
@@ -366,6 +443,41 @@ mod tests {
         let files = generate_all(&palette).unwrap();
         let gtk = &find(&files, "gtk-4.0/cyberrice.css").contents;
         assert!(gtk.contains("@define-color accent_color #0A5A8C;"));
+    }
+
+    #[test]
+    fn fastfetch_config_is_valid_json_after_comment_free_render() {
+        let files = generate_all(&shipped_palette()).unwrap();
+        let config = &find(&files, "fastfetch/config.jsonc").contents;
+        let parsed: serde_json::Value = serde_json::from_str(config).unwrap();
+        assert_eq!(parsed["logo"]["type"], "data");
+        assert!(parsed["logo"]["source"].as_str().unwrap().contains("$2"));
+    }
+
+    #[test]
+    fn panel_background_has_every_frame_element() {
+        let files = generate_all(&shipped_palette()).unwrap();
+        let svg = &find(
+            &files,
+            "plasma/desktoptheme/cyberrice/widgets/panel-background.svg",
+        )
+        .contents;
+        for element in [
+            "topleft",
+            "top",
+            "topright",
+            "left",
+            "center",
+            "right",
+            "bottomleft",
+            "bottom",
+            "bottomright",
+        ] {
+            assert!(
+                svg.contains(&format!("id=\"{element}\"")),
+                "missing {element}"
+            );
+        }
     }
 
     #[test]
