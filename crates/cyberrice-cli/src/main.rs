@@ -1,3 +1,4 @@
+mod browser;
 mod doctor;
 mod environment;
 mod packages;

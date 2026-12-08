@@ -5,6 +5,7 @@ use cyberrice_core::change::{read_config_value, read_optional};
 use cyberrice_core::{Change, ConfigKey, Palette, PendingChange, plan_changes};
 use cyberrice_theme_gen::{BaseDir, PRIMARY_WALLPAPER, generate_all, wallpaper_file_name};
 
+use crate::browser::find_browser_profiles;
 use crate::environment::{UserPaths, has_executable, run_checked};
 
 pub const LOOK_AND_FEEL_ID: &str = "org.cyberrice.desktop";
@@ -128,20 +129,167 @@ fn qt_font(family: &str, point_size: u8) -> String {
     format!("{family},{point_size},-1,5,400,0,0,0,0,0,0,0,0,0,0,1")
 }
 
+const CURSOR_THEME_INDEX: &str =
+    include_str!("../../../assets/cursor/CyberRice-Cursor/index.theme");
+
+const CURSOR_IMAGES: [(&[u8], &[&str]); 12] = [
+    (
+        include_bytes!("../../../assets/cursor/CyberRice-Cursor/cursors/default"),
+        &[
+            "default",
+            "left_ptr",
+            "arrow",
+            "top_left_arrow",
+            "help",
+            "question_arrow",
+            "whats_this",
+            "context-menu",
+            "copy",
+            "alias",
+            "dnd-move",
+            "dnd-copy",
+            "dnd-link",
+            "dnd-none",
+            "cell",
+            "vertical-text",
+            "zoom-in",
+            "zoom-out",
+            "center_ptr",
+            "right_ptr",
+        ],
+    ),
+    (
+        include_bytes!("../../../assets/cursor/CyberRice-Cursor/cursors/pointer"),
+        &[
+            "pointer",
+            "hand1",
+            "hand2",
+            "pointing_hand",
+            "openhand",
+            "closedhand",
+            "grab",
+            "grabbing",
+            "dnd-ask",
+        ],
+    ),
+    (
+        include_bytes!("../../../assets/cursor/CyberRice-Cursor/cursors/text"),
+        &["text", "xterm", "ibeam"],
+    ),
+    (
+        include_bytes!("../../../assets/cursor/CyberRice-Cursor/cursors/crosshair"),
+        &["crosshair", "cross", "tcross", "color-picker"],
+    ),
+    (
+        include_bytes!("../../../assets/cursor/CyberRice-Cursor/cursors/wait"),
+        &["wait", "watch"],
+    ),
+    (
+        include_bytes!("../../../assets/cursor/CyberRice-Cursor/cursors/progress"),
+        &["progress", "left_ptr_watch", "half-busy"],
+    ),
+    (
+        include_bytes!("../../../assets/cursor/CyberRice-Cursor/cursors/move"),
+        &["move", "fleur", "all-scroll", "size_all"],
+    ),
+    (
+        include_bytes!("../../../assets/cursor/CyberRice-Cursor/cursors/not-allowed"),
+        &[
+            "not-allowed",
+            "forbidden",
+            "crossed_circle",
+            "no-drop",
+            "circle",
+        ],
+    ),
+    (
+        include_bytes!("../../../assets/cursor/CyberRice-Cursor/cursors/ew-resize"),
+        &[
+            "ew-resize",
+            "col-resize",
+            "e-resize",
+            "w-resize",
+            "size_hor",
+            "h_double_arrow",
+            "sb_h_double_arrow",
+            "left_side",
+            "right_side",
+            "split_h",
+        ],
+    ),
+    (
+        include_bytes!("../../../assets/cursor/CyberRice-Cursor/cursors/ns-resize"),
+        &[
+            "ns-resize",
+            "row-resize",
+            "n-resize",
+            "s-resize",
+            "size_ver",
+            "v_double_arrow",
+            "sb_v_double_arrow",
+            "top_side",
+            "bottom_side",
+            "split_v",
+        ],
+    ),
+    (
+        include_bytes!("../../../assets/cursor/CyberRice-Cursor/cursors/nwse-resize"),
+        &[
+            "nwse-resize",
+            "nw-resize",
+            "se-resize",
+            "size_fdiag",
+            "top_left_corner",
+            "bottom_right_corner",
+        ],
+    ),
+    (
+        include_bytes!("../../../assets/cursor/CyberRice-Cursor/cursors/nesw-resize"),
+        &[
+            "nesw-resize",
+            "ne-resize",
+            "sw-resize",
+            "size_bdiag",
+            "top_right_corner",
+            "bottom_left_corner",
+        ],
+    ),
+];
+
+fn cursor_changes(palette: &Palette, paths: &UserPaths) -> Vec<Change> {
+    let theme_dir = paths.data.join("icons").join(&palette.theme.cursor_theme);
+    let mut changes = vec![Change::WriteFile {
+        target: theme_dir.join("index.theme"),
+        contents: CURSOR_THEME_INDEX.to_owned(),
+    }];
+    for (image, names) in CURSOR_IMAGES {
+        for name in names {
+            changes.push(Change::WriteBinary {
+                target: theme_dir.join("cursors").join(name),
+                contents: image.to_vec(),
+            });
+        }
+    }
+    changes
+}
+
 fn file_changes(palette: &Palette, paths: &UserPaths) -> Result<Vec<Change>> {
-    let mut changes: Vec<Change> = generate_all(palette)?
-        .into_iter()
-        .map(|file| {
-            let base = match file.base {
-                BaseDir::Config => &paths.config,
-                BaseDir::Data => &paths.data,
-            };
-            Change::WriteFile {
+    let browser_profiles = find_browser_profiles(&paths.state.home);
+    let mut changes = Vec::new();
+    for file in generate_all(palette)? {
+        let bases: Vec<&Path> = match file.base {
+            BaseDir::Config => vec![paths.config.as_path()],
+            BaseDir::Data => vec![paths.data.as_path()],
+            BaseDir::BrowserProfile => browser_profiles.iter().map(PathBuf::as_path).collect(),
+        };
+        for base in bases {
+            changes.push(Change::WriteFile {
                 target: base.join(&file.relative),
-                contents: file.contents,
-            }
-        })
-        .collect();
+                contents: file.contents.clone(),
+            });
+        }
+    }
+    changes.extend(cursor_changes(palette, paths));
     for (relative, contents) in STATIC_ASSETS {
         let relative = relative.replace("{id}", &palette.meta.id);
         changes.push(Change::WriteFile {
@@ -162,6 +310,16 @@ fn config_key_changes(palette: &Palette, paths: &UserPaths, files: &ConfigFiles)
     let wallpaper_url = format!("file://{}", primary_wallpaper(palette, paths).display());
     let lock_wallpaper_groups = ["Greeter", "Wallpaper", "org.kde.image", "General"];
     let name = &palette.meta.name;
+    let window_border = palette
+        .colors
+        .get("window_border")
+        .map(|color| color.to_rgb_triplet())
+        .unwrap_or_default();
+    let window_border_inactive = palette
+        .colors
+        .get("titlebar_inactive")
+        .map(|color| color.to_rgb_triplet())
+        .unwrap_or_default();
     [
         ConfigKey::new(files.kdeglobals.clone(), &["KDE"], "widgetStyle", "kvantum"),
         ConfigKey::new(
@@ -223,6 +381,54 @@ fn config_key_changes(palette: &Palette, paths: &UserPaths, files: &ConfigFiles)
         ),
         ConfigKey::new(files.kwinrc.clone(), &["Effect-blur"], "BlurStrength", "8"),
         ConfigKey::new(files.kwinrc.clone(), &["Effect-blur"], "NoiseStrength", "2"),
+        ConfigKey::new(
+            files.kwinrc.clone(),
+            &["Plugins"],
+            "kwin4_effect_shapecornersEnabled",
+            "true",
+        ),
+        ConfigKey::new(
+            files.kwinrc.clone(),
+            &["Round-Corners"],
+            "Size",
+            palette.shape.window_radius.to_string(),
+        ),
+        ConfigKey::new(
+            files.kwinrc.clone(),
+            &["Round-Corners"],
+            "OutlineThickness",
+            "1",
+        ),
+        ConfigKey::new(
+            files.kwinrc.clone(),
+            &["Round-Corners"],
+            "ActiveOutlineColor",
+            window_border.clone(),
+        ),
+        ConfigKey::new(
+            files.kwinrc.clone(),
+            &["Round-Corners"],
+            "InactiveOutlineColor",
+            window_border_inactive,
+        ),
+        ConfigKey::new(
+            files.kwinrc.clone(),
+            &["Round-Corners"],
+            "ActiveOutlineAlpha",
+            "255",
+        ),
+        ConfigKey::new(
+            files.kwinrc.clone(),
+            &["Round-Corners"],
+            "InactiveOutlineAlpha",
+            "140",
+        ),
+        ConfigKey::new(
+            files.plasmarc.clone(),
+            &["Theme"],
+            "name",
+            palette.meta.id.clone(),
+        ),
         ConfigKey::new(files.kvantum.clone(), &["General"], "theme", name.clone()),
         ConfigKey::new(
             files.konsolerc.clone(),
@@ -331,7 +537,7 @@ pub fn build_plan(palette: &Palette, paths: &UserPaths, options: PlanOptions) ->
             pending_change
                 .change
                 .target()
-                .starts_with(paths.data.join("plasma").join("look-and-feel"))
+                .starts_with(paths.data.join("plasma"))
         });
     if is_shell_affected {
         post_actions.push(PostAction::RestartPlasmaShell);

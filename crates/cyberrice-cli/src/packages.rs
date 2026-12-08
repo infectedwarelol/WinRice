@@ -2,7 +2,7 @@ use anyhow::{Result, bail};
 
 use crate::environment::{capture_stdout, has_executable, run_checked};
 
-pub const PACMAN_PACKAGES: [&str; 11] = [
+pub const PACMAN_PACKAGES: [&str; 15] = [
     "plasma-desktop",
     "plasma-workspace",
     "kconfig",
@@ -14,9 +14,13 @@ pub const PACMAN_PACKAGES: [&str; 11] = [
     "papirus-icon-theme",
     "inter-font",
     "ttf-jetbrains-mono",
+    "ttf-mplus-nerd",
+    "ttf-sharetech-mono-nerd",
+    "fastfetch",
+    "fish",
 ];
 
-pub const AUR_PACKAGES: [&str; 1] = ["bibata-cursor-theme-bin"];
+pub const AUR_PACKAGES: [&str; 1] = ["kwin-effect-rounded-corners-git"];
 
 #[derive(Debug, Default, Clone, PartialEq, Eq)]
 pub struct MissingPackages {
