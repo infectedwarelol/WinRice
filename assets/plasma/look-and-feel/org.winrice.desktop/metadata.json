@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [{ "Name": "envywarelol" }],
+        "Description": "Y2K cybercore and Frutiger Aero glass desktop",
+        "Id": "org.winrice.desktop",
+        "License": "MIT",
+        "Name": "WinRice",
+        "Version": "1.0"
+    },
+    "X-Plasma-APIVersion": "2"
+}

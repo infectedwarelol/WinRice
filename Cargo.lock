@@ -120,50 +120,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8f7f11958434c85b6efac08f8299dc08bd263184ce080232e2168940cda4368e"
 
 [[package]]
-name = "cyberrice-cli"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "clap",
- "cyberrice-core",
- "cyberrice-theme-gen",
- "cyberrice-wallpaper",
- "dirs",
- "serde",
- "serde_json",
- "tracing",
- "tracing-subscriber",
-]
-
-[[package]]
-name = "cyberrice-core"
-version = "0.1.0"
-dependencies = [
- "minijinja",
- "serde",
- "similar",
- "thiserror",
- "toml",
- "tracing",
-]
-
-[[package]]
-name = "cyberrice-theme-gen"
-version = "0.1.0"
-dependencies = [
- "cyberrice-core",
- "serde",
- "tracing",
-]
-
-[[package]]
-name = "cyberrice-wallpaper"
-version = "0.1.0"
-dependencies = [
- "cyberrice-core",
-]
-
-[[package]]
 name = "dirs"
 version = "6.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -647,6 +603,50 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "df79d97927682d2fd8adb29682d1140b343be4ac0f08fd68b7765d9c059d3945"
 dependencies = [
  "memchr",
+]
+
+[[package]]
+name = "winrice-cli"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "clap",
+ "dirs",
+ "serde",
+ "serde_json",
+ "tracing",
+ "tracing-subscriber",
+ "winrice-core",
+ "winrice-theme-gen",
+ "winrice-wallpaper",
+]
+
+[[package]]
+name = "winrice-core"
+version = "0.1.0"
+dependencies = [
+ "minijinja",
+ "serde",
+ "similar",
+ "thiserror",
+ "toml",
+ "tracing",
+]
+
+[[package]]
+name = "winrice-theme-gen"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "tracing",
+ "winrice-core",
+]
+
+[[package]]
+name = "winrice-wallpaper"
+version = "0.1.0"
+dependencies = [
+ "winrice-core",
 ]
 
 [[package]]

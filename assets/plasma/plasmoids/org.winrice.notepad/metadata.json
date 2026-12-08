@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "envywarelol" }],
+        "Category": "Utilities",
+        "Description": "Handheld PDA notepad on lined paper",
+        "Icon": "knotes",
+        "Id": "org.winrice.notepad",
+        "License": "MIT",
+        "Name": "WinRice PDA Notepad",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

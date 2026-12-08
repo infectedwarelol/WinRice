@@ -1,0 +1,12 @@
+[SddmGreeterTheme]
+Name=WinRice
+Description=WinRice aqua glass login screen
+Author=envywarelol
+License=MIT
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=winrice
+Theme-API=2.0
+QtVersion=6

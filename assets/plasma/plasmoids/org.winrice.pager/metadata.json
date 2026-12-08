@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "envywarelol" }],
+        "Category": "Windows and Tasks",
+        "Description": "Pill-shaped virtual desktop indicators",
+        "Icon": "user-desktop",
+        "Id": "org.winrice.pager",
+        "License": "MIT",
+        "Name": "WinRice Workspace Pills",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

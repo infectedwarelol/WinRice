@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "envywarelol" }],
+        "Category": "System Information",
+        "Description": "Glossy pills with CPU, memory, temperature and battery",
+        "Icon": "utilities-system-monitor",
+        "Id": "org.winrice.stats",
+        "License": "MIT",
+        "Name": "WinRice System Stats",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

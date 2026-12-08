@@ -1,0 +1,101 @@
+:root {
+{%- for name, color in dark|items %}
+  --winrice-{{ name | replace("_", "-") }}: {{ color.css }};
+{%- endfor %}
+{%- for name, color in dark_derived|items %}
+  --winrice-{{ name | replace("_", "-") }}: {{ color.css }};
+{%- endfor %}
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+{%- for name, color in light|items %}
+    --winrice-{{ name | replace("_", "-") }}: {{ color.css }};
+{%- endfor %}
+{%- for name, color in light_derived|items %}
+    --winrice-{{ name | replace("_", "-") }}: {{ color.css }};
+{%- endfor %}
+  }
+}
+
+:root {
+  --toolbar-bgcolor: var(--winrice-window) !important;
+  --toolbar-color: var(--winrice-text) !important;
+  --lwt-accent-color: var(--winrice-background) !important;
+  --lwt-text-color: var(--winrice-text) !important;
+  --toolbar-field-background-color: var(--winrice-view) !important;
+  --toolbar-field-focus-background-color: var(--winrice-view) !important;
+  --toolbar-field-color: var(--winrice-text) !important;
+  --toolbar-field-focus-border-color: var(--winrice-accent-cyan) !important;
+  --tab-selected-bgcolor: var(--winrice-accent-blue) !important;
+  --tab-selected-textcolor: var(--winrice-on-accent) !important;
+  --arrowpanel-background: var(--winrice-view) !important;
+  --arrowpanel-color: var(--winrice-text) !important;
+  --zen-colors-primary: var(--winrice-accent-blue) !important;
+  --zen-colors-secondary: var(--winrice-accent-cyan) !important;
+  --zen-colors-tertiary: var(--winrice-window) !important;
+  --zen-colors-border: var(--winrice-border) !important;
+  --zen-main-browser-background: var(--winrice-background) !important;
+  --zen-primary-color: var(--winrice-accent-cyan) !important;
+}
+
+#navigator-toolbox,
+#zen-main-app-wrapper {
+  background:
+    linear-gradient(to bottom, var(--winrice-glass-highlight), transparent 40%),
+    var(--winrice-background) !important;
+}
+
+#TabsToolbar {
+  background: linear-gradient(to bottom, var(--winrice-header), var(--winrice-window)) !important;
+  border-bottom: 1px solid var(--winrice-glass-highlight) !important;
+}
+
+.tab-background {
+  border-radius: 12px !important;
+  border: 1px solid transparent !important;
+}
+
+.tabbrowser-tab[selected] .tab-background {
+  background:
+    linear-gradient(to bottom, var(--winrice-glass-highlight), transparent 55%),
+    linear-gradient(to bottom, var(--winrice-accent-cyan), var(--winrice-accent-blue)) !important;
+  border-color: var(--winrice-glass-highlight) !important;
+  box-shadow: 0 2px 8px var(--winrice-shadow) !important;
+}
+
+.tabbrowser-tab[selected] .tab-label {
+  color: var(--winrice-on-accent) !important;
+}
+
+#urlbar-background {
+  border-radius: 999px !important;
+  border: 1px solid var(--winrice-border) !important;
+  background:
+    linear-gradient(to bottom, var(--winrice-glass-highlight), transparent 60%),
+    var(--winrice-view) !important;
+}
+
+#urlbar[focused] #urlbar-background {
+  border-color: var(--winrice-accent-cyan) !important;
+  box-shadow: 0 0 0 2px var(--winrice-glass-highlight) !important;
+}
+
+#nav-bar {
+  background: var(--winrice-window) !important;
+  box-shadow: none !important;
+}
+
+#PersonalToolbar {
+  background: linear-gradient(to bottom, var(--winrice-window), var(--winrice-header)) !important;
+  border-bottom: 1px solid var(--winrice-glass-highlight) !important;
+}
+
+toolbarbutton.bookmark-item {
+  border-radius: 999px !important;
+}
+
+menupopup,
+panel {
+  --panel-border-radius: 14px !important;
+}

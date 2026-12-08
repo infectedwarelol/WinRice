@@ -1,0 +1,22 @@
+[kdeglobals][KDE]
+widgetStyle=kvantum
+
+[kdeglobals][General]
+ColorScheme=WinRiceLight
+
+[kdeglobals][Icons]
+Theme=Windows 7 Aero
+
+[plasmarc][Theme]
+name=winrice
+
+[kcminputrc][Mouse]
+cursorTheme=WinRice-Cursor
+
+[kwinrc][org.kde.kdecoration2]
+library=org.kde.breeze
+theme=Breeze
+
+[ksplashrc][KSplash]
+Engine=KSplashQML
+Theme=org.winrice.desktop
