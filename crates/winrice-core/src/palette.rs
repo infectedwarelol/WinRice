@@ -76,10 +76,12 @@ pub struct ModeColors {
     pub paper_ink: Color,
     pub lcd: Color,
     pub screen: Color,
+    pub console: Color,
+    pub console_text: Color,
 }
 
 impl ModeColors {
-    pub fn named(&self) -> [(&'static str, Color); 19] {
+    pub fn named(&self) -> [(&'static str, Color); 21] {
         [
             ("background", self.background),
             ("glass_surface", self.glass_surface),
@@ -100,6 +102,8 @@ impl ModeColors {
             ("paper_ink", self.paper_ink),
             ("lcd", self.lcd),
             ("screen", self.screen),
+            ("console", self.console),
+            ("console_text", self.console_text),
         ]
     }
 }
