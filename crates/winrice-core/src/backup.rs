@@ -12,6 +12,7 @@ const LEDGER_FILE: &str = "ledger.toml";
 const BACKUP_FILES_DIR: &str = "files";
 const RESTORED_SUFFIX: &str = ".restored";
 const STAGING_SUFFIX: &str = "winrice-new";
+const RECENT_BACKUPS_KEPT: usize = 10;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct StateLayout {
@@ -250,6 +251,7 @@ pub fn apply_changes(
         });
     }
     ledger.save(&ledger_path)?;
+    prune_backups(layout, &ledger, RECENT_BACKUPS_KEPT)?;
 
     for pending_change in pending {
         match &pending_change.change {
@@ -637,4 +639,31 @@ mod tests {
         assert!(report.backup_dir.is_none());
         assert!(!home.layout().backup_root().exists());
     }
+}
+
+fn prune_backups(layout: &StateLayout, ledger: &Ledger, recent_kept: usize) -> Result<(), CoreError> {
+    let backup_root = layout.backup_root();
+    let entries = match std::fs::read_dir(&backup_root) {
+        Ok(entries) => entries,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(()),
+        Err(error) => return Err(io_error(&backup_root)(error)),
+    };
+    let mut backup_dirs: Vec<PathBuf> = entries
+        .filter_map(Result::ok)
+        .map(|entry| entry.path())
+        .filter(|path| path.is_dir())
+        .collect();
+    backup_dirs.sort();
+    let protected: BTreeSet<&Path> = ledger
+        .entries
+        .iter()
+        .map(|entry| entry.backup_dir.as_path())
+        .collect();
+    let removable_count = backup_dirs.len().saturating_sub(recent_kept);
+    for backup_dir in &backup_dirs[..removable_count] {
+        if !protected.contains(backup_dir.as_path()) {
+            std::fs::remove_dir_all(backup_dir).map_err(io_error(backup_dir))?;
+        }
+    }
+    Ok(())
 }

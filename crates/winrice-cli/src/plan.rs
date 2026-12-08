@@ -420,6 +420,12 @@ fn config_changes(
             "false",
         ),
         ConfigKey::new(
+            paths.config_file("baloofilerc"),
+            &["General"],
+            "only basic indexing",
+            "true",
+        ),
+        ConfigKey::new(
             paths.config_file("plasmarc"),
             &["Theme"],
             "name",
