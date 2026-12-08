@@ -37,6 +37,10 @@ pub enum Change {
         target: PathBuf,
         contents: String,
     },
+    WriteBinary {
+        target: PathBuf,
+        contents: Vec<u8>,
+    },
     SetConfigKey(ConfigKey),
     ExternalEdit {
         target: PathBuf,
@@ -48,6 +52,7 @@ impl Change {
     pub fn target(&self) -> &Path {
         match self {
             Change::WriteFile { target, .. } => target,
+            Change::WriteBinary { target, .. } => target,
             Change::SetConfigKey(config_key) => &config_key.file,
             Change::ExternalEdit { target, .. } => target,
         }
@@ -62,6 +67,14 @@ pub struct PendingChange {
 
 pub fn read_optional(path: &Path) -> Result<Option<String>, CoreError> {
     match std::fs::read_to_string(path) {
+        Ok(contents) => Ok(Some(contents)),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(error) => Err(io_error(path)(error)),
+    }
+}
+
+pub fn read_optional_bytes(path: &Path) -> Result<Option<Vec<u8>>, CoreError> {
+    match std::fs::read(path) {
         Ok(contents) => Ok(Some(contents)),
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(None),
         Err(error) => Err(io_error(path)(error)),
@@ -119,8 +132,27 @@ pub fn render_key_diff(config_key: &ConfigKey, current: Option<&str>) -> String 
 pub fn plan_changes(changes: Vec<Change>) -> Result<Vec<PendingChange>, CoreError> {
     let mut pending = Vec::new();
     for change in changes {
+        if let Change::WriteBinary { target, contents } = &change {
+            let current = read_optional_bytes(target)?;
+            if current.as_deref() == Some(contents.as_slice()) {
+                continue;
+            }
+            let diff = format!(
+                "--- {}\n+++ {}\nbinary file, {} bytes\n",
+                if current.is_some() {
+                    target.display().to_string()
+                } else {
+                    "/dev/null".to_owned()
+                },
+                target.display(),
+                contents.len()
+            );
+            pending.push(PendingChange { change, diff });
+            continue;
+        }
         let current = read_optional(change.target())?;
         let diff = match &change {
+            Change::WriteBinary { .. } => continue,
             Change::WriteFile { target, contents } => {
                 if current.as_deref() == Some(contents.as_str()) {
                     continue;
@@ -193,6 +225,24 @@ mod tests {
         let diff = render_file_diff(Path::new("/home/user/new.conf"), None, "fresh\n");
         assert!(diff.contains("--- /dev/null"));
         assert!(diff.contains("+fresh"));
+    }
+
+    #[test]
+    fn unchanged_binary_file_is_skipped() {
+        let target = std::env::temp_dir().join(format!("cyberrice-binary-{}", std::process::id()));
+        std::fs::write(&target, [0u8, 159, 146, 150]).unwrap();
+        let unchanged = Change::WriteBinary {
+            target: target.clone(),
+            contents: vec![0, 159, 146, 150],
+        };
+        let changed = Change::WriteBinary {
+            target: target.clone(),
+            contents: vec![1, 2],
+        };
+        let pending = plan_changes(vec![unchanged, changed]).unwrap();
+        std::fs::remove_file(&target).unwrap();
+        assert_eq!(pending.len(), 1);
+        assert!(pending[0].diff.contains("binary file, 2 bytes"));
     }
 
     #[test]

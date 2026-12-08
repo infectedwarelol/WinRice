@@ -10,6 +10,8 @@ use crate::palette::{Color, Palette};
 struct ColorView {
     hex: String,
     rgb_hex: String,
+    bare_hex: String,
+    ansi: String,
     argb_hex: String,
     rgb: String,
     rgba: String,
@@ -24,6 +26,8 @@ impl From<Color> for ColorView {
         ColorView {
             hex: color.to_hex(),
             rgb_hex: color.to_rgb_hex(),
+            bare_hex: color.to_rgb_hex().trim_start_matches('#').to_owned(),
+            ansi: format!("38;2;{};{};{}", color.red, color.green, color.blue),
             argb_hex: color.to_argb_hex(),
             rgb: color.to_rgb_triplet(),
             rgba: color.to_css_rgba(),

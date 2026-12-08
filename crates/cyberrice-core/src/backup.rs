@@ -139,12 +139,12 @@ pub fn current_timestamp() -> String {
     format_utc_timestamp(seconds)
 }
 
-pub fn write_atomically(target: &Path, contents: &str) -> Result<(), CoreError> {
+pub fn write_atomically(target: &Path, contents: impl AsRef<[u8]>) -> Result<(), CoreError> {
     if let Some(parent) = target.parent() {
         std::fs::create_dir_all(parent).map_err(io_error(parent))?;
     }
     let staging = target.with_extension(STAGING_SUFFIX);
-    std::fs::write(&staging, contents).map_err(io_error(&staging))?;
+    std::fs::write(&staging, contents.as_ref()).map_err(io_error(&staging))?;
     std::fs::rename(&staging, target).map_err(io_error(target))
 }
 
@@ -254,6 +254,7 @@ pub fn apply_changes(
     for pending_change in pending {
         match &pending_change.change {
             Change::WriteFile { target, contents } => write_atomically(target, contents)?,
+            Change::WriteBinary { target, contents } => write_atomically(target, contents)?,
             Change::SetConfigKey(config_key) => {
                 if let Some(parent) = config_key.file.parent() {
                     std::fs::create_dir_all(parent).map_err(io_error(parent))?;
