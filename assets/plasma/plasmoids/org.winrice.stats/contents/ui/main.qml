@@ -16,7 +16,8 @@ PlasmoidItem {
     property int temperature: -1
     property int battery: -1
 
-    preferredRepresentation: fullRepresentation
+    preferredRepresentation: compactRepresentation
+    activationTogglesExpanded: false
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
 
     WinTheme { id: theme }
@@ -76,9 +77,25 @@ PlasmoidItem {
         onNewData: (source, data) => root.parseProbe(data["stdout"] || "")
     }
 
-    fullRepresentation: Item {
+    P5Support.DataSource {
+        id: launcher
+        engine: "executable"
+        onNewData: source => disconnectSource(source)
+    }
+
+    function openSystemMonitor() {
+        launcher.connectSource("plasma-systemmonitor");
+    }
+
+    compactRepresentation: Item {
         Layout.minimumWidth: pills.implicitWidth + 8
         Layout.preferredWidth: pills.implicitWidth + 8
+
+        MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.PointingHandCursor
+            onClicked: root.openSystemMonitor()
+        }
 
         Row {
             id: pills
