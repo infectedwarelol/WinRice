@@ -1,7 +1,7 @@
 {
     "KPackageStructure": "Plasma/Applet",
     "KPlugin": {
-        "Authors": [{ "Name": "envywarelol" }],
+        "Authors": [{ "Name": "infectedwarelol" }],
         "Category": "Environment and Weather",
         "Description": "Porthole weather widget using the Plasma weather data source",
         "Icon": "weather-clear",

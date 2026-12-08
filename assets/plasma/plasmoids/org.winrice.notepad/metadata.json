@@ -1,7 +1,7 @@
 {
     "KPackageStructure": "Plasma/Applet",
     "KPlugin": {
-        "Authors": [{ "Name": "envywarelol" }],
+        "Authors": [{ "Name": "infectedwarelol" }],
         "Category": "Utilities",
         "Description": "Handheld PDA notepad on lined paper",
         "Icon": "knotes",

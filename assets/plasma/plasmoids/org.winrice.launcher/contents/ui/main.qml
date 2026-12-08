@@ -271,8 +271,19 @@ PlasmoidItem {
                         GradientStop { position: 1.0; color: theme.accentBlue }
                     }
 
+                    Image {
+                        id: userPicture
+                        anchors.fill: parent
+                        anchors.margins: 2
+                        cache: false
+                        asynchronous: true
+                        fillMode: Image.PreserveAspectCrop
+                        source: Plasmoid.expanded && currentUser.faceIconUrl.toString().length > 0 ? currentUser.faceIconUrl + "?" + Date.now() : currentUser.faceIconUrl
+                    }
+
                     Text {
                         anchors.centerIn: parent
+                        visible: userPicture.status !== Image.Ready
                         text: currentUser.loginName.charAt(0).toUpperCase()
                         color: theme.onAccent
                         font.family: theme.fontUi

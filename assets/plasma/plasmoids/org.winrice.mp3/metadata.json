@@ -1,7 +1,7 @@
 {
     "KPackageStructure": "Plasma/Applet",
     "KPlugin": {
-        "Authors": [{ "Name": "envywarelol" }],
+        "Authors": [{ "Name": "infectedwarelol" }],
         "Category": "Multimedia",
         "Description": "MPRIS media player shaped like an MP3 player",
         "Icon": "media-playback-start",
