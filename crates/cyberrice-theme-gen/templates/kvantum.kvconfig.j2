@@ -1,0 +1,125 @@
+[%General]
+author={{ meta.name }}
+comment={{ meta.name }} Frutiger Aero glass
+x11drag=menubar_and_primary_toolbar
+alt_mnemonic=true
+left_tabs=false
+attach_active_tab=false
+mirror_doc_tabs=true
+group_toolbar_buttons=false
+spread_progressbar=true
+composite=true
+translucent_windows=true
+blurring=true
+popup_blurring=true
+reduce_window_opacity=8
+reduce_menu_opacity=6
+menu_shadow_depth=7
+tooltip_shadow_depth=6
+scroll_width=10
+scroll_min_extent=48
+slider_width=6
+slider_handle_width=18
+slider_handle_length=18
+check_size=16
+layout_spacing=6
+layout_margin=10
+small_icon_size=16
+large_icon_size=32
+button_icon_size=16
+toolbar_icon_size=22
+animate_states=true
+no_inactiveness=false
+fill_rubberband=true
+respect_DE=true
+
+[GeneralColors]
+window.color={{ colors.background.hex }}
+base.color={{ colors.surface.hex }}
+alt.base.color={{ colors.surface_alt.hex }}
+button.color={{ colors.surface_alt.hex }}
+light.color={{ colors.glass_edge.rgb_hex }}
+mid.light.color={{ colors.sky_bottom.hex }}
+dark.color={{ colors.accent_deep.hex }}
+mid.color={{ colors.sky_top.hex }}
+highlight.color={{ colors.accent.hex }}
+inactive.highlight.color={{ colors.sky_top.hex }}
+text.color={{ colors.text.hex }}
+window.text.color={{ colors.text.hex }}
+button.text.color={{ colors.text.hex }}
+disabled.text.color={{ colors.text_muted.hex }}
+tooltip.text.color={{ colors.text.hex }}
+highlight.text.color={{ colors.text_on_accent.hex }}
+link.color={{ colors.accent.hex }}
+link.visited.color={{ colors.visited.hex }}
+progress.indicator.text.color={{ colors.text_on_accent.hex }}
+
+[PanelButtonCommand]
+frame=true
+frame.element=button
+frame.top=3
+frame.bottom=3
+frame.left=3
+frame.right=3
+interior=true
+interior.element=button
+indicator.size=8
+text.normal.color={{ colors.text.hex }}
+text.focus.color={{ colors.accent_deep.hex }}
+text.press.color={{ colors.text_on_accent.hex }}
+text.toggle.color={{ colors.text_on_accent.hex }}
+text.bold=false
+text.margin.top=2
+text.margin.bottom=2
+text.margin.left=6
+text.margin.right=6
+min_width=+0.3font
+min_height=+0.3font
+
+[PanelButtonTool]
+inherits=PanelButtonCommand
+
+[ToolbarButton]
+inherits=PanelButtonCommand
+frame.element=button
+interior.element=button
+
+[ComboBox]
+inherits=PanelButtonCommand
+
+[Tab]
+inherits=PanelButtonCommand
+frame.element=button
+interior.element=button
+text.normal.color={{ colors.text_muted.hex }}
+text.toggle.color={{ colors.text_on_accent.hex }}
+
+[ProgressbarContents]
+frame=true
+frame.element=progress
+frame.top=3
+frame.bottom=3
+frame.left=3
+frame.right=3
+interior=true
+interior.element=progress
+
+[MenuItem]
+interior=true
+interior.element=button
+frame=true
+frame.element=button
+frame.top=3
+frame.bottom=3
+frame.left=3
+frame.right=3
+text.normal.color={{ colors.text.hex }}
+text.focus.color={{ colors.text_on_accent.hex }}
+
+[Hacks]
+transparent_dolphin_view=false
+blur_konsole=true
+transparent_ktitle_label=true
+respect_darkness=true
+force_size_grip=false
+middle_click_scroll=true

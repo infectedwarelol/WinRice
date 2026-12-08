@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{ extra.width }}" height="{{ extra.height }}">
+  <defs>
+{% for state in extra.states %}
+    <linearGradient id="gloss-{{ state.name }}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{{ colors[state.top].rgb_hex }}" stop-opacity="{{ colors[state.top].alpha }}"/>
+      <stop offset="0.5" stop-color="{{ colors[state.middle].rgb_hex }}" stop-opacity="{{ colors[state.middle].alpha }}"/>
+      <stop offset="1" stop-color="{{ colors[state.bottom].rgb_hex }}" stop-opacity="{{ colors[state.bottom].alpha }}"/>
+    </linearGradient>
+{% endfor %}
+  </defs>
+{% for element in extra.elements %}
+{% set element_index = loop.index0 %}
+{% for state in extra.states %}
+{% set left = extra.margin + loop.index0 * extra.cell %}
+{% set top = extra.margin + element_index * extra.cell %}
+{% set frame = extra.frame %}
+{% set inner = extra.inner %}
+{% set edge = colors[state.edge].rgb_hex %}
+  <rect id="{{ element }}-{{ state.name }}" x="{{ left + frame }}" y="{{ top + frame }}" width="{{ inner }}" height="{{ inner }}" fill="url(#gloss-{{ state.name }})"/>
+  <rect id="{{ element }}-{{ state.name }}-top" x="{{ left + frame }}" y="{{ top }}" width="{{ inner }}" height="{{ frame }}" fill="{{ edge }}"/>
+  <rect id="{{ element }}-{{ state.name }}-bottom" x="{{ left + frame }}" y="{{ top + frame + inner }}" width="{{ inner }}" height="{{ frame }}" fill="{{ edge }}"/>
+  <rect id="{{ element }}-{{ state.name }}-left" x="{{ left }}" y="{{ top + frame }}" width="{{ frame }}" height="{{ inner }}" fill="{{ edge }}"/>
+  <rect id="{{ element }}-{{ state.name }}-right" x="{{ left + frame + inner }}" y="{{ top + frame }}" width="{{ frame }}" height="{{ inner }}" fill="{{ edge }}"/>
+  <path id="{{ element }}-{{ state.name }}-topleft" d="M{{ left }},{{ top + frame }} A{{ frame }},{{ frame }} 0 0 1 {{ left + frame }},{{ top }} L{{ left + frame }},{{ top + frame }} Z" fill="{{ edge }}"/>
+  <path id="{{ element }}-{{ state.name }}-topright" d="M{{ left + frame + inner }},{{ top }} A{{ frame }},{{ frame }} 0 0 1 {{ left + 2 * frame + inner }},{{ top + frame }} L{{ left + frame + inner }},{{ top + frame }} Z" fill="{{ edge }}"/>
+  <path id="{{ element }}-{{ state.name }}-bottomleft" d="M{{ left + frame }},{{ top + 2 * frame + inner }} A{{ frame }},{{ frame }} 0 0 1 {{ left }},{{ top + frame + inner }} L{{ left + frame }},{{ top + frame + inner }} Z" fill="{{ edge }}"/>
+  <path id="{{ element }}-{{ state.name }}-bottomright" d="M{{ left + 2 * frame + inner }},{{ top + frame + inner }} A{{ frame }},{{ frame }} 0 0 1 {{ left + frame + inner }},{{ top + 2 * frame + inner }} L{{ left + frame + inner }},{{ top + frame + inner }} Z" fill="{{ edge }}"/>
+{% endfor %}
+{% endfor %}
+</svg>

@@ -149,6 +149,7 @@ name = "cyberrice-theme-gen"
 version = "0.1.0"
 dependencies = [
  "cyberrice-core",
+ "minijinja",
  "serde",
  "serde_json",
  "thiserror",

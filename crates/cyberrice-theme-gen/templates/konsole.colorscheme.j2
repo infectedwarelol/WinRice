@@ -1,0 +1,49 @@
+[Background]
+Color={{ colors.surface.rgb }}
+
+[BackgroundFaint]
+Color={{ colors.surface_alt.rgb }}
+
+[BackgroundIntense]
+Color={{ colors.background.rgb }}
+
+[Foreground]
+Color={{ colors.text.rgb }}
+
+[ForegroundFaint]
+Color={{ colors.text_muted.rgb }}
+
+[ForegroundIntense]
+Color={{ colors.accent_deep.rgb }}
+
+{% set ansi = [
+  ["text", "text_muted"],
+  ["negative", "negative"],
+  ["positive", "aero_green"],
+  ["neutral", "neutral"],
+  ["accent", "accent_bright"],
+  ["visited", "visited"],
+  ["water", "accent_bright"],
+  ["text_muted", "background"]
+] -%}
+{% for pair in ansi -%}
+[Color{{ loop.index0 }}]
+Color={{ colors[pair[0]].rgb }}
+
+[Color{{ loop.index0 }}Faint]
+Color={{ colors[pair[0]].rgb }}
+
+[Color{{ loop.index0 }}Intense]
+Color={{ colors[pair[1]].rgb }}
+
+{% endfor -%}
+[General]
+Anchor=0.5,0.5
+Blur=true
+ColorRandomization=false
+Description={{ meta.name }}
+FillStyle=Tile
+Opacity=0.9
+Wallpaper=
+WallpaperFlipType=NoFlip
+WallpaperOpacity=1
