@@ -18,6 +18,8 @@ tasks.writeConfig("launchers", [
 ]);
 tasks.writeConfig("showToolTips", false);
 tasks.writeConfig("iconSpacing", 2);
+tasks.writeConfig("sortingStrategy", 1);
+tasks.writeConfig("separateLaunchers", false);
 taskbar.addWidget("org.winrice.stats");
 taskbar.addWidget("org.kde.plasma.systemtray");
 const clock = taskbar.addWidget("org.kde.plasma.digitalclock");
