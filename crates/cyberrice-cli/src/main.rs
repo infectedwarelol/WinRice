@@ -301,7 +301,7 @@ fn apply(session: &Session, scope: Scope, new_setting: Option<ModeSetting>) -> R
             contents: format!("{setting}\n"),
         });
     }
-    let pending = plan_changes(changes)?;
+    let pending = plan::drop_effective_matches(plan_changes(changes)?)?;
     let actions = post_actions(paths, &pending, mode, scope);
     if session.is_dry_run {
         print_pending(&pending, session.is_verbose);

@@ -7,6 +7,7 @@ use cyberrice_theme_gen::{Contents, KONSOLE_PROFILE, ThemeGenerator, ThemeInputs
 use cyberrice_wallpaper::{file_name, generate_wallpapers};
 
 use crate::paths::UserPaths;
+use crate::system::capture_output;
 
 pub const LOOK_AND_FEEL_ID: &str = "org.cyberrice.desktop";
 const COLOR_SCHEME_TAG: &str = "apply color scheme";
@@ -204,9 +205,50 @@ fn browser_changes(
     Ok(())
 }
 
+fn effective_value(file: &Path, groups: &[String], key: &str) -> Result<Option<String>> {
+    if let Some(value) =
+        read_optional(file)?.and_then(|contents| read_config_value(&contents, groups, key))
+    {
+        return Ok(Some(value));
+    }
+    let is_in_config_dir = file.parent() == dirs::config_dir().as_deref();
+    let file_name = if is_in_config_dir {
+        file.file_name().and_then(|name| name.to_str())
+    } else {
+        file.to_str()
+    };
+    let Some(file_name) = file_name else {
+        return Ok(None);
+    };
+    let mut arguments = vec!["--file".to_owned(), file_name.to_owned()];
+    for group in groups {
+        arguments.push("--group".to_owned());
+        arguments.push(group.clone());
+    }
+    arguments.push("--key".to_owned());
+    arguments.push(key.to_owned());
+    Ok(capture_output("kreadconfig6", &arguments)
+        .map(|output| output.trim_end_matches('\n').to_owned())
+        .filter(|value| !value.is_empty()))
+}
+
 fn current_key(file: &Path, groups: &[&str], key: &str) -> Result<Option<String>> {
     let groups: Vec<String> = groups.iter().map(|group| (*group).to_owned()).collect();
-    Ok(read_optional(file)?.and_then(|contents| read_config_value(&contents, &groups, key)))
+    effective_value(file, &groups, key)
+}
+
+pub fn drop_effective_matches(pending: Vec<PendingChange>) -> Result<Vec<PendingChange>> {
+    let mut kept = Vec::with_capacity(pending.len());
+    for item in pending {
+        if let Change::SetConfigKey(config_key) = &item.change {
+            let current = effective_value(&config_key.file, &config_key.groups, &config_key.key)?;
+            if current.as_deref() == Some(config_key.value.as_str()) {
+                continue;
+            }
+        }
+        kept.push(item);
+    }
+    Ok(kept)
 }
 
 fn font_spec(family: &str, size: u32, weight: u32) -> String {
