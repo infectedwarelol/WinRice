@@ -1,13 +1,13 @@
 font-family = {{ fonts.mono }}
 font-size = 11
-background = {{ p.shadow.hex }}
+background = {{ p.accent_blue.hex }}
 foreground = {{ p.on_accent.hex }}
 cursor-color = {{ p.accent_cyan.hex }}
 selection-background = {{ p.accent_blue.hex }}
 selection-foreground = {{ p.on_accent.hex }}
 {% for slot in terminal_slots %}palette = {{ slot.index }}={{ slot.hex }}
 {% endfor %}{% for slot in terminal_slots %}palette = {{ slot.index + 8 }}={{ slot.intense_hex }}
-{% endfor %}background-opacity = 0.78
+{% endfor %}background-opacity = 0.35
 background-blur = false
 window-padding-x = 16
 window-padding-y = 12
