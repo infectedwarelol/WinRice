@@ -142,7 +142,8 @@ PlasmoidItem {
                         required property int index
                         required property var model
                         width: ListView.view.width
-                        height: 38
+                        visible: !!model.display
+                        height: visible ? 38 : 0
                         radius: 3
                         color: rowPointer.containsMouse ? Qt.lighter(theme.accentCyan, 1.6) : "transparent"
                         border.width: rowPointer.containsMouse ? 1 : 0
