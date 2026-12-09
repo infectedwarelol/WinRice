@@ -20,7 +20,7 @@ These are user apps, not part of the rice: Spotify, Discord, gpu-screen-recorder
 ## Region screenshot (Super+Shift+S)
 
 - Cause of the slowness: Super+Shift+S launched Spectacle from scratch every time (about 1.2 s of CPU per start).
-- `winrice-spectacle.service` keeps one Spectacle running in D-Bus mode and starts a new one after each capture.
+- `winrice-spectacle.service` keeps one Spectacle running in D-Bus mode. It restarts only on failure: with `Restart=always`, each restarted `spectacle --dbus` handed its arguments to the open Spectacle window and closed it within about 5 s (restart loop until start-limit-hit, 2026-12-09).
 - Super+Shift+S is bound to Spectacle's own "Capture Rectangular Region" action. Spectacle's launch shortcut is Print only.
 - A KWin script that called Spectacle over D-Bus was faster (median 440 ms vs 1594 ms) but was removed after kwin_wayland crashed (SIGSEGV) on Super+Shift+S on 2026-12-08. No backtrace was saved, so the cause is not confirmed.
 
