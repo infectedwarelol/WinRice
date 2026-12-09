@@ -486,6 +486,12 @@ fn config_changes(
         "RectangularRegionScreenShot",
         "Meta+Shift+S",
     )));
+    changes.push(Change::SetConfigKey(ConfigKey::new(
+        kglobalshortcutsrc.clone(),
+        &["services", "clip-save.desktop"],
+        "_launch",
+        "Alt+0\tAlt+À",
+    )));
     for (slot, azerty_key) in AZERTY_NUMBER_ROW.iter().enumerate() {
         let entry = slot + 1;
         changes.push(Change::SetConfigKey(ConfigKey::new(
