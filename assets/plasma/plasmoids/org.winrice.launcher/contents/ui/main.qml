@@ -7,6 +7,7 @@ import org.kde.plasma.plasma5support as P5Support
 import org.kde.plasma.private.kicker as Kicker
 import org.kde.kirigami as Kirigami
 import org.kde.coreaddons as KCoreAddons
+import org.kde.kitemmodels as KItemModels
 
 PlasmoidItem {
     id: root
@@ -62,6 +63,12 @@ PlasmoidItem {
         showRecentDocs: false
         showPowerSession: false
         Component.onCompleted: refresh()
+    }
+
+    KItemModels.KSortFilterProxyModel {
+        id: categoryModel
+        sourceModel: rootModel
+        filterRowCallback: (sourceRow, sourceParent) => !!rootModel.data(rootModel.index(sourceRow, 0, sourceParent), Qt.DisplayRole)
     }
 
     Kicker.RunnerModel {
@@ -136,14 +143,13 @@ PlasmoidItem {
                     anchors.margins: 6
                     clip: true
                     spacing: 1
-                    model: root.isSearching || root.isBrowsingCategory ? root.gridModel : rootModel
+                    model: root.isSearching || root.isBrowsingCategory ? root.gridModel : categoryModel
 
                     delegate: Rectangle {
                         required property int index
                         required property var model
                         width: ListView.view.width
-                        visible: !!model.display
-                        height: visible ? 38 : 0
+                        height: 38
                         radius: 3
                         color: rowPointer.containsMouse ? Qt.lighter(theme.accentCyan, 1.6) : "transparent"
                         border.width: rowPointer.containsMouse ? 1 : 0
@@ -180,7 +186,7 @@ PlasmoidItem {
                                 if (root.isSearching || root.isBrowsingCategory) {
                                     root.launch(root.gridModel, index);
                                 } else {
-                                    root.categoryIndex = index;
+                                    root.categoryIndex = categoryModel.mapToSource(categoryModel.index(index, 0)).row;
                                     root.isBrowsingCategory = true;
                                 }
                             }
