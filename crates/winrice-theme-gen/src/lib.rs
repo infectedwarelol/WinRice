@@ -11,7 +11,7 @@ use serde::Serialize;
 
 use crate::derived::DerivedColors;
 
-pub const CURSOR_SIZE: u32 = 20;
+pub const CURSOR_SIZE: u32 = 32;
 pub const KONSOLE_PROFILE: &str = "WinRice.profile";
 pub const TICK_TIMER: &str = "winrice-tick.timer";
 pub const SPECTACLE_SERVICE: &str = "winrice-spectacle.service";
