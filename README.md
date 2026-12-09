@@ -10,6 +10,10 @@ WinRice is a Windows 7 Aero rice for KDE Plasma 6 on Arch Linux. It has a glass 
 | --- | --- | --- |
 | ![Dolphin and Ghostty in Aero glass frames](screenshots/windows.png) | ![The two-column Start menu](screenshots/start-menu.png) | ![Ghostty with fastfetch and the Windows 7 flag](screenshots/terminal.png) |
 
+| Light mode | Dark mode |
+| --- | --- |
+| ![Dolphin in light mode](screenshots/light-mode.png) | ![Dolphin in dark mode](screenshots/dark-mode.png) |
+
 ## Install
 
 Clone the repo, build it, then run the installer as your normal user. It asks for sudo when it needs packages.
