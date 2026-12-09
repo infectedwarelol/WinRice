@@ -11,7 +11,6 @@ use crate::system::capture_output;
 
 pub const LOOK_AND_FEEL_ID: &str = "org.winrice.desktop";
 const COLOR_SCHEME_TAG: &str = "apply color scheme";
-const CURSOR_TAG: &str = "apply cursor theme";
 const LAYOUT_TAG: &str = "reset Plasma layout";
 const STYLESHEET_PREFERENCE: &str =
     "user_pref(\"toolkit.legacyUserProfileCustomizations.stylesheets\", true);";
@@ -512,13 +511,6 @@ fn config_changes(
             description: format!("{COLOR_SCHEME_TAG} {}", color_scheme_name(mode)),
         });
     }
-    let kcminputrc = paths.config_file("kcminputrc");
-    if current_key(&kcminputrc, &["Mouse"], "cursorTheme")?.as_deref() != Some(cursor::THEME_NAME) {
-        changes.push(Change::ExternalEdit {
-            target: kcminputrc,
-            description: format!("{CURSOR_TAG} {}", cursor::THEME_NAME),
-        });
-    }
     Ok(())
 }
 
@@ -620,8 +612,7 @@ pub fn post_actions(
             needs_refresh: scope == Scope::Install || !is_scheme_switch,
         });
     }
-    let cursor_dir = paths.home.join(".icons").join(cursor::THEME_NAME);
-    if scope == Scope::Install || has_tagged_edit(CURSOR_TAG) || has_target_under(&cursor_dir) {
+    if scope == Scope::Install {
         actions.push(PostAction::ApplyCursor);
     }
     if has_target_under(&paths.config.join("systemd").join("user")) {
