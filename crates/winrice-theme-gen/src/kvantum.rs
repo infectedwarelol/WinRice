@@ -177,6 +177,7 @@ pub fn kvantum_sections(colors: &ModeColors) -> Vec<KvantumSection> {
         section("TabFrame", None, "tabframe", false),
         section("Menu", None, "menu", false),
         section("MenuBar", None, "menubar", false),
+        section("Toolbar", None, "menubar", false),
         section("MenuItem", None, "menuitem", true),
         section("MenuBarItem", None, "menuitem", true),
         section("ToolTip", None, "tooltip", false),
@@ -213,7 +214,7 @@ fn fill_for(element: &str, state: &str, colors: &ModeColors, derived: &DerivedCo
         "lineedit" | "tabframe" | "slider" | "progress" => Fill::flat(derived.view, border),
         "tab" => Fill::flat(derived.window.with_alpha(0.6), border.with_alpha(0.5)),
         "menu" => Fill::flat(derived.view.with_alpha(0.94), border),
-        "menubar" => Fill::flat(derived.window, derived.window),
+        "menubar" => Fill::flat(derived.view_alt, derived.view_alt),
         "tooltip" => Fill::flat(derived.view, colors.accent_cyan),
         "scrollbarslider" => Fill::flat(colors.accent_cyan.mix(derived.window, 0.45), border),
         "scrollbargroove" => Fill::flat(
