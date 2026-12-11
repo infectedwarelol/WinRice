@@ -253,6 +253,19 @@ fn run_post_actions(actions: &[PostAction]) {
                         })
                 })
             }
+            PostAction::ReconfigureKWin => run_if_available(
+                "gdbus",
+                &[
+                    "call",
+                    "--session",
+                    "--dest",
+                    "org.kde.KWin",
+                    "--object-path",
+                    "/KWin",
+                    "--method",
+                    "org.kde.KWin.reconfigure",
+                ],
+            ),
             PostAction::RestartPlasmaHint => {
                 println!(
                     "hint: run `systemctl --user restart plasma-plasmashell` to reload widgets"
