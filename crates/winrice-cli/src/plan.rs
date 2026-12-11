@@ -28,6 +28,7 @@ pub enum PostAction {
     ApplyCursor,
     ReloadUserUnits,
     RestartPlasmaHint,
+    ReconfigureKWin,
 }
 
 impl PostAction {
@@ -46,6 +47,7 @@ impl PostAction {
             PostAction::RestartPlasmaHint => {
                 "restart plasmashell to load updated widgets".to_owned()
             }
+            PostAction::ReconfigureKWin => "reconfigure KWin to load window rules".to_owned(),
         }
     }
 }
@@ -286,6 +288,9 @@ fn font_spec(family: &str, size: u32, weight: u32) -> String {
     format!("{family},{size},-1,5,{weight},0,0,0,0,0,0,0,0,0,0,1")
 }
 
+const TITLEBAR_RULE_ID: &str = "winrice-titlebars";
+const TITLEBAR_EXEMPT_CLASSES: &str = "^(?!(com\\.mitchellh\\.ghostty|org\\.kde\\.konsole|konsole|org\\.kde\\.dolphin|dolphin|org\\.gnome\\.nautilus|nautilus)$).*";
+
 const AZERTY_NUMBER_ROW: [&str; 9] = ["&", "É", "\"", "'", "(", "-", "È", "_", "Ç"];
 
 fn config_changes(
@@ -412,6 +417,60 @@ fn config_changes(
             &["org.kde.kdecoration2"],
             "theme",
             "__aurorae__svg__WinRice",
+        ),
+        ConfigKey::new(
+            paths.config_file("kwinrulesrc"),
+            &["General"],
+            "count",
+            "1",
+        ),
+        ConfigKey::new(
+            paths.config_file("kwinrulesrc"),
+            &["General"],
+            "rules",
+            TITLEBAR_RULE_ID,
+        ),
+        ConfigKey::new(
+            paths.config_file("kwinrulesrc"),
+            &[TITLEBAR_RULE_ID],
+            "Description",
+            "WinRice glass title bar only on terminals and file managers",
+        ),
+        ConfigKey::new(
+            paths.config_file("kwinrulesrc"),
+            &[TITLEBAR_RULE_ID],
+            "noborder",
+            "true",
+        ),
+        ConfigKey::new(
+            paths.config_file("kwinrulesrc"),
+            &[TITLEBAR_RULE_ID],
+            "noborderrule",
+            "2",
+        ),
+        ConfigKey::new(
+            paths.config_file("kwinrulesrc"),
+            &[TITLEBAR_RULE_ID],
+            "types",
+            "1",
+        ),
+        ConfigKey::new(
+            paths.config_file("kwinrulesrc"),
+            &[TITLEBAR_RULE_ID],
+            "wmclass",
+            TITLEBAR_EXEMPT_CLASSES,
+        ),
+        ConfigKey::new(
+            paths.config_file("kwinrulesrc"),
+            &[TITLEBAR_RULE_ID],
+            "wmclasscomplete",
+            "false",
+        ),
+        ConfigKey::new(
+            paths.config_file("kwinrulesrc"),
+            &[TITLEBAR_RULE_ID],
+            "wmclassmatch",
+            "3",
         ),
         ConfigKey::new(
             paths.config_file("kwinrc"),
@@ -617,6 +676,9 @@ pub fn post_actions(
     }
     if has_target_under(&paths.config.join("systemd").join("user")) {
         actions.push(PostAction::ReloadUserUnits);
+    }
+    if has_target_under(&paths.config_file("kwinrulesrc")) {
+        actions.push(PostAction::ReconfigureKWin);
     }
     if has_target_under(&paths.plasmoids()) || has_target_under(&paths.look_and_feel()) {
         actions.push(PostAction::RestartPlasmaHint);
