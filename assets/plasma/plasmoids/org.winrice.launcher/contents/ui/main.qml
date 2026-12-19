@@ -77,7 +77,41 @@ PlasmoidItem {
         mergeResults: true
         runners: ["krunner_services", "krunner_systemsettings", "calculator", "baloosearch"]
         favoritesModel: rootModel.favoritesModel
-        query: root.searchText
+        Component.onCompleted: warmUpTimer.start()
+    }
+
+    onSearchTextChanged: {
+        if (searchText.length === 0) {
+            searchDebounce.stop();
+            runnerModel.query = "";
+        } else {
+            searchDebounce.restart();
+        }
+    }
+
+    Timer {
+        id: searchDebounce
+        interval: 90
+        onTriggered: runnerModel.query = root.searchText
+    }
+
+    Timer {
+        id: warmUpTimer
+        interval: 3000
+        onTriggered: {
+            runnerModel.query = "a";
+            warmUpClear.start();
+        }
+    }
+
+    Timer {
+        id: warmUpClear
+        interval: 1500
+        onTriggered: {
+            if (root.searchText.length === 0) {
+                runnerModel.query = "";
+            }
+        }
     }
 
     P5Support.DataSource {
