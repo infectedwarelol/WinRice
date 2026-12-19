@@ -4,7 +4,7 @@ use anyhow::{Context, Result};
 use winrice_core::change::{read_config_value, read_optional};
 use winrice_core::{Change, ConfigKey, Mode, Palette, PendingChange};
 use winrice_theme_gen::{Contents, KONSOLE_PROFILE, ThemeGenerator, ThemeInputs, cursor};
-use winrice_wallpaper::{file_name, generate_wallpapers};
+use winrice_wallpaper::generate_wallpapers;
 
 use crate::paths::UserPaths;
 use crate::system::capture_output;
@@ -512,22 +512,13 @@ fn config_changes(
             paths.config_file("ksplashrc"),
             &["KSplash"],
             "Theme",
-            LOOK_AND_FEEL_ID,
+            "None",
         ),
         ConfigKey::new(
             paths.config_file("ksplashrc"),
             &["KSplash"],
             "Engine",
-            "KSplashQML",
-        ),
-        ConfigKey::new(
-            paths.config_file("kscreenlockerrc"),
-            &["Greeter", "Wallpaper", "org.kde.image", "General"],
-            "Image",
-            format!(
-                "file://{}",
-                paths.wallpapers().join(file_name(Mode::Light, 0)).display()
-            ),
+            "none",
         ),
     ];
     changes.extend(keys.into_iter().map(Change::SetConfigKey));

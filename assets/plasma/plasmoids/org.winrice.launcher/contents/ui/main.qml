@@ -75,6 +75,7 @@ PlasmoidItem {
         id: runnerModel
         appletInterface: root
         mergeResults: true
+        runners: ["krunner_services", "krunner_systemsettings", "calculator", "baloosearch"]
         favoritesModel: rootModel.favoritesModel
         query: root.searchText
     }
